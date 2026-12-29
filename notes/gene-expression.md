@@ -9,7 +9,7 @@ updatedAt: 2026-03-02
 
 ## 基因表达总览
 
-![中心法则：DNA 转录为 mRNA，再翻译为蛋白质](images/gene-expression-overview.svg)
+![中心法则：DNA 转录为 mRNA，再翻译为蛋白质](images/gene-expression/overview.svg)
 
 **看图要点**：信息从 DNA 出发，经转录抄成 mRNA，再经翻译读成蛋白质，整体是单向流动的。
 
@@ -44,7 +44,7 @@ updatedAt: 2026-03-02
 
 **转录**是以 DNA 的一条链为模板、按碱基互补配对合成 mRNA 的过程。真核生物的转录发生在**细胞核**内，主力酶是 **RNA 聚合酶（RNA Polymerase）**。
 
-![转录过程：DNA 双链局部解旋，RNA 聚合酶以模板链为模板合成 mRNA](images/transcription.svg)
+![转录过程：DNA 双链局部解旋，RNA 聚合酶以模板链为模板合成 mRNA](images/gene-expression/transcription.svg)
 
 **看图要点**：RNA 聚合酶把 DNA 双链局部“拉开”，只以**模板链**为模板；mRNA 从 5' 端开始延伸，先合成的 5' 端先离开模板。
 
@@ -70,7 +70,7 @@ updatedAt: 2026-03-02
 
 **翻译**是把 mRNA 的核苷酸序列解码为氨基酸序列、合成**多肽链**的过程，发生在细胞质中的**核糖体（Ribosome）**上。
 
-![翻译过程：核糖体沿 mRNA 移动，tRNA 按密码子搬运氨基酸并连成多肽链](images/translation.svg)
+![翻译过程：核糖体沿 mRNA 移动，tRNA 按密码子搬运氨基酸并连成多肽链](images/gene-expression/translation.svg)
 
 **看图要点**：核糖体一次读 3 个碱基（1 个密码子），tRNA 用反密码子配对并带来对应氨基酸，氨基酸逐个连成多肽链。
 
@@ -103,7 +103,7 @@ updatedAt: 2026-03-02
 
 同一套 DNA 在不同细胞、不同时期表达的基因不同，靠的是从 DNA 到蛋白质**每一步的开关**：
 
-![基因表达调控层次：表观遗传、转录、转录后、翻译、翻译后五个环节](images/gene-regulation.svg)
+![基因表达调控层次：表观遗传、转录、转录后、翻译、翻译后五个环节](images/gene-expression/regulation.svg)
 
 **看图要点**：调控不只在“转录”这一步；从染色质是否开放，到 mRNA 怎么剪、蛋白质怎么降解，每一环都能改变最终得到的蛋白质数量。
 

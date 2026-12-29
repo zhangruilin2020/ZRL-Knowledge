@@ -85,7 +85,9 @@ updatedAt: 2026-12-27
 
 ### 图片
 
-- 图片统一放在 `images/` 目录，在笔记中引用为 `![说明](images/文件名.png)`（也兼容 `../images/文件名.png`），支持 png / jpg / svg / webp 等格式
+- 每篇笔记的图片放在 `images/<笔记 id>/` 子目录下，目录名与笔记文件名（去掉 `.md`）一致，例如 `notes/gene-expression.md` 的图片放在 `images/gene-expression/`
+- 在笔记中引用为 `![说明](images/<笔记 id>/文件名.svg)`（也兼容 `../images/...`），支持 png / jpg / svg / webp 等格式
+- 图片文件名用简短英文 kebab-case 即可，不必重复笔记名，如 `overview.svg`、`transcription.svg`
 
 ## 目录结构
 
@@ -97,6 +99,7 @@ updatedAt: 2026-12-27
 ├── tags.json           # 标签分类与标签的固定定义
 ├── notes/              # 笔记（*.md）与自动生成的 index.json
 ├── images/             # 笔记引用的图片
+│   └── <笔记 id>/      # 每篇笔记一个子目录，与笔记文件名一致
 └── scripts/
     └── build-notes.mjs # 校验标签并生成 notes/index.json
 ```
