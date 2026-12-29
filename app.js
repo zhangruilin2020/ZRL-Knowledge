@@ -1,4 +1,4 @@
-/* 拾知 · 个人知识库（只读展示） */
+/* ZRL的Coding提瓦特（只读展示） */
 (function () {
   'use strict';
 

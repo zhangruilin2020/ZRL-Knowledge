@@ -1,4 +1,4 @@
-/* 拾知 · 个人知识库 — 样式 */
+/* ZRL的Coding提瓦特 — 样式 */
 
 :root {
   --bg: #f6f4ef;
@@ -148,28 +148,14 @@ textarea {
   border-radius: 9px;
   background: var(--accent);
   color: var(--accent-ink);
-  font-family: var(--serif);
+  font-family: var(--mono);
   font-weight: 700;
-  font-size: 21px;
+  font-size: 15px;
+  letter-spacing: -0.04em;
   display: grid;
   place-items: center;
   flex: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 2px 6px rgba(176, 69, 44, 0.28);
-}
-
-.brand-mark {
-  flex: none;
-  padding: 2px 7px 2px 9px;
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--accent) 8%, transparent);
-  color: var(--accent);
-  font-family: var(--serif);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.6;
-  letter-spacing: 0.16em;
-  user-select: none;
 }
 
 .brand-text h1 {
@@ -179,13 +165,6 @@ textarea {
   font-weight: 700;
   letter-spacing: 0.12em;
   line-height: 1.2;
-}
-
-.brand-text p {
-  margin: 2px 0 0;
-  font-size: 11px;
-  color: var(--ink-3);
-  letter-spacing: 0.08em;
 }
 
 .search-wrap {
@@ -984,7 +963,7 @@ button.cat-chip {
   .brand-seal {
     width: 32px;
     height: 32px;
-    font-size: 18px;
+    font-size: 13px;
     border-radius: 8px;
   }
 
