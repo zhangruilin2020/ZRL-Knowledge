@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="拾知 · 个人学习知识库：记录技术与业务知识，按遗忘节奏复习。">
+  <title>拾知 · 个人学习知识库</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b0452c'/%3E%3Ctext x='32' y='44' font-size='36' font-family='serif' font-weight='700' fill='%23fff8f4' text-anchor='middle'%3E知%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">知</div>
+        <div class="brand-text">
+          <h1>拾知</h1>
+          <p>个人学习知识库</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-ic" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </span>
+        <input id="searchInput" type="search" placeholder="搜索标题、内容或标签" autocomplete="off" aria-label="搜索笔记">
+        <button id="searchClear" class="search-clear" type="button" aria-label="清空搜索" hidden>&times;</button>
+      </div>
+
+      <nav id="nav" class="nav" aria-label="知识分类"></nav>
+
+      <div class="sidebar-foot">
+        <button class="foot-btn" id="exportBtn" type="button" title="导出全部笔记为 JSON 备份">导出</button>
+        <button class="foot-btn" id="importBtn" type="button" title="从备份文件导入笔记">导入</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="foot-btn icon-only" id="themeBtn" type="button" aria-label="切换主题" title="切换主题"></button>
+      </div>
+    </aside>
+
+    <main id="main" class="main"></main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
