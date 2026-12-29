@@ -110,19 +110,12 @@
     var lines = text.split('\n');
     var out = [];
     var para = [];
-    var list = null;
     var quote = [];
 
     function flushPara() {
       if (para.length) {
         out.push('<p>' + para.map(mdInline).join('<br>') + '</p>');
         para = [];
-      }
-    }
-    function flushList() {
-      if (list) {
-        out.push('<' + list.type + '>' + list.items.map(function (t) { return '<li>' + mdInline(t) + '</li>'; }).join('') + '</' + list.type + '>');
-        list = null;
       }
     }
     function flushQuote() {
@@ -133,8 +126,42 @@
     }
     function flushAll() {
       flushPara();
-      flushList();
       flushQuote();
+    }
+
+    function indentWidth(s) {
+      var w = 0;
+      for (var k = 0; k < s.length; k++) w += s.charAt(k) === '\t' ? 2 : 1;
+      return w;
+    }
+
+    function parseList(start) {
+      var first = lines[start].match(/^([ \t]*)(?:[-*+]|\d+[.)])\s+(.*)$/);
+      var baseIndent = indentWidth(first[1]);
+      var type = /^\d/.test(lines[start].replace(/^\s+/, '')) ? 'ol' : 'ul';
+      var items = [];
+      var i = start;
+      while (i < lines.length) {
+        var m = lines[i].match(/^([ \t]*)([-*+]|\d+[.)])\s+(.*)$/);
+        if (!m) break;
+        var indent = indentWidth(m[1]);
+        var itemType = /^\d/.test(m[2]) ? 'ol' : 'ul';
+        if (indent < baseIndent) break;
+        if (indent === baseIndent) {
+          if (itemType !== type) break;
+          items.push({ text: m[3], sub: '' });
+          i++;
+        } else {
+          var nested = parseList(i);
+          if (items.length) items[items.length - 1].sub += nested.html;
+          else items.push({ text: '', sub: nested.html });
+          i = nested.next;
+        }
+      }
+      var html = '<' + type + '>' + items.map(function (it) {
+        return '<li>' + mdInline(it.text) + it.sub + '</li>';
+      }).join('') + '</' + type + '>';
+      return { html: html, next: i };
     }
 
     var i = 0;
@@ -187,30 +214,18 @@
       }
       if ((m = line.match(/^>\s?(.*)$/))) {
         flushPara();
-        flushList();
         quote.push(m[1]);
         i++;
         continue;
       }
-      if ((m = line.match(/^\s*[-*+]\s+(.*)$/))) {
+      if (/^[ \t]*(?:[-*+]|\d+[.)])\s+/.test(line)) {
         flushPara();
         flushQuote();
-        if (list && list.type !== 'ul') flushList();
-        if (!list) list = { type: 'ul', items: [] };
-        list.items.push(m[1]);
-        i++;
+        var parsed = parseList(i);
+        out.push(parsed.html);
+        i = parsed.next;
         continue;
       }
-      if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) {
-        flushPara();
-        flushQuote();
-        if (list && list.type !== 'ol') flushList();
-        if (!list) list = { type: 'ol', items: [] };
-        list.items.push(m[1]);
-        i++;
-        continue;
-      }
-      flushList();
       flushQuote();
       para.push(line.trim());
       i++;

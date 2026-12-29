@@ -854,6 +854,20 @@ button.cat-chip {
   margin: 0.28em 0;
 }
 
+.markdown li > ul,
+.markdown li > ol {
+  margin: 0.2em 0 0.3em;
+}
+
+.markdown li > ul {
+  list-style-type: circle;
+}
+
+.markdown ul ul ul,
+.markdown ol ol ol {
+  list-style-type: square;
+}
+
 .markdown li::marker {
   color: var(--ink-3);
 }
