@@ -1,15 +1,15 @@
 # 拾知 · 个人学习知识库
 
-ZRL-Knowledge 是一个纯静态的个人学习知识库单页应用，用于记录、整理并按遗忘节奏复习技术与业务知识。
+ZRL-Knowledge 是一个纯静态的个人学习知识库单页应用，用于记录、整理并展示技术与业务知识。
 
 线上地址：https://zhangruilin2020.github.io/ZRL-Knowledge/
 
 ## 功能
 
 - 只读展示：仅展示知识内容，不提供新增、编辑、删除等交互
-- 概览统计：笔记总数、已掌握 / 学习中 / 待学数量、分类分布、最近更新
-- 知识分类：技术（LLM、Agent、Data、架构、其他）、业务（基础、类器官、抗体、虚拟细胞）
-- 分类与列表：侧边栏按分类查看笔记列表，点开查看 Markdown 详情
+- 概览统计：笔记总数、已掌握 / 学习中 / 待学数量、标签分布、最近更新
+- 标签导航：侧边栏分为「技术标签」「业务标签」两组，自动汇总所有笔记挂的标签，点击标签筛选笔记列表
+- 文章分类：技术（LLM、Agent、Data、架构、其他）、业务（基础、类器官、抗体、虚拟细胞），用于区分技术/业务及卡片上的分类标记
 - 掌握度：待学 / 学习中 / 已掌握
 - 搜索：按标题、内容或标签检索
 - 主题：跟随系统浅色 / 深色
@@ -41,7 +41,8 @@ updatedAt: 2026-12-27
 正文内容，支持 Markdown。
 ```
 
-  - `category` 取值：`tech.llm`、`tech.agent`、`tech.data`、`tech.arch`、`tech.other`、`biz.basic`、`biz.organoid`、`biz.antibody`、`biz.virtualcell`，未匹配时归入 `tech.other`
+  - `category` 取值：`tech.llm`、`tech.agent`、`tech.data`、`tech.arch`、`tech.other`、`biz.basic`、`biz.organoid`、`biz.antibody`、`biz.virtualcell`，未匹配时归入 `tech.other`；`tech.*` 归入「技术标签」组，`biz.*` 归入「业务标签」组
+  - `tags`：文章挂的标签，可自由填写，侧边栏会按所在分组自动汇总（同名标签在不同分组下分别统计）
   - `mastery`：`0` 待学、`1` 学习中、`2` 已掌握
   - `notes/index.json` 由脚本自动生成，无需手动维护
 

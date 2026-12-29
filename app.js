@@ -39,6 +39,17 @@
     { value: 2, label: '已掌握' }
   ];
 
+  /* ---------- 标签分组（侧边栏按标签聚合） ---------- */
+
+  var TAG_GROUPS = [
+    { key: 'tech', label: '技术标签', color: '#5b67b0' },
+    { key: 'biz', label: '业务标签', color: '#b0526a' }
+  ];
+
+  function noteGroup(note) {
+    return note.category && note.category.indexOf('biz.') === 0 ? 'biz' : 'tech';
+  }
+
   var ICONS = {
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -261,7 +272,8 @@
 
   var state = {
     view: 'overview',
-    activeCategory: 'all',
+    activeGroup: '',
+    activeTag: '',
     query: '',
     detailId: null
   };
@@ -336,13 +348,28 @@
     return null;
   }
 
+  function tagStats(groupKey) {
+    var counts = {};
+    notes.forEach(function (n) {
+      if (noteGroup(n) !== groupKey) return;
+      n.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+    });
+    return Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || a.localeCompare(b, 'zh-Hans-CN');
+    }).map(function (t) { return { tag: t, count: counts[t] }; });
+  }
+
+  function groupNoteCount(groupKey) {
+    return notes.filter(function (n) { return noteGroup(n) === groupKey; }).length;
+  }
+
   function visibleNotes() {
     var list = notes.slice();
-    if (state.activeCategory !== 'all') {
-      var target = state.activeCategory;
-      list = list.filter(function (n) {
-        return n.category === target || n.category.indexOf(target + '.') === 0;
-      });
+    if (state.activeGroup) {
+      list = list.filter(function (n) { return noteGroup(n) === state.activeGroup; });
+      if (state.activeTag) {
+        list = list.filter(function (n) { return n.tags.indexOf(state.activeTag) !== -1; });
+      }
     }
     var q = state.query.toLowerCase();
     if (q) {
@@ -374,12 +401,16 @@
 
   function isNavActive(val) {
     if (val === 'overview') return state.view === 'overview';
-    if (val === 'all') return state.view === 'all' && state.activeCategory === 'all';
-    if (val.indexOf('cat:') === 0) {
-      return (state.view === 'all' || state.view === 'detail') && state.activeCategory === val.slice(4);
-    }
+    if (val === 'all') return state.view === 'all' && !state.activeGroup && !state.activeTag;
     if (val.indexOf('group:') === 0) {
-      return (state.view === 'all' || state.view === 'detail') && state.activeCategory === val.slice(6);
+      return (state.view === 'all' || state.view === 'detail') && state.activeGroup === val.slice(6) && !state.activeTag;
+    }
+    if (val.indexOf('tag:') === 0) {
+      var rest = val.slice(4);
+      var idx = rest.indexOf(':');
+      var g = rest.slice(0, idx);
+      var t = decodeURIComponent(rest.slice(idx + 1));
+      return (state.view === 'all' || state.view === 'detail') && state.activeGroup === g && state.activeTag === t;
     }
     return false;
   }
@@ -397,17 +428,16 @@
   }
 
   function renderNav() {
-    var counts = {};
-    notes.forEach(function (n) { counts[n.category] = (counts[n.category] || 0) + 1; });
     var html = '';
     html += navItemHTML('overview', '概览', { icon: 'home' });
     html += navItemHTML('all', '全部笔记', { icon: 'book', count: notes.length });
-    CATEGORY_GROUPS.forEach(function (g) {
-      var total = g.children.reduce(function (sum, c) { return sum + (counts[c.key] || 0); }, 0);
+    TAG_GROUPS.forEach(function (g) {
+      var tags = tagStats(g.key);
+      var total = groupNoteCount(g.key);
       html += '<div class="nav-group">';
       html += navItemHTML('group:' + g.key, g.label, { icon: 'folder', count: total, group: true });
-      g.children.forEach(function (c) {
-        html += navItemHTML('cat:' + c.key, c.label, { child: true, dot: c.color, count: counts[c.key] || 0 });
+      tags.forEach(function (item) {
+        html += navItemHTML('tag:' + g.key + ':' + encodeURIComponent(item.tag), item.tag, { child: true, dot: g.color, count: item.count });
       });
       html += '</div>';
     });
@@ -438,7 +468,7 @@
       return '<div class="empty">' +
         '<div class="empty-mark">知</div>' +
         '<h3>知识库还是空的</h3>' +
-        '<p>在 app.js 的 NOTES 中添加知识内容后再发布。</p>' +
+        '<p>在 notes/ 目录中添加 .md 笔记后再发布。</p>' +
       '</div>';
     }
     return '<div class="empty">' +
@@ -457,18 +487,16 @@
     if (state.query) {
       title = '搜索结果';
       sub = '关键词「' + state.query + '」· 找到 ' + list.length + ' 条笔记';
-    } else if (state.activeCategory !== 'all') {
-      if (CATEGORY_MAP[state.activeCategory]) {
-        var cat = CATEGORY_MAP[state.activeCategory];
-        title = cat.label;
-        sub = cat.groupLabel + ' · 共 ' + list.length + ' 条笔记';
+    } else if (state.activeGroup) {
+      var tg = null;
+      TAG_GROUPS.forEach(function (g) { if (g.key === state.activeGroup) tg = g; });
+      var groupLabel = tg ? tg.label : state.activeGroup;
+      if (state.activeTag) {
+        title = state.activeTag;
+        sub = groupLabel + ' · 共 ' + list.length + ' 条笔记';
       } else {
-        var group = null;
-        CATEGORY_GROUPS.forEach(function (g) { if (g.key === state.activeCategory) group = g; });
-        if (group) {
-          title = group.label;
-          sub = '共 ' + list.length + ' 条笔记';
-        }
+        title = groupLabel;
+        sub = '共 ' + list.length + ' 条笔记';
       }
     }
 
@@ -492,31 +520,35 @@
     var mastered = notes.filter(function (n) { return n.mastery === 2; }).length;
     var learning = notes.filter(function (n) { return n.mastery === 1; }).length;
     var todo = notes.filter(function (n) { return n.mastery === 0; }).length;
-    var counts = {};
-    notes.forEach(function (n) { counts[n.category] = (counts[n.category] || 0) + 1; });
+    var techCount = groupNoteCount('tech');
+    var bizCount = groupNoteCount('biz');
+    var distGroups = TAG_GROUPS.map(function (g) {
+      return { key: g.key, label: g.label, color: g.color, total: groupNoteCount(g.key), tags: tagStats(g.key) };
+    });
     var maxCount = 1;
-    CATEGORY_GROUPS.forEach(function (g) {
-      g.children.forEach(function (c) { if ((counts[c.key] || 0) > maxCount) maxCount = counts[c.key]; });
+    distGroups.forEach(function (g) {
+      g.tags.forEach(function (item) { if (item.count > maxCount) maxCount = item.count; });
     });
 
     var stats = '<div class="stat-row">' +
-      '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">覆盖 9 个知识分类</span></div>' +
+      '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">技术 ' + techCount + ' 篇 · 业务 ' + bizCount + ' 篇</span></div>' +
       '<div class="stat-card"><span class="stat-label">已掌握</span><strong class="stat-num">' + mastered + '</strong><span class="stat-hint">学习中 ' + learning + ' · 待学 ' + todo + '</span></div>' +
     '</div>';
 
-    var dist = CATEGORY_GROUPS.map(function (g) {
-      var groupTotal = g.children.reduce(function (sum, c) { return sum + (counts[c.key] || 0); }, 0);
+    var dist = distGroups.map(function (g) {
+      var rows = g.tags.length
+        ? g.tags.map(function (item) {
+            var width = Math.max(6, Math.round(item.count / maxCount * 100));
+            return '<button type="button" class="dist-row" data-action="open-tag" data-group="' + g.key + '" data-tag="' + esc(item.tag) + '">' +
+              '<span class="dist-name"><i class="dot" style="background:' + g.color + '"></i>' + esc(item.tag) + '</span>' +
+              '<span class="dist-bar"><span class="dist-fill" style="width:' + width + '%;background:' + g.color + '"></span></span>' +
+              '<span class="dist-count">' + item.count + '</span>' +
+            '</button>';
+          }).join('')
+        : '<p class="panel-empty">暂无标签</p>';
       return '<div class="dist-group">' +
-        '<div class="dist-group-head"><span>' + esc(g.label) + '</span><span>' + groupTotal + ' 条</span></div>' +
-        g.children.map(function (c) {
-          var cnt = counts[c.key] || 0;
-          var width = cnt ? Math.max(6, Math.round(cnt / maxCount * 100)) : 0;
-          return '<button type="button" class="dist-row" data-action="open-category" data-cat="' + c.key + '">' +
-            '<span class="dist-name"><i class="dot" style="background:' + c.color + '"></i>' + esc(c.label) + '</span>' +
-            '<span class="dist-bar"><span class="dist-fill" style="width:' + width + '%;background:' + c.color + '"></span></span>' +
-            '<span class="dist-count">' + cnt + '</span>' +
-          '</button>';
-        }).join('') +
+        '<div class="dist-group-head"><span>' + esc(g.label) + '</span><span>' + g.total + ' 条</span></div>' +
+        rows +
       '</div>';
     }).join('');
 
@@ -543,7 +575,7 @@
       '</div>' +
       stats +
       '<div class="overview-grid">' +
-        '<section class="panel"><h2 class="panel-title">分类分布</h2>' + dist + '</section>' +
+        '<section class="panel"><h2 class="panel-title">标签分布</h2>' + dist + '</section>' +
         '<section class="panel"><h2 class="panel-title">最近更新</h2>' + recentHtml + '</section>' +
       '</div>';
   }
@@ -553,7 +585,7 @@
   function renderDetail(note) {
     var tags = note.tags.length
       ? '<div class="tag-row">' + note.tags.map(function (t) {
-          return '<span class="tag-chip">#' + esc(t) + '</span>';
+          return '<button type="button" class="tag-chip" data-action="open-tag" data-group="' + noteGroup(note) + '" data-tag="' + esc(t) + '">#' + esc(t) + '</button>';
         }).join('') + '</div>'
       : '';
     return '<div class="detail-head">' +
@@ -617,7 +649,10 @@
 
   function openNote(id) {
     if (!findNote(id)) return;
-    if (state.view === 'overview') state.activeCategory = 'all';
+    if (state.view === 'overview') {
+      state.activeGroup = '';
+      state.activeTag = '';
+    }
     state.view = 'detail';
     state.detailId = id;
     window.scrollTo(0, 0);
@@ -630,7 +665,8 @@
     state.query = searchInput.value.trim();
     if (state.query) {
       state.view = 'all';
-      state.activeCategory = 'all';
+      state.activeGroup = '';
+      state.activeTag = '';
       state.detailId = null;
     }
     render();
@@ -652,15 +688,22 @@
     state.detailId = null;
     if (val === 'overview') {
       state.view = 'overview';
+      state.activeGroup = '';
+      state.activeTag = '';
     } else if (val === 'all') {
       state.view = 'all';
-      state.activeCategory = 'all';
-    } else if (val.indexOf('cat:') === 0) {
-      state.view = 'all';
-      state.activeCategory = val.slice(4);
+      state.activeGroup = '';
+      state.activeTag = '';
     } else if (val.indexOf('group:') === 0) {
       state.view = 'all';
-      state.activeCategory = val.slice(6);
+      state.activeGroup = val.slice(6);
+      state.activeTag = '';
+    } else if (val.indexOf('tag:') === 0) {
+      var rest = val.slice(4);
+      var idx = rest.indexOf(':');
+      state.view = 'all';
+      state.activeGroup = rest.slice(0, idx);
+      state.activeTag = decodeURIComponent(rest.slice(idx + 1));
     }
     window.scrollTo(0, 0);
     render();
@@ -672,11 +715,13 @@
     var action = el.getAttribute('data-action');
     if (action === 'open-note') {
       openNote(el.getAttribute('data-id'));
-    } else if (action === 'open-category') {
+    } else if (action === 'open-tag') {
       searchInput.value = '';
       state.query = '';
       state.view = 'all';
-      state.activeCategory = el.getAttribute('data-cat');
+      state.activeGroup = el.getAttribute('data-group');
+      state.activeTag = el.getAttribute('data-tag');
+      state.detailId = null;
       window.scrollTo(0, 0);
       render();
     } else if (action === 'back-list') {
@@ -687,7 +732,8 @@
     } else if (action === 'reset-filters') {
       searchInput.value = '';
       state.query = '';
-      state.activeCategory = 'all';
+      state.activeGroup = '';
+      state.activeTag = '';
       state.view = 'all';
       render();
     }
