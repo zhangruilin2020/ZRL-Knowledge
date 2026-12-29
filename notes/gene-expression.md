@@ -1,6 +1,6 @@
 ---
 title: 基因表达：从核苷酸到蛋白质
-tags: [基础]
+tags: [生信基础]
 createdAt: 2026-03-02
 updatedAt: 2026-03-02
 ---

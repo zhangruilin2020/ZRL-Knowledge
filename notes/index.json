@@ -4,11 +4,22 @@
       "id": "gene-expression",
       "title": "基因表达：从核苷酸到蛋白质",
       "tags": [
-        "基础"
+        "生信基础"
       ],
       "createdAt": "2026-03-02",
       "updatedAt": "2026-03-02",
       "file": "gene-expression.md"
+    },
+    {
+      "id": "small-molecule-drug-rd",
+      "title": "小分子新药研发：从临床需求到药品上市",
+      "tags": [
+        "生信基础",
+        "药物发现"
+      ],
+      "createdAt": "2026-03-13",
+      "updatedAt": "2026-03-13",
+      "file": "small-molecule-drug-rd.md"
     }
   ]
 }

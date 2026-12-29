@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="发现阶段漏斗：靶点验证、Hit 发现、先导优化到 PCC">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .s-border{stroke:var(--border)}
+    .st-blue{stroke:var(--blue)}
+    .st-violet{stroke:var(--violet)}
+    .st-amber{stroke:var(--amber)}
+    .st-teal{stroke:var(--teal)}
+  </style>
+
+  <rect width="960" height="470" rx="22" class="bg"/>
+  <text x="40" y="46" font-size="22" font-weight="700" class="txt">发现阶段的漏斗：从靶点到 PCC</text>
+  <text x="920" y="46" font-size="13" text-anchor="end" class="muted">候选数量逐级收敛</text>
+
+  <!-- 漏斗四层 -->
+  <polygon points="64,100 576,100 532,172 108,172" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="320" y="134" text-anchor="middle" font-size="16" font-weight="700" class="blue">靶点发现与验证</text>
+  <text x="320" y="156" text-anchor="middle" font-size="11.5" class="muted">候选靶点 → 1 个验证过的靶点</text>
+
+  <polygon points="108,178 532,178 488,250 152,250" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="320" y="212" text-anchor="middle" font-size="16" font-weight="700" class="violet">Hit 发现（μM 级）</text>
+  <text x="320" y="234" text-anchor="middle" font-size="11.5" class="muted">数十万–百万分子 → 数十–数百个 Hit</text>
+
+  <polygon points="152,256 488,256 444,328 196,328" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="320" y="290" text-anchor="middle" font-size="16" font-weight="700" class="amber">先导化合物优化（Lead）</text>
+  <text x="320" y="312" text-anchor="middle" font-size="11.5" class="muted">数十个 Lead → 活性 nM 级</text>
+
+  <polygon points="196,334 444,334 400,406 240,406" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="320" y="366" text-anchor="middle" font-size="16" font-weight="700" class="teal">PCC 候选分子</text>
+  <text x="320" y="388" text-anchor="middle" font-size="11.5" class="muted">1–2 个分子 → 进入临床前</text>
+
+  <!-- 右侧方法卡片 -->
+  <rect x="616" y="104" width="304" height="66" rx="12" class="panel s-border" stroke-width="1.5"/>
+  <text x="632" y="126" font-size="13" font-weight="700" class="blue">怎么验证靶点</text>
+  <text x="632" y="144" font-size="11.5" class="muted">遗传学证据 · CRISPR 敲除/敲降</text>
+  <text x="632" y="161" font-size="11.5" class="muted">工具化合物 · 动物模型 · 类器官</text>
+
+  <rect x="616" y="182" width="304" height="66" rx="12" class="panel s-border" stroke-width="1.5"/>
+  <text x="632" y="204" font-size="13" font-weight="700" class="violet">Hit 从哪来</text>
+  <text x="632" y="222" font-size="11.5" class="muted">HTS · 虚拟筛选 / AI · DEL</text>
+  <text x="632" y="239" font-size="11.5" class="muted">SBDD 基于结构 · 片段 FBDD · 表型筛选</text>
+
+  <rect x="616" y="260" width="304" height="66" rx="12" class="panel s-border" stroke-width="1.5"/>
+  <text x="632" y="282" font-size="13" font-weight="700" class="amber">怎么优化成 Lead</text>
+  <text x="632" y="300" font-size="11.5" class="muted">DMTA 循环 · 构效关系 SAR</text>
+  <text x="632" y="317" font-size="11.5" class="muted">ADMET · 选择性 · 代谢稳定性 · hERG</text>
+
+  <rect x="616" y="338" width="304" height="66" rx="12" class="panel s-border" stroke-width="1.5"/>
+  <text x="632" y="360" font-size="13" font-weight="700" class="teal">PCC 的门槛</text>
+  <text x="632" y="378" font-size="11.5" class="muted">活性 nM 级 · 选择性好 · PK 可预测</text>
+  <text x="632" y="395" font-size="11.5" class="muted">成药性达标，转入 GLP 临床前研究</text>
+
+  <text x="480" y="444" text-anchor="middle" font-size="13" class="muted">每一层都在活性、选择性、成药性三个维度上收窄：分子越来越强，也越来越像药</text>
+</svg>

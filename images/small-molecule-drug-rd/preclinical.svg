@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="临床前研究四大模块：药效学、药代动力学、安全性药理与毒理、CMC 与制剂，汇总申报 IND">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .blue-soft{fill:var(--blue-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .s-border{stroke:var(--border)}
+    .st-teal{stroke:var(--teal)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="430" rx="22" class="bg"/>
+  <text x="40" y="46" font-size="22" font-weight="700" class="txt">临床前研究：四大模块 → IND</text>
+  <text x="920" y="46" font-size="13" text-anchor="end" class="muted">有没有效 · 体内怎么走 · 安不安全</text>
+
+  <!-- 卡片 1：药效学 -->
+  <rect x="48" y="96" width="195" height="172" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="64" y="132" font-size="17" font-weight="700" class="blue">药效学 PD</text>
+  <text x="64" y="164" font-size="12" class="muted">细胞 + 动物模型</text>
+  <text x="64" y="186" font-size="12" class="muted">确认有效性</text>
+  <text x="64" y="208" font-size="12" class="muted">量效关系与给药方案</text>
+
+  <!-- 卡片 2：PK -->
+  <rect x="271" y="96" width="195" height="172" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="287" y="132" font-size="17" font-weight="700" class="teal">药代动力学 PK</text>
+  <text x="287" y="164" font-size="12" class="muted">吸收 · 分布 · 代谢 · 排泄</text>
+  <text x="287" y="186" font-size="12" class="muted">生物利用度 · 半衰期</text>
+  <text x="287" y="208" font-size="12" class="muted">组织分布 · 预测人体剂量</text>
+
+  <!-- 卡片 3：安全与毒理 -->
+  <rect x="494" y="96" width="195" height="172" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="510" y="132" font-size="17" font-weight="700" class="rose">安全与毒理</text>
+  <text x="510" y="158" font-size="12" class="muted">心血管 · 中枢 · 呼吸</text>
+  <text x="510" y="178" font-size="12" class="muted">GLP：单次/重复给药</text>
+  <text x="510" y="198" font-size="12" class="muted">遗传毒性 · 生殖毒性</text>
+  <text x="510" y="218" font-size="12" class="muted">两种动物：啮齿 + 非啮齿</text>
+  <text x="510" y="238" font-size="12" class="muted">定安全窗与首个人体剂量</text>
+
+  <!-- 卡片 4：CMC -->
+  <rect x="717" y="96" width="195" height="172" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="733" y="132" font-size="17" font-weight="700" class="amber">CMC 与制剂</text>
+  <text x="733" y="164" font-size="12" class="muted">原料药合成工艺</text>
+  <text x="733" y="186" font-size="12" class="muted">制剂处方 · 稳定性</text>
+  <text x="733" y="208" font-size="12" class="muted">质量标准与分析</text>
+
+  <!-- 箭头 -->
+  <line x1="145.5" y1="272" x2="145.5" y2="318" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="368.5" y1="272" x2="368.5" y2="318" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="591.5" y1="272" x2="591.5" y2="318" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="814.5" y1="272" x2="814.5" y2="318" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- IND 汇总条 -->
+  <rect x="48" y="322" width="864" height="66" rx="16" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="480" y="350" text-anchor="middle" font-size="17" font-weight="700" class="teal">IND 申请（临床试验申请）</text>
+  <text x="480" y="372" text-anchor="middle" font-size="12.5" class="muted">CMC + 非临床数据 + 临床方案 → NMPA / FDA，获批后才能开展人体试验</text>
+
+  <text x="480" y="412" text-anchor="middle" font-size="12.5" class="muted">临床前研究通常 1–3 年；毒理须在 GLP 条件下完成，安全窗不足会倒逼分子返工</text>
+</svg>
