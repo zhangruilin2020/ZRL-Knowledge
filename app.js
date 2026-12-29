@@ -39,55 +39,6 @@
     { value: 2, label: '已掌握' }
   ];
 
-  /* ---------- 知识数据（在这里维护展示内容） ---------- */
-
-  function ts(dateStr) {
-    return new Date(dateStr + 'T10:00:00+08:00').getTime();
-  }
-
-  var NOTES = [
-    {
-      id: 'note-llm-temperature',
-      title: 'Temperature 与 Top-p：控制生成随机性的两个旋钮',
-      category: 'tech.llm',
-      tags: ['示例', '采样策略'],
-      mastery: 1,
-      content: '**Temperature** 调整概率分布的平滑程度，**Top-p** 截断候选词的累计概率范围。\n\n## 要点\n\n- 温度低（如 0.2）：输出更确定、更保守，适合抽取、分类、代码生成\n- 温度高（如 1.0 以上）：输出更多样，适合创意写作、头脑风暴\n- Top-p = 0.9：只在累计概率前 90% 的词里采样，动态裁掉长尾\n- 实践建议：两个参数**只调其中一个**，不要同时大幅调整\n\n## 调用示例\n\n```python\nresponse = client.chat.completions.create(\n    model="gpt-4o",\n    temperature=0.2,\n    top_p=0.9,\n)\n```\n\n## 记忆锚点\n\n> 温度管「锋利」，Top-p 管「范围」。',
-      createdAt: ts('2026-12-24'),
-      updatedAt: ts('2026-12-27')
-    },
-    {
-      id: 'note-agent-react',
-      title: 'ReAct 循环：思考 → 行动 → 观察',
-      category: 'tech.agent',
-      tags: ['示例', 'Agent 范式'],
-      mastery: 1,
-      content: 'ReAct（Reason + Act）让模型在**推理**与**行动**之间交替，直到任务完成。\n\n## 循环步骤\n\n1. **Thought**：根据当前上下文分析问题、决定下一步\n2. **Action**：调用一个工具（搜索、计算器、数据库等）\n3. **Observation**：拿到工具返回的结果，写入上下文\n4. 重复以上步骤，直到输出 Final Answer\n\n## 为什么有效\n\n- 推理让行动有依据，观察结果又能反过来修正推理\n- 相比一次性生成，更容易处理多步任务与不确定信息\n\n## 注意点\n\n- 工具描述要清晰，否则模型会选错工具\n- 需要设置最大步数，避免死循环\n\n> 记忆锚点：**想一步，做一步，看一步。**',
-      createdAt: ts('2026-12-25'),
-      updatedAt: ts('2026-12-26')
-    },
-    {
-      id: 'note-biz-organoid',
-      title: '类器官（Organoid）：定义与三要素',
-      category: 'biz.organoid',
-      tags: ['示例', '概念'],
-      mastery: 0,
-      content: '**类器官**是由干细胞在体外三维培养、能够自我组装并再现来源组织部分结构与功能的微型组织模型。\n\n## 三要素\n\n- **来源细胞**：成体干细胞（ASC）、多能干细胞（PSC）或肿瘤细胞\n- **三维基质**：常用 Matrigel 或合成水凝胶提供支撑信号\n- **定向诱导**：通过特定生长因子组合驱动分化与自组装\n\n## 常见模型对比\n\n| 模型 | 结构复杂度 | 通量 | 主要局限 |\n| --- | --- | --- | --- |\n| 2D 细胞系 | 低 | 高 | 缺少空间结构与细胞间相互作用 |\n| 类器官 | 中高 | 中 | 批次差异、成本较高 |\n| 动物模型 | 高 | 低 | 周期长、存在种属差异 |\n\n> 记忆锚点：**干细胞 + 3D 基质 + 定向诱导 = 会「长成器官模样」的体外模型。**',
-      createdAt: ts('2026-12-26'),
-      updatedAt: ts('2026-12-26')
-    },
-    {
-      id: 'note-biz-antibody',
-      title: '抗体的基本结构：Y 型四聚体',
-      category: 'biz.antibody',
-      tags: ['示例', '分子结构'],
-      mastery: 0,
-      content: '抗体（免疫球蛋白）是由**两条重链 + 两条轻链**组成的 Y 型四聚体糖蛋白。\n\n## 结构分区\n\n- **Fab 段**：两个臂，包含可变区，负责识别并结合抗原\n- **Fc 段**：柄部，介导 ADCC、CDC 等效应功能\n- **可变区（VH / VL）**：决定抗原结合特异性，其中 CDR 区变异最大\n- **恒定区（CH / CL）**：决定抗体亚型与效应功能\n\n## 五类亚型\n\n- IgG：血清中最主要，兼具调理、ADCC、CDC 等功能\n- IgM：五聚体，早期免疫应答主力\n- IgA：黏膜免疫与乳汁中的主要抗体\n- IgE：参与过敏与抗寄生虫免疫\n- IgD：主要作为 B 细胞表面受体\n\n> 记忆锚点：**两臂识抗原（Fab），柄部找免疫帮手（Fc），重链轻链各两条。**',
-      createdAt: ts('2026-12-27'),
-      updatedAt: ts('2026-12-27')
-    }
-  ];
-
   var ICONS = {
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -144,6 +95,10 @@
     s = s.replace(/`([^`]+)`/g, function (_, c) {
       codes.push('<code>' + c + '</code>');
       return '\u0001' + (codes.length - 1) + '\u0001';
+    });
+    s = s.replace(/!\[([^\]]*)\]\(([^\s)]+)\)/g, function (_, alt, src) {
+      src = src.replace(/^\.\.\//, '');
+      return '<img src="' + src + '" alt="' + alt + '" loading="lazy">';
     });
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
@@ -300,7 +255,9 @@
 
   /* ---------- 状态 ---------- */
 
-  var notes = NOTES;
+  var notes = [];
+  var loading = true;
+  var loadError = false;
 
   var state = {
     view: 'overview',
@@ -308,6 +265,60 @@
     query: '',
     detailId: null
   };
+
+  /* ---------- 数据加载（notes/index.json + notes/*.md） ---------- */
+
+  function toTs(v) {
+    if (typeof v === 'number') return v;
+    var t = Date.parse(v);
+    return isNaN(t) ? 0 : t;
+  }
+
+  function normalizeNote(item, content) {
+    var mastery = Number(item.mastery);
+    if (mastery !== 0 && mastery !== 1 && mastery !== 2) mastery = 0;
+    return {
+      id: String(item.id || ''),
+      title: String(item.title || '未命名笔记'),
+      category: CATEGORY_MAP[item.category] ? item.category : 'tech.other',
+      tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
+      mastery: mastery,
+      content: content,
+      createdAt: toTs(item.createdAt || item.updatedAt),
+      updatedAt: toTs(item.updatedAt || item.createdAt)
+    };
+  }
+
+  function loadNotes() {
+    fetch('notes/index.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        var list = (data && data.notes) || [];
+        return Promise.all(list.map(function (item) {
+          var file = item.file || item.id + '.md';
+          return fetch('notes/' + encodeURIComponent(file), { cache: 'no-cache' })
+            .then(function (res) {
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              return res.text();
+            })
+            .then(function (text) { return normalizeNote(item, text); })
+            .catch(function () { return normalizeNote(item, ''); });
+        }));
+      })
+      .then(function (list) {
+        notes = list;
+        loading = false;
+        render();
+      })
+      .catch(function () {
+        loading = false;
+        loadError = true;
+        render();
+      });
+  }
 
   /* ---------- DOM 引用 ---------- */
 
@@ -572,6 +583,14 @@
   }
 
   function renderMain() {
+    if (loading) {
+      mainEl.innerHTML = '<div class="empty"><h3>正在加载知识内容…</h3></div>';
+      return;
+    }
+    if (loadError) {
+      mainEl.innerHTML = '<div class="empty"><div class="empty-mark">!</div><h3>知识内容加载失败</h3><p>请确认 notes/index.json 存在（执行 node scripts/build-notes.mjs 生成）。</p></div>';
+      return;
+    }
     if (state.view === 'overview') {
       mainEl.innerHTML = renderOverview();
       return;
@@ -708,4 +727,5 @@
   }
 
   render();
+  loadNotes();
 })();

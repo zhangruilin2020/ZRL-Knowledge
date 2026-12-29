@@ -1,0 +1,56 @@
+{
+  "notes": [
+    {
+      "id": "antibody-structure",
+      "title": "抗体的基本结构：Y 型四聚体",
+      "category": "biz.antibody",
+      "tags": [
+        "示例",
+        "分子结构"
+      ],
+      "mastery": 0,
+      "createdAt": "2026-12-27",
+      "updatedAt": "2026-12-27",
+      "file": "antibody-structure.md"
+    },
+    {
+      "id": "organoid",
+      "title": "类器官（Organoid）：定义与三要素",
+      "category": "biz.organoid",
+      "tags": [
+        "示例",
+        "概念"
+      ],
+      "mastery": 0,
+      "createdAt": "2026-12-26",
+      "updatedAt": "2026-12-26",
+      "file": "organoid.md"
+    },
+    {
+      "id": "react-loop",
+      "title": "ReAct 循环：思考 → 行动 → 观察",
+      "category": "tech.agent",
+      "tags": [
+        "示例",
+        "Agent 范式"
+      ],
+      "mastery": 1,
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-26",
+      "file": "react-loop.md"
+    },
+    {
+      "id": "temperature-top-p",
+      "title": "Temperature 与 Top-p：控制生成随机性的两个旋钮",
+      "category": "tech.llm",
+      "tags": [
+        "示例",
+        "采样策略"
+      ],
+      "mastery": 1,
+      "createdAt": "2026-12-24",
+      "updatedAt": "2026-12-27",
+      "file": "temperature-top-p.md"
+    }
+  ]
+}

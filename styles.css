@@ -1094,6 +1094,15 @@ textarea {
   margin: 0.7em 0;
 }
 
+.markdown img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.9em 0;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+}
+
 .markdown ul,
 .markdown ol {
   margin: 0.6em 0;

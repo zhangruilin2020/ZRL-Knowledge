@@ -16,25 +16,49 @@ ZRL-Knowledge 是一个纯静态的个人学习知识库单页应用，用于记
 
 ## 本地运行
 
-无需构建，直接用浏览器打开 `index.html` 即可；也可以起一个本地静态服务：
+无需构建，先生成笔记索引，再起一个本地静态服务：
 
 ```bash
+node scripts/build-notes.mjs
 python3 -m http.server 8000
 # 访问 http://localhost:8000
 ```
 
-## 数据维护
+## 笔记与图片维护
 
-知识数据直接写在 [app.js](app.js) 的 `NOTES` 数组中，随代码一起发布，所有访问者看到的内容一致。新增或修改知识时编辑该数组（字段：`id`、`title`、`category`、`tags`、`mastery`、`content`、`createdAt`、`updatedAt`），然后执行 `./deploy.sh` 发布。
+- 笔记：在 `notes/` 目录下新建或编辑 `.md` 文件，文件顶部用 front matter 描述元信息：
+
+```markdown
+---
+title: 笔记标题
+category: tech.llm
+tags: [标签1, 标签2]
+mastery: 1
+createdAt: 2026-12-24
+updatedAt: 2026-12-27
+---
+
+正文内容，支持 Markdown。
+```
+
+  - `category` 取值：`tech.llm`、`tech.agent`、`tech.data`、`tech.arch`、`tech.other`、`biz.basic`、`biz.organoid`、`biz.antibody`、`biz.virtualcell`，未匹配时归入 `tech.other`
+  - `mastery`：`0` 待学、`1` 学习中、`2` 已掌握
+  - `notes/index.json` 由脚本自动生成，无需手动维护
+
+- 图片：统一放在 `images/` 目录，在笔记中引用为 `![说明](images/文件名.png)`（也兼容 `../images/文件名.png`），支持 png / jpg / svg / webp 等格式
 
 ## 目录结构
 
 ```
 .
-├── index.html   # 页面入口
-├── styles.css   # 样式
-├── app.js       # 应用逻辑
-└── deploy.sh    # 一键发布脚本（推送到 GitHub）
+├── index.html          # 页面入口
+├── styles.css          # 样式
+├── app.js              # 应用逻辑
+├── notes/              # 笔记（*.md）与自动生成的 index.json
+├── images/             # 笔记引用的图片
+├── scripts/
+│   └── build-notes.mjs # 扫描 notes/*.md 生成 index.json
+└── deploy.sh           # 一键发布脚本（生成索引并推送到 GitHub）
 ```
 
 ## 部署（GitHub Pages）
@@ -52,11 +76,11 @@ python3 -m http.server 8000
 之后每次发布只需执行：
 
 ```bash
-./deploy.sh            # 自动提交本地改动并推送 main
+./deploy.sh            # 自动生成笔记索引、提交本地改动并推送 main
 ./deploy.sh "提交说明"  # 自定义提交说明
 ```
 
-推送成功后 GitHub 会自动重新构建，稍等片刻即可访问站点地址。也可以直接用 `git push` 发布。
+`deploy.sh` 会先运行 `scripts/build-notes.mjs` 重新生成 `notes/index.json`，再提交并推送。推送成功后 GitHub 会自动重新构建，稍等片刻即可访问站点地址。
 
 ## 技术栈
 

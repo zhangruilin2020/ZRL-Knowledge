@@ -12,6 +12,13 @@ cd "$ROOT_DIR"
 BRANCH="main"
 MSG="${1:-更新发布：$(date '+%Y-%m-%d %H:%M')}"
 
+if ! command -v node >/dev/null 2>&1; then
+  echo "需要安装 Node.js 以生成笔记索引" >&2
+  exit 1
+fi
+
+node scripts/build-notes.mjs
+
 if [ -n "$(git status --porcelain)" ]; then
   git add -A
   git commit -m "$MSG"
