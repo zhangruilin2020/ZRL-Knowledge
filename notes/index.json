@@ -3,10 +3,9 @@
     {
       "id": "antibody-structure",
       "title": "抗体的基本结构：Y 型四聚体",
-      "category": "biz.antibody",
+      "group": "biz",
       "tags": [
-        "示例",
-        "分子结构"
+        "抗体"
       ],
       "createdAt": "2026-12-27",
       "updatedAt": "2026-12-27",
@@ -15,10 +14,9 @@
     {
       "id": "organoid",
       "title": "类器官（Organoid）：定义与三要素",
-      "category": "biz.organoid",
+      "group": "biz",
       "tags": [
-        "示例",
-        "概念"
+        "类器官"
       ],
       "createdAt": "2026-12-26",
       "updatedAt": "2026-12-26",
@@ -27,10 +25,9 @@
     {
       "id": "react-loop",
       "title": "ReAct 循环：思考 → 行动 → 观察",
-      "category": "tech.agent",
+      "group": "tech",
       "tags": [
-        "示例",
-        "Agent 范式"
+        "Agent"
       ],
       "createdAt": "2026-12-25",
       "updatedAt": "2026-12-26",
@@ -39,10 +36,9 @@
     {
       "id": "temperature-top-p",
       "title": "Temperature 与 Top-p：控制生成随机性的两个旋钮",
-      "category": "tech.llm",
+      "group": "tech",
       "tags": [
-        "示例",
-        "采样策略"
+        "LLM"
       ],
       "createdAt": "2026-12-24",
       "updatedAt": "2026-12-27",

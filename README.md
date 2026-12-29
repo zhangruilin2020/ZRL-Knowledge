@@ -8,8 +8,7 @@ ZRL-Knowledge 是一个纯静态的个人知识库查看页面，用于展示技
 
 - 只读展示：纯查看页面，不提供新增、编辑、删除等交互
 - 概览：笔记总数、标签总数、标签分布、最近更新
-- 标签导航：侧边栏分为「技术标签」「业务标签」两组，自动汇总所有笔记挂的标签，点击标签筛选笔记
-- 笔记分类：技术（LLM、Agent、Data、架构、其他）、业务（基础、类器官、抗体、虚拟细胞），显示在卡片上用于区分技术/业务
+- 标签导航：侧边栏按 `tags.json` 定义的「技术」「业务」两组展示标签，点击标签筛选笔记
 - 搜索：按标题、正文或标签检索
 - 主题：跟随系统浅色 / 深色
 
@@ -23,6 +22,22 @@ python3 -m http.server 8000
 # 访问 http://localhost:8000
 ```
 
+## 标签定义
+
+标签分类和标签统一在根目录 `tags.json` 中固定定义：
+
+```json
+{
+  "groups": [
+    { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["LLM", "Agent", "Data", "架构", "其他"] },
+    { "key": "biz", "label": "业务", "color": "#b0526a", "tags": ["基础", "类器官", "抗体", "虚拟细胞"] }
+  ]
+}
+```
+
+- 侧边栏按此顺序展示「技术」「业务」两组及各自标签，即使暂时没有笔记也会显示
+- 新增或调整标签只需修改 `tags.json`，再执行 `node scripts/build-notes.mjs`
+
 ## 笔记与图片维护
 
 - 笔记：在 `notes/` 目录下新建或编辑 `.md` 文件，文件顶部用 front matter 描述元信息：
@@ -30,8 +45,7 @@ python3 -m http.server 8000
 ```markdown
 ---
 title: 笔记标题
-category: tech.llm
-tags: [标签1, 标签2]
+tags: [LLM]
 createdAt: 2026-12-24
 updatedAt: 2026-12-27
 ---
@@ -39,10 +53,9 @@ updatedAt: 2026-12-27
 正文内容，支持 Markdown。
 ```
 
-  - `category` 取值：`tech.llm`、`tech.agent`、`tech.data`、`tech.arch`、`tech.other`、`biz.basic`、`biz.organoid`、`biz.antibody`、`biz.virtualcell`，未匹配时归入 `tech.other`；`tech.*` 归入「技术标签」组，`biz.*` 归入「业务标签」组
-  - `tags`：文章挂的标签，可自由填写，侧边栏会按所在分组自动汇总（同名标签在不同分组下分别统计）
+  - `tags`：必须取自 `tags.json` 中已定义的标签；一篇笔记的标签必须属于同一分组，所属分组（技术 / 业务）由标签自动推导
   - `createdAt` / `updatedAt`：日期，格式 `YYYY-MM-DD`
-  - `notes/index.json` 由脚本自动生成，无需手动维护
+  - `notes/index.json` 由脚本自动生成，无需手动维护；生成时会校验缺少标签、未定义标签、跨分组标签并报错
 
 - 图片：统一放在 `images/` 目录，在笔记中引用为 `![说明](images/文件名.png)`（也兼容 `../images/文件名.png`），支持 png / jpg / svg / webp 等格式
 
@@ -53,10 +66,11 @@ updatedAt: 2026-12-27
 ├── index.html          # 页面入口
 ├── styles.css          # 样式
 ├── app.js              # 应用逻辑
+├── tags.json           # 标签分类与标签的固定定义
 ├── notes/              # 笔记（*.md）与自动生成的 index.json
 ├── images/             # 笔记引用的图片
 ├── scripts/
-│   └── build-notes.mjs # 扫描 notes/*.md 生成 index.json
+│   └── build-notes.mjs # 校验标签并生成 notes/index.json
 └── deploy.sh           # 一键发布脚本（生成索引并推送到 GitHub）
 ```
 

@@ -2,46 +2,20 @@
 (function () {
   'use strict';
 
-  var CATEGORY_GROUPS = [
-    {
-      key: 'tech',
-      label: '技术',
-      children: [
-        { key: 'tech.llm', label: 'LLM', color: '#5b67b0' },
-        { key: 'tech.agent', label: 'Agent', color: '#2f8f83' },
-        { key: 'tech.data', label: 'Data', color: '#b07a2a' },
-        { key: 'tech.arch', label: '架构', color: '#5c6c8a' },
-        { key: 'tech.other', label: '其他', color: '#8a8175' }
-      ]
-    },
-    {
-      key: 'biz',
-      label: '业务',
-      children: [
-        { key: 'biz.basic', label: '基础', color: '#b0526a' },
-        { key: 'biz.organoid', label: '类器官', color: '#4f8a4f' },
-        { key: 'biz.antibody', label: '抗体', color: '#7a5aa6' },
-        { key: 'biz.virtualcell', label: '虚拟细胞', color: '#2f7fa8' }
-      ]
+  /* ---------- 标签定义（来自 tags.json） ---------- */
+
+  var TAG_GROUPS = [];
+  var TAG_MAP = {};
+
+  function groupInfo(key) {
+    for (var i = 0; i < TAG_GROUPS.length; i++) {
+      if (TAG_GROUPS[i].key === key) return TAG_GROUPS[i];
     }
-  ];
-
-  var CATEGORY_MAP = {};
-  CATEGORY_GROUPS.forEach(function (g) {
-    g.children.forEach(function (c) {
-      CATEGORY_MAP[c.key] = { key: c.key, label: c.label, color: c.color, groupKey: g.key, groupLabel: g.label };
-    });
-  });
-
-  /* ---------- 标签分组（侧边栏按标签聚合） ---------- */
-
-  var TAG_GROUPS = [
-    { key: 'tech', label: '技术标签', color: '#5b67b0' },
-    { key: 'biz', label: '业务标签', color: '#b0526a' }
-  ];
+    return { key: key, label: key, color: '#8a8175', tags: [] };
+  }
 
   function noteGroup(note) {
-    return note.category && note.category.indexOf('biz.') === 0 ? 'biz' : 'tech';
+    return note.group;
   }
 
   var ICONS = {
@@ -281,19 +255,41 @@
   }
 
   function normalizeNote(item, content) {
+    var tags = Array.isArray(item.tags) ? item.tags.map(String) : [];
+    var group = item.group || (tags.length && TAG_MAP[tags[0]] ? TAG_MAP[tags[0]].groupKey : 'tech');
     return {
       id: String(item.id || ''),
       title: String(item.title || '未命名笔记'),
-      category: CATEGORY_MAP[item.category] ? item.category : 'tech.other',
-      tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
+      tags: tags,
+      group: group,
       content: content,
       createdAt: toTs(item.createdAt || item.updatedAt),
       updatedAt: toTs(item.updatedAt || item.createdAt)
     };
   }
 
+  function loadTags() {
+    return fetch('tags.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        TAG_GROUPS = (data && data.groups) || [];
+        TAG_MAP = {};
+        TAG_GROUPS.forEach(function (g) {
+          (g.tags || []).forEach(function (t) {
+            TAG_MAP[t] = { tag: t, groupKey: g.key, label: g.label, color: g.color };
+          });
+        });
+      });
+  }
+
   function loadNotes() {
-    fetch('notes/index.json', { cache: 'no-cache' })
+    loadTags()
+      .then(function () {
+        return fetch('notes/index.json', { cache: 'no-cache' });
+      })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -339,15 +335,8 @@
     return null;
   }
 
-  function tagStats(groupKey) {
-    var counts = {};
-    notes.forEach(function (n) {
-      if (noteGroup(n) !== groupKey) return;
-      n.tags.forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
-    });
-    return Object.keys(counts).sort(function (a, b) {
-      return counts[b] - counts[a] || a.localeCompare(b, 'zh-Hans-CN');
-    }).map(function (t) { return { tag: t, count: counts[t] }; });
+  function tagCount(tag) {
+    return notes.filter(function (n) { return n.tags.indexOf(tag) !== -1; }).length;
   }
 
   function groupNoteCount(groupKey) {
@@ -366,8 +355,8 @@
     if (q) {
       var words = q.split(/\s+/).filter(Boolean);
       list = list.filter(function (n) {
-        var cat = CATEGORY_MAP[n.category] || CATEGORY_MAP['tech.other'];
-        var hay = (n.title + ' ' + n.content + ' ' + n.tags.join(' ') + ' ' + cat.groupLabel + ' ' + cat.label).toLowerCase();
+        var g = groupInfo(noteGroup(n));
+        var hay = (n.title + ' ' + n.content + ' ' + n.tags.join(' ') + ' ' + g.label).toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
     }
@@ -377,10 +366,15 @@
 
   /* ---------- 小组件 ---------- */
 
-  function catChip(category, full) {
-    var cat = CATEGORY_MAP[category] || CATEGORY_MAP['tech.other'];
-    var label = full ? cat.groupLabel + ' · ' + cat.label : cat.label;
-    return '<span class="chip cat-chip" style="--cat:' + cat.color + '"><i class="dot"></i>' + esc(label) + '</span>';
+  function tagChips(note, clickable) {
+    var g = groupInfo(noteGroup(note));
+    return note.tags.map(function (t) {
+      var style = ' style="--cat:' + g.color + '"';
+      if (clickable) {
+        return '<button type="button" class="chip cat-chip" data-action="open-tag" data-group="' + esc(noteGroup(note)) + '" data-tag="' + esc(t) + '"' + style + '><i class="dot"></i>' + esc(t) + '</button>';
+      }
+      return '<span class="chip cat-chip"' + style + '><i class="dot"></i>' + esc(t) + '</span>';
+    }).join('');
   }
 
   /* ---------- 侧边导航 ---------- */
@@ -418,12 +412,11 @@
     html += navItemHTML('overview', '概览', { icon: 'home' });
     html += navItemHTML('all', '全部笔记', { icon: 'book', count: notes.length });
     TAG_GROUPS.forEach(function (g) {
-      var tags = tagStats(g.key);
       var total = groupNoteCount(g.key);
       html += '<div class="nav-group">';
       html += navItemHTML('group:' + g.key, g.label, { icon: 'folder', count: total, group: true });
-      tags.forEach(function (item) {
-        html += navItemHTML('tag:' + g.key + ':' + encodeURIComponent(item.tag), item.tag, { child: true, dot: g.color, count: item.count });
+      (g.tags || []).forEach(function (tag) {
+        html += navItemHTML('tag:' + g.key + ':' + encodeURIComponent(tag), tag, { child: true, dot: g.color, count: tagCount(tag) });
       });
       html += '</div>';
     });
@@ -433,17 +426,13 @@
   /* ---------- 列表视图 ---------- */
 
   function noteCard(note) {
-    var cat = CATEGORY_MAP[note.category] || CATEGORY_MAP['tech.other'];
+    var g = groupInfo(noteGroup(note));
     var ex = excerpt(note.content);
-    return '<article class="note-card" data-action="open-note" data-id="' + esc(note.id) + '" tabindex="0" role="button" style="--cat:' + cat.color + '">' +
-      '<div class="note-card-top">' + catChip(note.category) + '</div>' +
+    return '<article class="note-card" data-action="open-note" data-id="' + esc(note.id) + '" tabindex="0" role="button" style="--cat:' + g.color + '">' +
+      '<div class="note-card-top">' + tagChips(note) + '</div>' +
       '<h3>' + esc(note.title) + '</h3>' +
       '<p class="note-excerpt">' + esc(ex || '暂无内容') + '</p>' +
       '<div class="note-card-foot">' +
-        '<div class="card-tags">' +
-          note.tags.slice(0, 3).map(function (t) { return '<span class="mini-tag">#' + esc(t) + '</span>'; }).join('') +
-          (note.tags.length > 3 ? '<span class="mini-tag">+' + (note.tags.length - 3) + '</span>' : '') +
-        '</div>' +
         '<time>' + timeAgo(note.updatedAt) + '</time>' +
       '</div>' +
     '</article>';
@@ -474,9 +463,7 @@
       title = '搜索结果';
       sub = '关键词「' + state.query + '」· 找到 ' + list.length + ' 条笔记';
     } else if (state.activeGroup) {
-      var tg = null;
-      TAG_GROUPS.forEach(function (g) { if (g.key === state.activeGroup) tg = g; });
-      var groupLabel = tg ? tg.label : state.activeGroup;
+      var groupLabel = groupInfo(state.activeGroup).label;
       if (state.activeTag) {
         title = state.activeTag;
         sub = groupLabel + ' · 共 ' + list.length + ' 条笔记';
@@ -506,7 +493,13 @@
     var techCount = groupNoteCount('tech');
     var bizCount = groupNoteCount('biz');
     var distGroups = TAG_GROUPS.map(function (g) {
-      return { key: g.key, label: g.label, color: g.color, total: groupNoteCount(g.key), tags: tagStats(g.key) };
+      return {
+        key: g.key,
+        label: g.label,
+        color: g.color,
+        total: groupNoteCount(g.key),
+        tags: (g.tags || []).map(function (t) { return { tag: t, count: tagCount(t) }; })
+      };
     });
     var maxCount = 1;
     var techTags = 0;
@@ -519,13 +512,13 @@
 
     var stats = '<div class="stat-row">' +
       '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">技术 ' + techCount + ' 篇 · 业务 ' + bizCount + ' 篇</span></div>' +
-      '<div class="stat-card"><span class="stat-label">标签总数</span><strong class="stat-num">' + (techTags + bizTags) + '</strong><span class="stat-hint">技术标签 ' + techTags + ' · 业务标签 ' + bizTags + '</span></div>' +
+      '<div class="stat-card"><span class="stat-label">标签总数</span><strong class="stat-num">' + (techTags + bizTags) + '</strong><span class="stat-hint">技术 ' + techTags + ' 个 · 业务 ' + bizTags + ' 个</span></div>' +
     '</div>';
 
     var dist = distGroups.map(function (g) {
       var rows = g.tags.length
         ? g.tags.map(function (item) {
-            var width = Math.max(6, Math.round(item.count / maxCount * 100));
+            var width = item.count ? Math.max(6, Math.round(item.count / maxCount * 100)) : 0;
             return '<button type="button" class="dist-row" data-action="open-tag" data-group="' + g.key + '" data-tag="' + esc(item.tag) + '">' +
               '<span class="dist-name"><i class="dot" style="background:' + g.color + '"></i>' + esc(item.tag) + '</span>' +
               '<span class="dist-bar"><span class="dist-fill" style="width:' + width + '%;background:' + g.color + '"></span></span>' +
@@ -542,12 +535,12 @@
     var recent = notes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; }).slice(0, 6);
     var recentHtml = recent.length
       ? '<div class="recent-list">' + recent.map(function (n) {
-          var cat = CATEGORY_MAP[n.category] || CATEGORY_MAP['tech.other'];
+          var g = groupInfo(noteGroup(n));
           return '<button type="button" class="recent-item" data-action="open-note" data-id="' + esc(n.id) + '">' +
-            '<i class="dot" style="background:' + cat.color + '"></i>' +
+            '<i class="dot" style="background:' + g.color + '"></i>' +
             '<span class="recent-text">' +
               '<span class="recent-title">' + esc(n.title) + '</span>' +
-              '<span class="recent-sub">' + esc(cat.label) + ' · ' + timeAgo(n.updatedAt) + '</span>' +
+              '<span class="recent-sub">' + esc(g.label) + ' · ' + timeAgo(n.updatedAt) + '</span>' +
             '</span>' +
             icon('arrow') +
           '</button>';
@@ -570,22 +563,16 @@
   /* ---------- 详情视图 ---------- */
 
   function renderDetail(note) {
-    var tags = note.tags.length
-      ? '<div class="tag-row">' + note.tags.map(function (t) {
-          return '<button type="button" class="tag-chip" data-action="open-tag" data-group="' + noteGroup(note) + '" data-tag="' + esc(t) + '">#' + esc(t) + '</button>';
-        }).join('') + '</div>'
-      : '';
     return '<div class="detail-head">' +
         '<button type="button" class="btn btn-ghost btn-sm" data-action="back-list">' + icon('back') + ' 返回列表</button>' +
       '</div>' +
       '<article class="detail-card">' +
         '<div class="detail-meta">' +
-          catChip(note.category, true) +
+          tagChips(note, true) +
           '<span class="meta-dot">·</span>' +
           '<span class="meta-text">更新于 ' + timeAgo(note.updatedAt) + '</span>' +
         '</div>' +
         '<h1 class="detail-title">' + esc(note.title) + '</h1>' +
-        tags +
         '<div class="markdown">' + renderMarkdown(note.content) + '</div>' +
         '<footer class="detail-foot">' +
           '<span>创建于 ' + fmtDate(note.createdAt) + '</span>' +
@@ -606,7 +593,7 @@
       return;
     }
     if (loadError) {
-      mainEl.innerHTML = '<div class="empty"><div class="empty-mark">!</div><h3>知识内容加载失败</h3><p>请确认 notes/index.json 存在（执行 node scripts/build-notes.mjs 生成）。</p></div>';
+      mainEl.innerHTML = '<div class="empty"><div class="empty-mark">!</div><h3>知识内容加载失败</h3><p>请确认 tags.json、notes/index.json 存在（执行 node scripts/build-notes.mjs 生成）。</p></div>';
       return;
     }
     if (state.view === 'overview') {

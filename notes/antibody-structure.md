@@ -1,7 +1,6 @@
 ---
 title: 抗体的基本结构：Y 型四聚体
-category: biz.antibody
-tags: [示例, 分子结构]
+tags: [抗体]
 createdAt: 2026-12-27
 updatedAt: 2026-12-27
 ---

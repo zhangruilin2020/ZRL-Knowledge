@@ -1,7 +1,6 @@
 ---
 title: 类器官（Organoid）：定义与三要素
-category: biz.organoid
-tags: [示例, 概念]
+tags: [类器官]
 createdAt: 2026-12-26
 updatedAt: 2026-12-26
 ---

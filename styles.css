@@ -467,6 +467,12 @@ textarea {
   background: var(--cat);
 }
 
+button.cat-chip {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
 .mini-tag {
   font-size: 11.5px;
   color: var(--ink-3);
@@ -672,6 +678,7 @@ textarea {
 .note-card-foot time {
   white-space: nowrap;
   flex: none;
+  margin-left: auto;
 }
 
 .empty {
