@@ -2,7 +2,6 @@
 title: ReAct 循环：思考 → 行动 → 观察
 category: tech.agent
 tags: [示例, Agent 范式]
-mastery: 1
 createdAt: 2026-12-25
 updatedAt: 2026-12-26
 ---

@@ -1,4 +1,4 @@
-/* 拾知 · 个人学习知识库（只读展示） */
+/* 拾知 · 个人知识库（只读展示） */
 (function () {
   'use strict';
 
@@ -32,12 +32,6 @@
       CATEGORY_MAP[c.key] = { key: c.key, label: c.label, color: c.color, groupKey: g.key, groupLabel: g.label };
     });
   });
-
-  var MASTERY = [
-    { value: 0, label: '待学' },
-    { value: 1, label: '学习中' },
-    { value: 2, label: '已掌握' }
-  ];
 
   /* ---------- 标签分组（侧边栏按标签聚合） ---------- */
 
@@ -287,14 +281,11 @@
   }
 
   function normalizeNote(item, content) {
-    var mastery = Number(item.mastery);
-    if (mastery !== 0 && mastery !== 1 && mastery !== 2) mastery = 0;
     return {
       id: String(item.id || ''),
       title: String(item.title || '未命名笔记'),
       category: CATEGORY_MAP[item.category] ? item.category : 'tech.other',
       tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
-      mastery: mastery,
       content: content,
       createdAt: toTs(item.createdAt || item.updatedAt),
       updatedAt: toTs(item.updatedAt || item.createdAt)
@@ -392,11 +383,6 @@
     return '<span class="chip cat-chip" style="--cat:' + cat.color + '"><i class="dot"></i>' + esc(label) + '</span>';
   }
 
-  function masteryPill(m) {
-    var info = MASTERY[m] || MASTERY[0];
-    return '<span class="mastery m-' + info.value + '"><i></i>' + info.label + '</span>';
-  }
-
   /* ---------- 侧边导航 ---------- */
 
   function isNavActive(val) {
@@ -450,7 +436,7 @@
     var cat = CATEGORY_MAP[note.category] || CATEGORY_MAP['tech.other'];
     var ex = excerpt(note.content);
     return '<article class="note-card" data-action="open-note" data-id="' + esc(note.id) + '" tabindex="0" role="button" style="--cat:' + cat.color + '">' +
-      '<div class="note-card-top">' + catChip(note.category) + masteryPill(note.mastery) + '</div>' +
+      '<div class="note-card-top">' + catChip(note.category) + '</div>' +
       '<h3>' + esc(note.title) + '</h3>' +
       '<p class="note-excerpt">' + esc(ex || '暂无内容') + '</p>' +
       '<div class="note-card-foot">' +
@@ -517,22 +503,23 @@
 
   function renderOverview() {
     var total = notes.length;
-    var mastered = notes.filter(function (n) { return n.mastery === 2; }).length;
-    var learning = notes.filter(function (n) { return n.mastery === 1; }).length;
-    var todo = notes.filter(function (n) { return n.mastery === 0; }).length;
     var techCount = groupNoteCount('tech');
     var bizCount = groupNoteCount('biz');
     var distGroups = TAG_GROUPS.map(function (g) {
       return { key: g.key, label: g.label, color: g.color, total: groupNoteCount(g.key), tags: tagStats(g.key) };
     });
     var maxCount = 1;
+    var techTags = 0;
+    var bizTags = 0;
     distGroups.forEach(function (g) {
+      if (g.key === 'tech') techTags = g.tags.length;
+      if (g.key === 'biz') bizTags = g.tags.length;
       g.tags.forEach(function (item) { if (item.count > maxCount) maxCount = item.count; });
     });
 
     var stats = '<div class="stat-row">' +
       '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">技术 ' + techCount + ' 篇 · 业务 ' + bizCount + ' 篇</span></div>' +
-      '<div class="stat-card"><span class="stat-label">已掌握</span><strong class="stat-num">' + mastered + '</strong><span class="stat-hint">学习中 ' + learning + ' · 待学 ' + todo + '</span></div>' +
+      '<div class="stat-card"><span class="stat-label">标签总数</span><strong class="stat-num">' + (techTags + bizTags) + '</strong><span class="stat-hint">技术标签 ' + techTags + ' · 业务标签 ' + bizTags + '</span></div>' +
     '</div>';
 
     var dist = distGroups.map(function (g) {
@@ -594,7 +581,6 @@
       '<article class="detail-card">' +
         '<div class="detail-meta">' +
           catChip(note.category, true) +
-          masteryPill(note.mastery) +
           '<span class="meta-dot">·</span>' +
           '<span class="meta-text">更新于 ' + timeAgo(note.updatedAt) + '</span>' +
         '</div>' +

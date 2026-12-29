@@ -44,7 +44,6 @@ for (const file of fs.readdirSync(notesDir).filter((f) => f.endsWith('.md')).sor
     title: meta.title || id,
     category: meta.category || 'tech.other',
     tags: meta.tags || [],
-    mastery: Number(meta.mastery) || 0,
     createdAt: meta.createdAt || meta.updatedAt || '',
     updatedAt: meta.updatedAt || meta.createdAt || '',
     file

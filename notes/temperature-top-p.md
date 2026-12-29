@@ -2,7 +2,6 @@
 title: Temperature 与 Top-p：控制生成随机性的两个旋钮
 category: tech.llm
 tags: [示例, 采样策略]
-mastery: 1
 createdAt: 2026-12-24
 updatedAt: 2026-12-27
 ---
