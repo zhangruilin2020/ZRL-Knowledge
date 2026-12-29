@@ -68,15 +68,9 @@ for (const file of fs.readdirSync(notesDir).filter((f) => f.endsWith('.md')).sor
     errors.push(`${file}：标签未在 tags.json 中定义：${unknown.join('、')}`);
     continue;
   }
-  const groupKeys = [...new Set(tags.map((t) => tagToGroup.get(t).key))];
-  if (groupKeys.length > 1) {
-    errors.push(`${file}：标签跨分组（${groupKeys.join('、')}），一篇文章只能属于一个分组`);
-    continue;
-  }
   notes.push({
     id,
     title: meta.title || id,
-    group: groupKeys[0],
     tags,
     createdAt: meta.createdAt || meta.updatedAt || '',
     updatedAt: meta.updatedAt || meta.createdAt || '',

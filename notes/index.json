@@ -3,7 +3,6 @@
     {
       "id": "antibody-structure",
       "title": "抗体的基本结构：Y 型四聚体",
-      "group": "biz",
       "tags": [
         "抗体"
       ],
@@ -12,9 +11,36 @@
       "file": "antibody-structure.md"
     },
     {
+      "id": "function-calling",
+      "title": "Function Calling：让 LLM 调用外部工具",
+      "tags": [
+        "LLM",
+        "Agent"
+      ],
+      "createdAt": "2026-12-28",
+      "updatedAt": "2026-12-29",
+      "file": "function-calling.md"
+    },
+    {
+      "id": "mock-multi-tags",
+      "title": "多标签展示测试（8 个标签）",
+      "tags": [
+        "LLM",
+        "Agent",
+        "Prompt",
+        "RAG",
+        "基础",
+        "类器官",
+        "抗体",
+        "虚拟细胞"
+      ],
+      "createdAt": "2026-12-29",
+      "updatedAt": "2026-12-29",
+      "file": "mock-multi-tags.md"
+    },
+    {
       "id": "organoid",
       "title": "类器官（Organoid）：定义与三要素",
-      "group": "biz",
       "tags": [
         "类器官"
       ],
@@ -25,7 +51,6 @@
     {
       "id": "react-loop",
       "title": "ReAct 循环：思考 → 行动 → 观察",
-      "group": "tech",
       "tags": [
         "Agent"
       ],
@@ -36,7 +61,6 @@
     {
       "id": "temperature-top-p",
       "title": "Temperature 与 Top-p：控制生成随机性的两个旋钮",
-      "group": "tech",
       "tags": [
         "LLM"
       ],

@@ -633,8 +633,15 @@ button.cat-chip {
 .note-card-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 8px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.note-card-top .cat-chip {
+  flex: none;
 }
 
 .note-card h3 {

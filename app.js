@@ -14,8 +14,8 @@
     return { key: key, label: key, color: '#8a8175', tags: [] };
   }
 
-  function noteGroup(note) {
-    return note.group;
+  function noteGroups(note) {
+    return note.groups || [];
   }
 
   var ICONS = {
@@ -254,15 +254,23 @@
     return isNaN(t) ? 0 : t;
   }
 
+  function stripFrontMatter(raw) {
+    return String(raw || '').replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---\r?\n?/, '');
+  }
+
   function normalizeNote(item, content) {
     var tags = Array.isArray(item.tags) ? item.tags.map(String) : [];
-    var group = item.group || (tags.length && TAG_MAP[tags[0]] ? TAG_MAP[tags[0]].groupKey : 'tech');
+    var groups = [];
+    tags.forEach(function (t) {
+      var info = TAG_MAP[t];
+      if (info && groups.indexOf(info.groupKey) === -1) groups.push(info.groupKey);
+    });
     return {
       id: String(item.id || ''),
       title: String(item.title || '未命名笔记'),
       tags: tags,
-      group: group,
-      content: content,
+      groups: groups,
+      content: stripFrontMatter(content),
       createdAt: toTs(item.createdAt || item.updatedAt),
       updatedAt: toTs(item.updatedAt || item.createdAt)
     };
@@ -340,13 +348,13 @@
   }
 
   function groupNoteCount(groupKey) {
-    return notes.filter(function (n) { return noteGroup(n) === groupKey; }).length;
+    return notes.filter(function (n) { return noteGroups(n).indexOf(groupKey) !== -1; }).length;
   }
 
   function visibleNotes() {
     var list = notes.slice();
     if (state.activeGroup) {
-      list = list.filter(function (n) { return noteGroup(n) === state.activeGroup; });
+      list = list.filter(function (n) { return noteGroups(n).indexOf(state.activeGroup) !== -1; });
       if (state.activeTag) {
         list = list.filter(function (n) { return n.tags.indexOf(state.activeTag) !== -1; });
       }
@@ -355,8 +363,8 @@
     if (q) {
       var words = q.split(/\s+/).filter(Boolean);
       list = list.filter(function (n) {
-        var g = groupInfo(noteGroup(n));
-        var hay = (n.title + ' ' + n.content + ' ' + n.tags.join(' ') + ' ' + g.label).toLowerCase();
+        var labels = noteGroups(n).map(function (k) { return groupInfo(k).label; }).join(' ');
+        var hay = (n.title + ' ' + n.content + ' ' + n.tags.join(' ') + ' ' + labels).toLowerCase();
         return words.every(function (w) { return hay.indexOf(w) !== -1; });
       });
     }
@@ -367,11 +375,11 @@
   /* ---------- 小组件 ---------- */
 
   function tagChips(note, clickable) {
-    var g = groupInfo(noteGroup(note));
     return note.tags.map(function (t) {
-      var style = ' style="--cat:' + g.color + '"';
+      var info = TAG_MAP[t] || { groupKey: '', color: '#8a8175' };
+      var style = ' style="--cat:' + info.color + '"';
       if (clickable) {
-        return '<button type="button" class="chip cat-chip" data-action="open-tag" data-group="' + esc(noteGroup(note)) + '" data-tag="' + esc(t) + '"' + style + '><i class="dot"></i>' + esc(t) + '</button>';
+        return '<button type="button" class="chip cat-chip" data-action="open-tag" data-group="' + esc(info.groupKey) + '" data-tag="' + esc(t) + '"' + style + '><i class="dot"></i>' + esc(t) + '</button>';
       }
       return '<span class="chip cat-chip"' + style + '><i class="dot"></i>' + esc(t) + '</span>';
     }).join('');
@@ -426,10 +434,10 @@
   /* ---------- 列表视图 ---------- */
 
   function noteCard(note) {
-    var g = groupInfo(noteGroup(note));
+    var accent = (TAG_MAP[note.tags[0]] || { color: '#8a8175' }).color;
     var ex = excerpt(note.content);
-    return '<article class="note-card" data-action="open-note" data-id="' + esc(note.id) + '" tabindex="0" role="button" style="--cat:' + g.color + '">' +
-      '<div class="note-card-top">' + tagChips(note) + '</div>' +
+    return '<article class="note-card" data-action="open-note" data-id="' + esc(note.id) + '" tabindex="0" role="button" style="--cat:' + accent + '">' +
+      '<div class="note-card-top" title="标签：' + esc(note.tags.join('、')) + '">' + tagChips(note) + '</div>' +
       '<h3>' + esc(note.title) + '</h3>' +
       '<p class="note-excerpt">' + esc(ex || '暂无内容') + '</p>' +
       '<div class="note-card-foot">' +
@@ -490,8 +498,6 @@
 
   function renderOverview() {
     var total = notes.length;
-    var techCount = groupNoteCount('tech');
-    var bizCount = groupNoteCount('biz');
     var distGroups = TAG_GROUPS.map(function (g) {
       return {
         key: g.key,
@@ -511,7 +517,7 @@
     });
 
     var stats = '<div class="stat-row">' +
-      '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">技术 ' + techCount + ' 篇 · 业务 ' + bizCount + ' 篇</span></div>' +
+      '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">支持一篇文章挂多个标签</span></div>' +
       '<div class="stat-card"><span class="stat-label">标签总数</span><strong class="stat-num">' + (techTags + bizTags) + '</strong><span class="stat-hint">技术 ' + techTags + ' 个 · 业务 ' + bizTags + ' 个</span></div>' +
     '</div>';
 
@@ -535,12 +541,13 @@
     var recent = notes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; }).slice(0, 6);
     var recentHtml = recent.length
       ? '<div class="recent-list">' + recent.map(function (n) {
-          var g = groupInfo(noteGroup(n));
+          var color = (TAG_MAP[n.tags[0]] || { color: '#8a8175' }).color;
+          var labels = noteGroups(n).map(function (k) { return groupInfo(k).label; }).join(' / ');
           return '<button type="button" class="recent-item" data-action="open-note" data-id="' + esc(n.id) + '">' +
-            '<i class="dot" style="background:' + g.color + '"></i>' +
+            '<i class="dot" style="background:' + color + '"></i>' +
             '<span class="recent-text">' +
               '<span class="recent-title">' + esc(n.title) + '</span>' +
-              '<span class="recent-sub">' + esc(g.label) + ' · ' + timeAgo(n.updatedAt) + '</span>' +
+              '<span class="recent-sub">' + esc(labels) + ' · ' + timeAgo(n.updatedAt) + '</span>' +
             '</span>' +
             icon('arrow') +
           '</button>';
