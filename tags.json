@@ -4,7 +4,7 @@
       "key": "tech",
       "label": "技术",
       "color": "#5b67b0",
-      "tags": ["LLM", "Agent", "Data", "架构", "Prompt", "RAG", "微调"]
+      "tags": ["RAG", "LLM", "Agent", "Data", "Project", "Architecture"]
     },
     {
       "key": "biz",

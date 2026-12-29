@@ -29,7 +29,7 @@ python3 -m http.server 8000
 ```json
 {
   "groups": [
-    { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["LLM", "Agent", "Data", "架构", "Prompt", "RAG", "微调"] },
+    { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["RAG", "LLM", "Agent", "Data", "Project", "Architecture"] },
     { "key": "biz", "label": "业务", "color": "#b0526a", "tags": ["基础", "类器官", "抗体", "虚拟细胞"] }
   ]
 }
@@ -97,9 +97,8 @@ updatedAt: 2026-12-27
 ├── tags.json           # 标签分类与标签的固定定义
 ├── notes/              # 笔记（*.md）与自动生成的 index.json
 ├── images/             # 笔记引用的图片
-├── scripts/
-│   └── build-notes.mjs # 校验标签并生成 notes/index.json
-└── deploy.sh           # 一键发布脚本（生成索引并推送到 GitHub）
+└── scripts/
+    └── build-notes.mjs # 校验标签并生成 notes/index.json
 ```
 
 ## 部署（GitHub Pages）
@@ -114,14 +113,16 @@ updatedAt: 2026-12-27
 
 > 免费账号的 GitHub Pages 要求仓库为公开仓库（Public）；私有仓库需要 GitHub Pro/Team。
 
-之后每次发布只需执行：
+之后每次发布：
 
 ```bash
-./deploy.sh            # 自动生成笔记索引、提交本地改动并推送 main
-./deploy.sh "提交说明"  # 自定义提交说明
+node scripts/build-notes.mjs   # 重新生成 notes/index.json
+git add -A
+git commit -m "提交说明"
+git push origin main
 ```
 
-`deploy.sh` 会先运行 `scripts/build-notes.mjs` 重新生成 `notes/index.json`，再提交并推送。推送成功后 GitHub 会自动重新构建，稍等片刻即可访问站点地址。
+推送到 `main` 后 GitHub 会自动重新发布，稍等片刻即可访问站点地址。
 
 ## 技术栈
 
