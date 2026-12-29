@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-label="临床试验 I、II、III 期的目标与规模对比，以及生物药免疫原性监测与成功率">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--violet:#5f55a8;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--violet:#aaa1f0}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .s-border{stroke:var(--border)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="430" rx="22" class="bg"/>
+  <text x="40" y="46" font-size="22" font-weight="700" class="txt">临床试验：I → II → III 期</text>
+  <text x="920" y="46" font-size="13" text-anchor="end" class="muted">规模逐期放大 · 免疫原性监测贯穿全程</text>
+
+  <!-- I 期 -->
+  <rect x="48" y="88" width="264" height="182" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="64" y="126" font-size="20" font-weight="700" class="blue">I 期</text>
+  <text x="296" y="126" text-anchor="end" font-size="12" class="muted">安全性 · 耐受性 · PK/PD</text>
+  <line x1="64" y1="142" x2="296" y2="142" class="st-border" stroke-width="1.2"/>
+  <text x="64" y="170" font-size="12.5" class="muted">目标：安全性与耐受性、PK/PD</text>
+  <text x="64" y="194" font-size="12.5" class="muted">20–100 人（健康志愿者 / 患者）</text>
+  <text x="64" y="218" font-size="12.5" class="muted">剂量递增 → 推荐剂量</text>
+  <text x="64" y="242" font-size="12.5" class="muted">同步建立 ADA 免疫原性监测</text>
+  <text x="64" y="264" font-size="12" class="blue">退出原因：安全性或 PK 不达标</text>
+
+  <!-- II 期 -->
+  <rect x="348" y="88" width="264" height="182" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="364" y="126" font-size="20" font-weight="700" class="teal">II 期</text>
+  <text x="596" y="126" text-anchor="end" font-size="12" class="muted">初步有效性 · 剂量探索</text>
+  <line x1="364" y1="142" x2="596" y2="142" class="st-border" stroke-width="1.2"/>
+  <text x="364" y="170" font-size="12.5" class="muted">目标：初步有效性 + 剂量探索</text>
+  <text x="364" y="194" font-size="12.5" class="muted">100–300 名患者</text>
+  <text x="364" y="218" font-size="12.5" class="muted">概念验证 PoC；IIa / IIb 分步</text>
+  <text x="364" y="242" font-size="12.5" class="muted">评估 ADA 对暴露与疗效的影响</text>
+  <text x="364" y="264" font-size="12" class="teal">退出原因：无效或疗效不足</text>
+
+  <!-- III 期 -->
+  <rect x="648" y="88" width="264" height="182" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="664" y="126" font-size="20" font-weight="700" class="rose">III 期</text>
+  <text x="896" y="126" text-anchor="end" font-size="12" class="muted">确证性 · 支持注册</text>
+  <line x1="664" y1="142" x2="896" y2="142" class="st-border" stroke-width="1.2"/>
+  <text x="664" y="170" font-size="12.5" class="muted">目标：确证性证据</text>
+  <text x="664" y="194" font-size="12.5" class="muted">数百至数千人，多中心</text>
+  <text x="664" y="218" font-size="12.5" class="muted">随机对照（RCT）、双盲、主要终点</text>
+  <text x="664" y="242" font-size="12.5" class="muted">长期给药、依从性与冷链配送</text>
+  <text x="664" y="264" font-size="12" class="rose">退出原因：未达主要终点</text>
+
+  <!-- 阶段间箭头 -->
+  <line x1="316" y1="176" x2="342" y2="176" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="616" y1="176" x2="642" y2="176" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 成功率面板 -->
+  <rect x="48" y="296" width="864" height="92" rx="16" class="panel s-border" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="480" y="330" text-anchor="middle" font-size="15" font-weight="600" class="txt">从 I 期到获批：整体成功率约 10%–15%，疗效不足是第一大失败原因</text>
+  <text x="480" y="360" text-anchor="middle" font-size="13" class="muted">生物药特色：半衰期长（常数周一次）· 多为注射给药 · ADA 监测贯穿全程 · 关注免疫原性与细胞因子释放</text>
+</svg>

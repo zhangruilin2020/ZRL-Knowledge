@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="生物药新药研发全流程：从疾病生物学、未满足的临床需求到获批上市">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .s-border{stroke:var(--border)}
+    .st-blue{stroke:var(--blue)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-rose{stroke:var(--rose)}
+    .st-violet{stroke:var(--violet)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="46" font-size="22" font-weight="700" class="txt">生物药新药研发全流程</text>
+  <text x="920" y="46" font-size="13" text-anchor="end" class="muted">从临床需求出发，到获批上市</text>
+
+  <!-- Row A：药物发现与候选优化 -->
+  <rect x="48" y="104" width="180" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="138" y="140" text-anchor="middle" font-size="17" font-weight="700" class="blue">疾病生物学</text>
+  <text x="138" y="160" text-anchor="middle" font-size="12" class="muted">未满足的临床需求</text>
+  <text x="138" y="178" text-anchor="middle" font-size="11" class="muted">机制 · 遗传学 · 标志物</text>
+
+  <line x1="234" y1="150" x2="270" y2="150" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="276" y="104" width="180" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="366" y="140" text-anchor="middle" font-size="17" font-weight="700" class="blue">靶点发现与验证</text>
+  <text x="366" y="160" text-anchor="middle" font-size="11" class="muted">胞外 / 膜表面靶点 · 表位</text>
+  <text x="366" y="178" text-anchor="middle" font-size="11" class="muted">遗传学证据 · 种属相关性</text>
+
+  <line x1="462" y1="150" x2="498" y2="150" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="504" y="104" width="180" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="594" y="140" text-anchor="middle" font-size="17" font-weight="700" class="blue">候选分子发现</text>
+  <text x="594" y="160" text-anchor="middle" font-size="11" class="muted">抗体 · 融合蛋白 · 重组蛋白</text>
+  <text x="594" y="178" text-anchor="middle" font-size="11" class="muted">亲和力 · 功能活性 · 种属交叉</text>
+
+  <line x1="690" y1="150" x2="726" y2="150" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="732" y="104" width="180" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="822" y="140" text-anchor="middle" font-size="17" font-weight="700" class="blue">分子优化与成药性</text>
+  <text x="822" y="160" text-anchor="middle" font-size="11" class="muted">亲和力 · 人源化 · Fc 工程</text>
+  <text x="822" y="178" text-anchor="middle" font-size="11" class="muted">稳定性 · 抗聚集 · 免疫原性</text>
+
+  <!-- 拐弯：Row A → Row B -->
+  <line x1="822" y1="200" x2="822" y2="244" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Row B：从右往左 -->
+  <rect x="732" y="250" width="180" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="822" y="286" text-anchor="middle" font-size="17" font-weight="700" class="blue">开发候选分子 DC</text>
+  <text x="822" y="306" text-anchor="middle" font-size="12" class="muted">1–2 个开发候选</text>
+  <text x="822" y="324" text-anchor="middle" font-size="11" class="muted">进入工艺开发与临床前</text>
+
+  <line x1="726" y1="296" x2="690" y2="296" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="504" y="250" width="180" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="594" y="286" text-anchor="middle" font-size="17" font-weight="700" class="amber">工艺开发与 CMC</text>
+  <text x="594" y="306" text-anchor="middle" font-size="11" class="muted">细胞株 · 上游 · 下游 · 制剂</text>
+  <text x="594" y="324" text-anchor="middle" font-size="11" class="muted">CQA · 工艺即产品</text>
+
+  <line x1="498" y1="296" x2="462" y2="296" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="276" y="250" width="180" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="366" y="286" text-anchor="middle" font-size="17" font-weight="700" class="amber">临床前研究</text>
+  <text x="366" y="306" text-anchor="middle" font-size="11" class="muted">药效 · PK/PD · 毒理</text>
+  <text x="366" y="324" text-anchor="middle" font-size="11" class="muted">种属相关性 · GLP</text>
+
+  <line x1="270" y1="296" x2="234" y2="296" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="48" y="250" width="180" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="138" y="286" text-anchor="middle" font-size="17" font-weight="700" class="amber">IND 申请</text>
+  <text x="138" y="306" text-anchor="middle" font-size="11" class="muted">向 NMPA / FDA 提交</text>
+  <text x="138" y="324" text-anchor="middle" font-size="11" class="muted">获批后方可上人</text>
+
+  <!-- 拐弯：Row B → Row C -->
+  <line x1="138" y1="346" x2="138" y2="390" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Row C：审评 → 上市 -->
+  <rect x="48" y="396" width="244" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="170" y="428" text-anchor="middle" font-size="16" font-weight="700" class="rose">临床 I / II / III 期</text>
+  <text x="170" y="450" text-anchor="middle" font-size="11" class="muted">安全性 → 有效性 → 确证性</text>
+  <text x="170" y="468" text-anchor="middle" font-size="11" class="muted">ADA 免疫原性监测贯穿全程</text>
+
+  <line x1="298" y1="442" x2="332" y2="442" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="338" y="396" width="208" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="442" y="428" text-anchor="middle" font-size="16" font-weight="700" class="violet">BLA 申报与审评</text>
+  <text x="442" y="450" text-anchor="middle" font-size="11" class="muted">技术审评 · 现场核查 · GMP 检查</text>
+  <text x="442" y="468" text-anchor="middle" font-size="11" class="muted">生物制品许可申请</text>
+
+  <line x1="552" y1="442" x2="586" y2="442" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <rect x="592" y="396" width="320" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <text x="752" y="428" text-anchor="middle" font-size="16" font-weight="700" class="teal">获批上市与上市后</text>
+  <text x="752" y="450" text-anchor="middle" font-size="11" class="muted">产能放大 · 冷链 · IV 期 · 药物警戒</text>
+  <text x="752" y="468" text-anchor="middle" font-size="11" class="muted">生命周期管理 · 生物类似药</text>
+
+  <text x="480" y="520" text-anchor="middle" font-size="12.5" class="muted">工艺开发与 CMC 与发现、临床前、临床并行推进，是生物药区别于小分子的核心特征</text>
+</svg>

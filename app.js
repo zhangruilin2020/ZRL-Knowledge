@@ -1,4 +1,4 @@
-/* ZRL的Coding提瓦特（只读展示） */
+/* Coding提瓦特（只读展示） */
 (function () {
   'use strict';
 

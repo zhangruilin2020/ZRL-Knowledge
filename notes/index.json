@@ -1,6 +1,17 @@
 {
   "notes": [
     {
+      "id": "biologic-drug-rd",
+      "title": "生物药新药研发：从临床需求到药品上市",
+      "tags": [
+        "生信基础",
+        "药物发现"
+      ],
+      "createdAt": "2026-04-24",
+      "updatedAt": "2026-04-24",
+      "file": "biologic-drug-rd.md"
+    },
+    {
       "id": "gene-expression",
       "title": "基因表达：从核苷酸到蛋白质",
       "tags": [
