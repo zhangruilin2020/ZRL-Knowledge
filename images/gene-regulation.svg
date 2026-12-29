@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="基因表达调控层次：表观遗传、转录、转录后、翻译、翻译后五个环节">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .s-border{stroke:var(--border)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" rx="22" class="bg"/>
+  <text x="40" y="44" font-size="22" font-weight="700" class="txt">基因表达调控：从 DNA 到蛋白质的五个开关</text>
+
+  <!-- ① 表观遗传 -->
+  <rect x="67" y="70" width="206" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <circle cx="93" cy="100" r="10" class="blue"/>
+  <text x="93" y="104.5" text-anchor="middle" font-size="12" font-weight="700" class="panel">1</text>
+  <text x="111" y="106" font-size="16" font-weight="700" class="blue">表观遗传</text>
+  <text x="87" y="134" font-size="13" class="muted">DNA 甲基化、组蛋白修饰</text>
+  <text x="87" y="154" font-size="12" class="blue">开关问题：能不能被读</text>
+
+  <!-- ② 转录调控 -->
+  <rect x="229" y="172" width="212" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <circle cx="255" cy="202" r="10" class="amber"/>
+  <text x="255" y="206.5" text-anchor="middle" font-size="12" font-weight="700" class="panel">2</text>
+  <text x="273" y="208" font-size="16" font-weight="700" class="amber">转录调控</text>
+  <text x="249" y="236" font-size="13" class="muted">转录因子结合启动子</text>
+  <text x="249" y="256" font-size="12" class="amber">开关问题：转录出多少 mRNA</text>
+
+  <!-- ③ 转录后调控 -->
+  <rect x="397" y="70" width="206" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <circle cx="423" cy="100" r="10" class="rose"/>
+  <text x="423" y="104.5" text-anchor="middle" font-size="12" font-weight="700" class="panel">3</text>
+  <text x="441" y="106" font-size="16" font-weight="700" class="rose">转录后调控</text>
+  <text x="417" y="134" font-size="13" class="muted">可变剪接、mRNA 稳定性</text>
+  <text x="417" y="154" font-size="12" class="rose">开关问题：怎么剪、能活多久</text>
+
+  <!-- ④ 翻译调控 -->
+  <rect x="559" y="172" width="212" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <circle cx="585" cy="202" r="10" class="violet"/>
+  <text x="585" y="206.5" text-anchor="middle" font-size="12" font-weight="700" class="panel">4</text>
+  <text x="603" y="208" font-size="16" font-weight="700" class="violet">翻译调控</text>
+  <text x="579" y="236" font-size="13" class="muted">核糖体可及性、miRNA 抑制</text>
+  <text x="579" y="256" font-size="12" class="violet">开关问题：翻不翻译</text>
+
+  <!-- ⑤ 翻译后调控 -->
+  <rect x="727" y="70" width="206" height="92" rx="16" class="panel s-border" stroke-width="1.5"/>
+  <circle cx="753" cy="100" r="10" class="teal"/>
+  <text x="753" y="104.5" text-anchor="middle" font-size="12" font-weight="700" class="panel">5</text>
+  <text x="771" y="106" font-size="16" font-weight="700" class="teal">翻译后调控</text>
+  <text x="747" y="134" font-size="13" class="muted">修饰、泛素-蛋白酶体降解</text>
+  <text x="747" y="154" font-size="12" class="teal">开关问题：改不改、留多久</text>
+
+  <!-- 连接线 -->
+  <g fill="none" stroke-width="2" stroke-dasharray="5 5">
+    <line x1="170" y1="162" x2="170" y2="286" class="st-blue"/>
+    <line x1="335" y1="264" x2="335" y2="324" class="st-amber"/>
+    <line x1="500" y1="162" x2="500" y2="286" class="st-rose"/>
+    <line x1="665" y1="264" x2="665" y2="324" class="st-violet"/>
+    <line x1="830" y1="162" x2="830" y2="286" class="st-teal"/>
+  </g>
+
+  <!-- 主线：DNA → mRNA → 蛋白质 -->
+  <rect x="70" y="286" width="200" height="80" rx="18" class="panel st-blue" stroke-width="2.5"/>
+  <text x="170" y="322" text-anchor="middle" font-size="22" font-weight="700" class="blue">DNA</text>
+  <text x="170" y="346" text-anchor="middle" font-size="13" class="muted">基因 · 遗传信息</text>
+
+  <line x1="276" y1="326" x2="392" y2="326" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="335" y="350" text-anchor="middle" font-size="15" font-weight="700" class="txt">转录</text>
+
+  <rect x="400" y="286" width="200" height="80" rx="18" class="panel st-rose" stroke-width="2.5"/>
+  <text x="500" y="322" text-anchor="middle" font-size="22" font-weight="700" class="rose">mRNA</text>
+  <text x="500" y="346" text-anchor="middle" font-size="13" class="muted">信使 RNA</text>
+
+  <line x1="606" y1="326" x2="722" y2="326" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="665" y="350" text-anchor="middle" font-size="15" font-weight="700" class="txt">翻译</text>
+
+  <rect x="730" y="286" width="200" height="80" rx="18" class="panel st-teal" stroke-width="2.5"/>
+  <text x="830" y="322" text-anchor="middle" font-size="22" font-weight="700" class="teal">蛋白质</text>
+  <text x="830" y="346" text-anchor="middle" font-size="13" class="muted">执行生命功能</text>
+
+  <!-- 底部说明 -->
+  <text x="480" y="424" text-anchor="middle" font-size="15" class="txt">同一套 DNA，在不同细胞或时期会打开不同的开关，决定表达哪些基因、表达多少</text>
+  <text x="480" y="450" text-anchor="middle" font-size="13" class="muted">越靠前的调控越“源头”，越靠后的调控越“精细”；蛋白质降解属于翻译后调控</text>
+</svg>

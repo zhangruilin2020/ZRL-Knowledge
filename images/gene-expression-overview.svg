@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="中心法则：DNA 转录为 mRNA，再翻译为蛋白质">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .teal-soft{fill:var(--teal-soft)}
+    .s-border{stroke:var(--border)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="22" class="bg"/>
+  <text x="40" y="46" font-size="22" font-weight="700" class="txt">中心法则：基因表达主线</text>
+  <text x="920" y="46" font-size="13" text-anchor="end" class="muted">信息单向流动</text>
+
+  <!-- DNA -->
+  <rect x="60" y="120" width="220" height="160" rx="18" class="panel s-border" stroke-width="1.5"/>
+  <g fill="none" stroke-width="5" stroke-linecap="round">
+    <path d="M92 172 C110 140 128 140 146 172 S182 204 200 172 S236 140 254 172" class="st-blue"/>
+    <path d="M92 172 C110 204 128 204 146 172 S182 140 200 172 S236 204 254 172" class="st-blue" opacity=".55"/>
+  </g>
+  <g class="st-border" stroke-width="2">
+    <line x1="119" y1="153" x2="119" y2="191"/>
+    <line x1="173" y1="153" x2="173" y2="191"/>
+    <line x1="227" y1="153" x2="227" y2="191"/>
+  </g>
+  <text x="170" y="236" text-anchor="middle" font-size="26" font-weight="700" class="blue">DNA</text>
+  <text x="170" y="258" text-anchor="middle" font-size="13" class="muted">脱氧核糖核酸</text>
+
+  <!-- 转录 arrow -->
+  <line x1="288" y1="200" x2="380" y2="200" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="334" y="184" text-anchor="middle" font-size="19" font-weight="700" class="txt">转录</text>
+  <text x="334" y="222" text-anchor="middle" font-size="12" class="muted">Transcription</text>
+
+  <!-- mRNA -->
+  <rect x="390" y="120" width="220" height="160" rx="18" class="panel s-border" stroke-width="1.5"/>
+  <path d="M420 172 C438 142 456 142 474 172 S510 202 528 172 S564 142 582 172" fill="none" class="st-rose" stroke-width="5" stroke-linecap="round"/>
+  <text x="500" y="236" text-anchor="middle" font-size="26" font-weight="700" class="rose">mRNA</text>
+  <text x="500" y="258" text-anchor="middle" font-size="13" class="muted">信使 RNA</text>
+
+  <!-- 翻译 arrow -->
+  <line x1="618" y1="200" x2="710" y2="200" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="664" y="184" text-anchor="middle" font-size="19" font-weight="700" class="txt">翻译</text>
+  <text x="664" y="222" text-anchor="middle" font-size="12" class="muted">Translation</text>
+
+  <!-- 蛋白质 -->
+  <rect x="715" y="120" width="205" height="160" rx="18" class="panel s-border" stroke-width="1.5"/>
+  <path d="M750 180 L795 164 L840 184 L885 166" fill="none" class="st-teal" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/>
+  <g class="teal-soft st-teal" stroke-width="3">
+    <circle cx="750" cy="180" r="13"/>
+    <circle cx="795" cy="164" r="13"/>
+    <circle cx="840" cy="184" r="13"/>
+    <circle cx="885" cy="166" r="13"/>
+  </g>
+  <text x="817" y="236" text-anchor="middle" font-size="24" font-weight="700" class="teal">蛋白质</text>
+  <text x="817" y="258" text-anchor="middle" font-size="13" class="muted">多肽链折叠而成</text>
+
+  <!-- 底部提示 -->
+  <rect x="60" y="318" width="842" height="84" rx="16" class="panel s-border" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="481" y="352" text-anchor="middle" font-size="17" font-weight="600" class="txt">碱基互补配对：A = T（DNA）、A = U（RNA），G ≡ C</text>
+  <text x="481" y="380" text-anchor="middle" font-size="14" class="muted">转录出的 mRNA 沿 5' → 3' 合成；翻译时 mRNA 也按 5' → 3' 被读取</text>
+</svg>

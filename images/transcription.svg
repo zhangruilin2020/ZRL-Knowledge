@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" role="img" aria-label="转录：DNA 双链局部解旋，RNA 聚合酶以模板链为模板合成 mRNA">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .amber{fill:var(--amber)}
+    .amber-soft{fill:var(--amber-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-amber{stroke:var(--amber)}
+  </style>
+
+  <rect width="960" height="470" rx="22" class="bg"/>
+  <text x="40" y="44" font-size="22" font-weight="700" class="txt">转录：以 DNA 为模板合成 mRNA</text>
+  <text x="920" y="44" font-size="13" text-anchor="end" class="muted">真核生物发生在细胞核内</text>
+
+  <!-- RNA 聚合酶 -->
+  <ellipse cx="480" cy="230" rx="205" ry="110" class="amber-soft st-amber" stroke-width="2.5" fill-opacity=".7" stroke-opacity=".85"/>
+
+  <!-- DNA 双链区的碱基对 -->
+  <g class="st-blue" stroke-width="2.5" opacity=".3">
+    <line x1="85" y1="203" x2="85" y2="257"/>
+    <line x1="115" y1="203" x2="115" y2="257"/>
+    <line x1="145" y1="203" x2="145" y2="257"/>
+    <line x1="175" y1="203" x2="175" y2="257"/>
+    <line x1="205" y1="203" x2="205" y2="257"/>
+    <line x1="235" y1="203" x2="235" y2="257"/>
+    <line x1="705" y1="203" x2="705" y2="257"/>
+    <line x1="735" y1="203" x2="735" y2="257"/>
+    <line x1="765" y1="203" x2="765" y2="257"/>
+    <line x1="795" y1="203" x2="795" y2="257"/>
+    <line x1="825" y1="203" x2="825" y2="257"/>
+    <line x1="855" y1="203" x2="855" y2="257"/>
+    <line x1="885" y1="203" x2="885" y2="257"/>
+  </g>
+
+  <!-- DNA 双链（中间解旋成泡） -->
+  <path d="M60 195 L275 195 C320 195 335 148 385 148 L575 148 C625 148 640 195 685 195 L900 195" fill="none" class="st-blue" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <path d="M60 265 L275 265 C320 265 335 312 385 312 L575 312 C625 312 640 265 685 265 L900 265" fill="none" class="st-blue" stroke-width="5" stroke-linecap="round"/>
+
+  <text x="70" y="170" font-size="14" class="muted">DNA 编码链 <tspan class="blue" font-weight="600">5' → 3'</tspan></text>
+  <text x="70" y="298" font-size="14" class="muted">DNA 模板链 <tspan class="blue" font-weight="600">3' → 5'</tspan></text>
+
+  <!-- mRNA 与模板链之间的碱基配对 -->
+  <g class="st-rose" stroke-width="2.5" opacity=".55">
+    <line x1="445" y1="288" x2="445" y2="306"/>
+    <line x1="465" y1="288" x2="465" y2="306"/>
+    <line x1="485" y1="288" x2="485" y2="306"/>
+    <line x1="505" y1="288" x2="505" y2="306"/>
+    <line x1="525" y1="288" x2="525" y2="306"/>
+    <line x1="545" y1="288" x2="545" y2="306"/>
+    <line x1="565" y1="288" x2="565" y2="306"/>
+  </g>
+
+  <!-- mRNA 新生链 -->
+  <path d="M580 282 L445 282 C400 282 370 250 330 238" fill="none" class="st-rose" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="318" y="243" text-anchor="end" font-size="15" font-weight="700" class="rose">5'</text>
+  <text x="589" y="274" font-size="15" font-weight="700" class="rose">3'</text>
+  <text x="480" y="214" text-anchor="middle" font-size="17" font-weight="700" class="rose">mRNA 新生链</text>
+  <text x="480" y="238" text-anchor="middle" font-size="13" class="muted">按 5' → 3' 方向延伸</text>
+
+  <!-- 标注 -->
+  <text x="540" y="372" text-anchor="middle" font-size="15" font-weight="600" class="amber">RNA 聚合酶：解开 DNA 双链并催化 RNA 合成</text>
+  <text x="480" y="428" text-anchor="middle" font-size="15" class="muted">配对规则：模板链 A → mRNA U　T → A　G → C　C → G</text>
+  <text x="480" y="452" text-anchor="middle" font-size="13" class="muted">RNA 聚合酶沿模板链 3' → 5' 移动；mRNA 的 5' 端先合成并先离开模板</text>
+</svg>

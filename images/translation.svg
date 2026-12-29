@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-label="翻译：核糖体沿 mRNA 移动，tRNA 按密码子搬运氨基酸并连成多肽链">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber{fill:var(--amber)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet{fill:var(--violet)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+  </style>
+
+  <rect width="960" height="520" rx="22" class="bg"/>
+  <text x="40" y="44" font-size="22" font-weight="700" class="txt">翻译：核糖体把密码子读成氨基酸序列</text>
+  <text x="920" y="44" font-size="13" text-anchor="end" class="muted">发生在细胞质的核糖体上</text>
+
+  <!-- 核糖体 -->
+  <rect x="235" y="112" width="490" height="244" rx="88" class="amber-soft st-amber" stroke-width="2.5" fill-opacity=".6"/>
+  <rect x="250" y="346" width="460" height="64" rx="26" class="amber-soft st-amber" stroke-width="2" fill-opacity=".85"/>
+
+  <!-- mRNA 密码子 -->
+  <g class="panel st-rose" stroke-width="2">
+    <rect x="155" y="364" width="100" height="34" rx="9"/>
+    <rect x="265" y="364" width="100" height="34" rx="9"/>
+    <rect x="375" y="364" width="100" height="34" rx="9"/>
+    <rect x="485" y="364" width="100" height="34" rx="9"/>
+    <rect x="595" y="364" width="100" height="34" rx="9"/>
+    <rect x="705" y="364" width="100" height="34" rx="9"/>
+  </g>
+  <g class="rose" font-size="16" font-weight="700" text-anchor="middle">
+    <text x="205" y="386">AUG</text>
+    <text x="315" y="386">UUU</text>
+    <text x="425" y="386">CCG</text>
+    <text x="535" y="386">GCA</text>
+    <text x="645" y="386">UAU</text>
+    <text x="755" y="386">UAA</text>
+  </g>
+  <text x="95" y="387" text-anchor="middle" font-size="16" font-weight="700" class="rose">mRNA</text>
+  <text x="148" y="386" text-anchor="end" font-size="13" font-weight="700" class="rose">5'</text>
+  <text x="812" y="386" text-anchor="start" font-size="13" font-weight="700" class="rose">3'</text>
+
+  <!-- 携带肽链的 tRNA（P 位点） -->
+  <path d="M299 180 L329 194 L360 210 L392 228 L425 249" fill="none" class="st-teal" stroke-width="3.5" stroke-linejoin="round" opacity=".7"/>
+  <g class="teal-soft st-teal" stroke-width="2.5">
+    <circle cx="299" cy="180" r="14"/>
+    <circle cx="329" cy="194" r="14"/>
+    <circle cx="360" cy="210" r="14"/>
+    <circle cx="392" cy="228" r="14"/>
+    <circle cx="425" cy="249" r="14"/>
+  </g>
+  <rect x="388" y="264" width="74" height="94" rx="24" class="violet-soft st-violet" stroke-width="2.5"/>
+  <text x="425" y="350" text-anchor="middle" font-size="15" font-weight="700" class="violet">GGC</text>
+
+  <!-- 新来的 tRNA（A 位点） -->
+  <line x1="535" y1="265" x2="535" y2="272" class="st-teal" stroke-width="2.5"/>
+  <circle cx="535" cy="252" r="15" class="teal-soft st-teal" stroke-width="2.5"/>
+  <rect x="498" y="272" width="74" height="86" rx="24" class="violet-soft st-violet" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="535" y="348" text-anchor="middle" font-size="15" font-weight="700" class="violet">CGU</text>
+
+  <!-- 核糖体内的标注 -->
+  <text x="250" y="146" font-size="16" font-weight="700" class="teal">多肽链</text>
+  <text x="700" y="148" text-anchor="end" font-size="16" font-weight="700" class="amber">核糖体（Ribosome）</text>
+  <text x="378" y="336" text-anchor="end" font-size="13" class="violet">tRNA（携带肽链）</text>
+  <text x="557" y="257" font-size="13" class="teal">氨基酸</text>
+  <text x="583" y="320" font-size="13" class="violet">新来的 tRNA</text>
+
+  <!-- 底部说明 -->
+  <text x="205" y="432" text-anchor="middle" font-size="13" class="muted">起始密码子</text>
+  <text x="755" y="432" text-anchor="middle" font-size="13" class="muted">终止密码子</text>
+  <text x="480" y="464" text-anchor="middle" font-size="15" class="txt">3 个相邻碱基 = 1 个密码子 = 1 个氨基酸；tRNA 的反密码子与密码子互补配对</text>
+  <text x="480" y="490" text-anchor="middle" font-size="13.5" class="muted">多肽链从 N 端向 C 端延伸；遇到终止密码子（UAA / UAG / UGA）翻译终止</text>
+</svg>
