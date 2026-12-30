@@ -22,6 +22,8 @@ python3 -m http.server 8000
 # 访问 http://localhost:8000
 ```
 
+- `build-notes.mjs` 会把 `styles.css`、`app.js` 的内容哈希写进 `index.html` 的引用，页面运行时会自动给 `tags.json`、`notes/index.json`、Markdown 与图片请求加时间戳，发布后浏览器会自动获取新版本，无需手动清缓存
+
 ## 标签定义
 
 标签分类和标签统一在根目录 `tags.json` 中固定定义：
@@ -101,7 +103,7 @@ updatedAt: 2026-12-27
 ├── images/             # 笔记引用的图片
 │   └── <笔记 id>/      # 每篇笔记一个子目录，与笔记文件名一致
 └── scripts/
-    └── build-notes.mjs # 校验标签并生成 notes/index.json
+    └── build-notes.mjs # 校验标签、生成 notes/index.json，并更新 index.html 资源版本号
 ```
 
 ## 部署（GitHub Pages）

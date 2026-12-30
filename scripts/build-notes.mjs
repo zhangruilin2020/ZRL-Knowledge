@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 读取 tags.json，扫描 notes/*.md，校验标签并生成 notes/index.json
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -86,3 +87,25 @@ if (errors.length) {
 
 fs.writeFileSync(path.join(notesDir, 'index.json'), JSON.stringify({ notes }, null, 2) + '\n');
 console.log(`已生成 notes/index.json（${notes.length} 条笔记）`);
+
+function shortHash(file) {
+  if (!fs.existsSync(file)) return '';
+  return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+}
+
+function stampAssetRefs() {
+  const indexPath = path.join(root, 'index.html');
+  if (!fs.existsSync(indexPath)) return false;
+  const cssHash = shortHash(path.join(root, 'styles.css'));
+  const jsHash = shortHash(path.join(root, 'app.js'));
+  if (!cssHash || !jsHash) return false;
+  const before = fs.readFileSync(indexPath, 'utf8');
+  const html = before
+    .replace(/(href=")(?:\.\/)?styles\.css(?:\?v=[^"]*)?"/g, `$1styles.css?v=${cssHash}"`)
+    .replace(/(src=")(?:\.\/)?app\.js(?:\?v=[^"]*)?"/g, `$1app.js?v=${jsHash}"`);
+  if (html === before) return false;
+  fs.writeFileSync(indexPath, html);
+  return true;
+}
+
+if (stampAssetRefs()) console.log('已刷新 index.html 中的资源版本号');

@@ -2,6 +2,8 @@
 (function () {
   'use strict';
 
+  var DATA_VERSION = Date.now();
+
   /* ---------- 标签定义（来自 tags.json） ---------- */
 
   var TAG_GROUPS = [];
@@ -41,6 +43,10 @@
       .replace(/'/g, '&#39;');
   }
 
+  function freshUrl(url) {
+    return url + (url.indexOf('?') === -1 ? '?' : '&') + 'v=' + DATA_VERSION;
+  }
+
   function pad(n) {
     return n < 10 ? '0' + n : '' + n;
   }
@@ -77,6 +83,7 @@
     });
     s = s.replace(/!\[([^\]]*)\]\(([^\s)]+)\)/g, function (_, alt, src) {
       src = src.replace(/^\.\.\//, '');
+      if (!/^https?:\/\//i.test(src)) src = freshUrl(src);
       return '<img src="' + src + '" alt="' + alt + '" loading="lazy">';
     });
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
@@ -292,7 +299,7 @@
   }
 
   function loadTags() {
-    return fetch('tags.json', { cache: 'no-cache' })
+    return fetch(freshUrl('tags.json'), { cache: 'no-cache' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -311,7 +318,7 @@
   function loadNotes() {
     loadTags()
       .then(function () {
-        return fetch('notes/index.json', { cache: 'no-cache' });
+        return fetch(freshUrl('notes/index.json'), { cache: 'no-cache' });
       })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -321,7 +328,7 @@
         var list = (data && data.notes) || [];
         return Promise.all(list.map(function (item) {
           var file = item.file || item.id + '.md';
-          return fetch('notes/' + encodeURIComponent(file), { cache: 'no-cache' })
+          return fetch(freshUrl('notes/' + encodeURIComponent(file)), { cache: 'no-cache' })
             .then(function (res) {
               if (!res.ok) throw new Error('HTTP ' + res.status);
               return res.text();
