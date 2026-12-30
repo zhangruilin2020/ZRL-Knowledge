@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="自注意力：Q 与每个位置的 K 打分、缩放、softmax，再对 V 加权求和">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="500" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">自注意力：Query 与每个位置的 Key 打分，再对 Value 加权求和</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">缩放点积注意力 Scaled Dot-Product Attention</text>
+
+  <!-- 公式 -->
+  <rect x="40" y="64" width="880" height="62" rx="14" class="panel st-border" stroke-width="1.5"/>
+  <text x="480" y="93" text-anchor="middle" font-size="19" font-weight="700" class="txt">Attention(Q, K, V) = softmax(QKᵀ / √d_k) V</text>
+  <text x="480" y="115" text-anchor="middle" font-size="12.5" class="muted">除以 √d_k：防止点积随维度变大导致 softmax 饱和、梯度变小</text>
+
+  <!-- ① 生成 Q / K / V -->
+  <rect x="40" y="150" width="195" height="210" rx="14" class="panel st-border" stroke-width="1.5"/>
+  <text x="137" y="180" text-anchor="middle" font-size="14.5" font-weight="700" class="txt">① 生成 Q / K / V</text>
+  <text x="137" y="218" text-anchor="middle" font-size="15" font-weight="700" class="blue">q = xW_Q</text>
+  <text x="137" y="237" text-anchor="middle" font-size="11.5" class="muted">Query（查询）</text>
+  <text x="137" y="268" text-anchor="middle" font-size="15" font-weight="700" class="teal">k = xW_K</text>
+  <text x="137" y="287" text-anchor="middle" font-size="11.5" class="muted">Key（键）</text>
+  <text x="137" y="318" text-anchor="middle" font-size="15" font-weight="700" class="rose">v = xW_V</text>
+  <text x="137" y="337" text-anchor="middle" font-size="11.5" class="muted">Value（值）</text>
+
+  <line x1="235" y1="255" x2="251" y2="255" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ② 打分并缩放 -->
+  <rect x="257" y="150" width="220" height="210" rx="14" class="panel st-border" stroke-width="1.5"/>
+  <text x="367" y="180" text-anchor="middle" font-size="14.5" font-weight="700" class="txt">② 打分并缩放</text>
+  <text x="367" y="222" text-anchor="middle" font-size="16" font-weight="700" class="txt">q_i · k_j / √d_k</text>
+  <text x="367" y="248" text-anchor="middle" font-size="12.5" class="muted">q 与每个位置的 k 做点积</text>
+  <text x="367" y="268" text-anchor="middle" font-size="12.5" class="muted">再除以 √d_k</text>
+  <rect x="295" y="296" width="42" height="26" rx="8" class="blue-soft st-blue" stroke-width="1.2"/>
+  <text x="316" y="314" text-anchor="middle" font-size="12.5" font-weight="600" class="blue">k₁</text>
+  <rect x="346" y="296" width="42" height="26" rx="8" class="blue-soft st-blue" stroke-width="1.2"/>
+  <text x="367" y="314" text-anchor="middle" font-size="12.5" font-weight="600" class="blue">k₂</text>
+  <rect x="397" y="296" width="42" height="26" rx="8" class="blue-soft st-blue" stroke-width="1.2"/>
+  <text x="418" y="314" text-anchor="middle" font-size="12.5" font-weight="600" class="blue">k₃</text>
+  <text x="367" y="342" text-anchor="middle" font-size="11.5" class="muted">每个位置都有一个 k</text>
+
+  <line x1="477" y1="255" x2="493" y2="255" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ③ Softmax -->
+  <rect x="499" y="150" width="190" height="210" rx="14" class="panel st-border" stroke-width="1.5"/>
+  <text x="594" y="180" text-anchor="middle" font-size="14.5" font-weight="700" class="txt">③ Softmax</text>
+  <rect x="526" y="272" width="26" height="30" rx="5" class="rose-soft st-rose" stroke-width="1.5"/>
+  <rect x="564" y="224" width="26" height="78" rx="5" class="rose-soft st-rose" stroke-width="1.5"/>
+  <rect x="602" y="254" width="26" height="48" rx="5" class="rose-soft st-rose" stroke-width="1.5"/>
+  <rect x="640" y="282" width="26" height="20" rx="5" class="rose-soft st-rose" stroke-width="1.5"/>
+  <line x1="520" y1="302" x2="672" y2="302" class="st-border" stroke-width="1.5"/>
+  <text x="539" y="322" text-anchor="middle" font-size="12" class="muted">α₁</text>
+  <text x="577" y="322" text-anchor="middle" font-size="12" class="muted">α₂</text>
+  <text x="615" y="322" text-anchor="middle" font-size="12" class="muted">α₃</text>
+  <text x="653" y="322" text-anchor="middle" font-size="12" class="muted">α₄</text>
+  <text x="594" y="346" text-anchor="middle" font-size="11.5" class="muted">一行权重之和为 1</text>
+
+  <line x1="689" y1="255" x2="705" y2="255" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ④ 加权求和 -->
+  <rect x="711" y="150" width="209" height="210" rx="14" class="panel st-border" stroke-width="1.5"/>
+  <text x="815" y="180" text-anchor="middle" font-size="14.5" font-weight="700" class="txt">④ 加权求和</text>
+  <text x="815" y="222" text-anchor="middle" font-size="16" font-weight="700" class="txt">z_i = Σ α_j v_j</text>
+  <text x="815" y="246" text-anchor="middle" font-size="12.5" class="muted">按权重混合各位置的 v</text>
+  <rect x="750" y="278" width="130" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="815" y="302" text-anchor="middle" font-size="14" font-weight="700" class="blue">新表示 z_i</text>
+  <text x="815" y="342" text-anchor="middle" font-size="11.5" class="muted">输出维度与输入相同</text>
+
+  <!-- 底部说明 -->
+  <text x="60" y="396" font-size="13" class="txt">Query：我在找什么　·　Key：我是什么　·　Value：我能提供什么</text>
+  <text x="60" y="422" font-size="13" class="muted">一个 Query 与所有 Key 打分，softmax 得到权重，再按权重混合所有 Value；所有位置可并行计算。</text>
+  <text x="60" y="452" font-size="12.5" class="muted">训练时一次算完整序列；推理时历史 K / V 放进 KV Cache 复用。</text>
+</svg>

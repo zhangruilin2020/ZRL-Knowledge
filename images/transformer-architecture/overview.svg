@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Transformer 整体架构：编码器与解码器各堆叠 N 层，编码器输出送入解码器的交叉注意力">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="500" rx="22" class="bg"/>
+  <text x="40" y="44" font-size="22" font-weight="700" class="txt">Transformer 整体架构：编码器 × N + 解码器 × N</text>
+  <text x="920" y="44" font-size="13" text-anchor="end" class="muted">Attention Is All You Need · 2017</text>
+
+  <!-- 编码器输入 -->
+  <text x="170" y="92" text-anchor="middle" font-size="13.5" class="muted">输入序列（源语言 tokens）</text>
+  <rect x="30" y="102" width="280" height="42" rx="12" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="170" y="129" text-anchor="middle" font-size="15" font-weight="700" class="teal">词嵌入 + 位置编码</text>
+  <line x1="170" y1="146" x2="170" y2="192" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 编码器 -->
+  <rect x="30" y="196" width="280" height="238" rx="16" class="panel st-teal" stroke-width="2"/>
+  <text x="170" y="226" text-anchor="middle" font-size="17" font-weight="700" class="teal">编码器 Encoder × N</text>
+
+  <rect x="55" y="240" width="230" height="46" rx="12" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="170" y="268" text-anchor="middle" font-size="15" font-weight="700" class="txt">多头自注意力</text>
+
+  <rect x="55" y="298" width="230" height="46" rx="12" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="170" y="326" text-anchor="middle" font-size="15" font-weight="700" class="txt">前馈网络 FFN</text>
+
+  <text x="170" y="368" text-anchor="middle" font-size="12.5" class="muted">每个子层：残差 + LayerNorm</text>
+  <text x="170" y="392" text-anchor="middle" font-size="12.5" class="muted">双向自注意力，看完整条源序列</text>
+
+  <!-- 编码器 → 解码器 交叉注意力 -->
+  <line x1="310" y1="316" x2="474" y2="316" class="st-blue" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="392" y="300" text-anchor="middle" font-size="12.5" font-weight="600" class="blue">编码器输出</text>
+  <text x="392" y="337" text-anchor="middle" font-size="12.5" class="muted">作为交叉注意力的 K / V</text>
+
+  <!-- 解码器输入 -->
+  <text x="620" y="92" text-anchor="middle" font-size="13.5" class="muted">目标序列（右移一位）</text>
+  <rect x="480" y="102" width="280" height="42" rx="12" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="620" y="129" text-anchor="middle" font-size="15" font-weight="700" class="rose">词嵌入 + 位置编码</text>
+  <line x1="620" y1="146" x2="620" y2="192" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 解码器 -->
+  <rect x="480" y="196" width="280" height="270" rx="16" class="panel st-rose" stroke-width="2"/>
+  <text x="620" y="226" text-anchor="middle" font-size="17" font-weight="700" class="rose">解码器 Decoder × N</text>
+
+  <rect x="505" y="240" width="230" height="44" rx="12" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="620" y="267" text-anchor="middle" font-size="15" font-weight="700" class="txt">掩码自注意力</text>
+
+  <rect x="505" y="292" width="230" height="48" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="620" y="321" text-anchor="middle" font-size="15" font-weight="700" class="txt">交叉注意力</text>
+
+  <rect x="505" y="348" width="230" height="44" rx="12" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="620" y="375" text-anchor="middle" font-size="15" font-weight="700" class="txt">前馈网络 FFN</text>
+
+  <text x="620" y="416" text-anchor="middle" font-size="12.5" class="muted">每个子层：残差 + LayerNorm</text>
+  <text x="620" y="440" text-anchor="middle" font-size="12.5" class="muted">掩码：只能看当前位置及左侧</text>
+
+  <!-- 输出层 -->
+  <line x1="760" y1="316" x2="796" y2="316" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="802" y="286" width="128" height="60" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="866" y="312" text-anchor="middle" font-size="13" font-weight="700" class="txt">Linear + Softmax</text>
+  <text x="866" y="333" text-anchor="middle" font-size="12" class="muted">输出词表概率</text>
+  <text x="866" y="376" text-anchor="middle" font-size="12" class="muted">下一个 token</text>
+  <text x="866" y="394" text-anchor="middle" font-size="12" class="muted">的概率分布</text>
+
+  <!-- 底部配置 -->
+  <text x="480" y="482" text-anchor="middle" font-size="12.5" class="muted">原论文配置：d_model = 512 · N = 6 · h = 8 · d_k = d_v = 64 · d_ff = 2048</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-label="多头注意力：每个头在独立特征子空间对整句所有位置做注意力，拼接后再经 W_O 投影">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="480" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">多头注意力：h 个头并行计算，再拼接投影</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">Multi-Head Attention</text>
+
+  <!-- 公式 -->
+  <rect x="40" y="64" width="880" height="68" rx="14" class="panel st-border" stroke-width="1.5"/>
+  <text x="480" y="91" text-anchor="middle" font-size="17.5" font-weight="700" class="txt">MultiHead(Q, K, V) = Concat(head_1, …, head_h) W_O</text>
+  <text x="480" y="116" text-anchor="middle" font-size="12.5" class="muted">head_i = Attention(QW_Q^i, KW_K^i, VW_V^i)　·　每个头 d_k = d_v = 64，h = 8</text>
+
+  <!-- 输入 -->
+  <rect x="40" y="250" width="150" height="72" rx="14" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="115" y="281" text-anchor="middle" font-size="14.5" font-weight="700" class="txt">输入 Q / K / V</text>
+  <text x="115" y="303" text-anchor="middle" font-size="12" class="muted">d_model = 512</text>
+
+  <!-- 输入到各头的连线 -->
+  <g class="st-muted" stroke-width="1.8" fill="none">
+    <path d="M190 286 C220 286 220 192 246 192" marker-end="url(#arrow)"/>
+    <path d="M190 286 C220 286 220 244 246 244" marker-end="url(#arrow)"/>
+    <path d="M190 286 C220 286 220 320 246 320" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 各个头 -->
+  <rect x="250" y="172" width="270" height="40" rx="12" class="panel st-blue" stroke-width="1.5"/>
+  <text x="385" y="197" text-anchor="middle" font-size="13.5" font-weight="600" class="txt">头 1：缩放点积注意力（64 维）</text>
+
+  <rect x="250" y="224" width="270" height="40" rx="12" class="panel st-blue" stroke-width="1.5"/>
+  <text x="385" y="249" text-anchor="middle" font-size="13.5" font-weight="600" class="txt">头 2：缩放点积注意力（64 维）</text>
+
+  <text x="385" y="289" text-anchor="middle" font-size="20" class="muted">⋮</text>
+  <text x="425" y="288" font-size="12" class="muted">共 h = 8 个头</text>
+
+  <rect x="250" y="300" width="270" height="40" rx="12" class="panel st-blue" stroke-width="1.5"/>
+  <text x="385" y="325" text-anchor="middle" font-size="13.5" font-weight="600" class="txt">头 8：缩放点积注意力（64 维）</text>
+
+  <!-- 各头到拼接 -->
+  <g class="st-muted" stroke-width="1.8" fill="none">
+    <line x1="520" y1="192" x2="584" y2="192" marker-end="url(#arrow)"/>
+    <line x1="520" y1="244" x2="584" y2="244" marker-end="url(#arrow)"/>
+    <line x1="520" y1="320" x2="584" y2="320" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- 拼接 -->
+  <rect x="590" y="170" width="160" height="190" rx="14" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="670" y="236" text-anchor="middle" font-size="14.5" font-weight="700" class="teal">Concat 拼接</text>
+  <text x="670" y="262" text-anchor="middle" font-size="13" font-weight="600" class="txt">8 × 64 = 512</text>
+  <text x="670" y="290" text-anchor="middle" font-size="11.5" class="muted">把各头结果</text>
+  <text x="670" y="308" text-anchor="middle" font-size="11.5" class="muted">拼回 d_model</text>
+
+  <line x1="750" y1="285" x2="786" y2="285" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 输出投影 -->
+  <rect x="790" y="230" width="130" height="80" rx="14" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="855" y="263" text-anchor="middle" font-size="14" font-weight="700" class="txt">W_O 投影</text>
+  <text x="855" y="284" text-anchor="middle" font-size="11.5" class="muted">回到 d_model</text>
+  <text x="855" y="300" text-anchor="middle" font-size="11.5" class="muted">（512 维）</text>
+
+  <line x1="855" y1="310" x2="855" y2="354" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="770" y="358" width="150" height="38" rx="12" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="845" y="383" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">输出（512 维）</text>
+
+  <!-- 底部说明 -->
+  <text x="60" y="430" font-size="13" class="muted">拆的是特征维度，不是 token：每个头都看整句所有位置，各自在 64 维子空间里算注意力。</text>
+  <text x="60" y="454" font-size="13" class="muted">不同头可关注不同关系（语法、指代、局部 / 全局）；同一位置的各头结果拼接后由 W_O 融合。</text>
+</svg>

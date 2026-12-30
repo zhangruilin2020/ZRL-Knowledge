@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="训练与推理对比：训练时整句右移输入并用因果掩码一次并行算 loss；推理时逐 token 生成并用 KV Cache 复用历史的 K / V">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">训练 vs 推理：同一套结构，两种运行方式</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">训练靠并行 + 掩码，推理靠自回归 + KV Cache</text>
+
+  <!-- ===== 左：训练 ===== -->
+  <rect x="32" y="68" width="436" height="440" rx="16" class="panel st-blue" stroke-width="1.8"/>
+  <text x="250" y="102" text-anchor="middle" font-size="16" font-weight="700" class="blue">训练阶段：整句右移输入，并行算 loss</text>
+
+  <text x="56" y="136" font-size="12.5" class="muted">① 编码器：源序列一次前向</text>
+  <rect x="56" y="146" width="388" height="40" rx="12" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="250" y="172" text-anchor="middle" font-size="14" font-weight="700" class="txt">编码器 Encoder × N（一次算完）</text>
+
+  <text x="56" y="216" font-size="12.5" class="muted">② 解码器输入：目标序列右移一位（Teacher Forcing）</text>
+  <rect x="75" y="226" width="80" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="115" y="249" text-anchor="middle" font-size="14" font-weight="700" class="txt">&lt;s&gt;</text>
+  <rect x="165" y="226" width="80" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="205" y="249" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₁</text>
+  <rect x="255" y="226" width="80" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="295" y="249" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₂</text>
+  <rect x="345" y="226" width="80" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="385" y="249" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₃</text>
+
+  <line x1="250" y1="262" x2="250" y2="285" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="288" width="388" height="42" rx="12" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="250" y="315" text-anchor="middle" font-size="14" font-weight="700" class="txt">解码器 Decoder（因果掩码：只看左侧）</text>
+
+  <text x="56" y="350" font-size="12.5" class="muted">③ 所有位置同时预测下一个 token</text>
+  <rect x="75" y="358" width="80" height="34" rx="10" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="115" y="380" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₁</text>
+  <rect x="165" y="358" width="80" height="34" rx="10" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="205" y="380" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₂</text>
+  <rect x="255" y="358" width="80" height="34" rx="10" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="295" y="380" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₃</text>
+  <rect x="345" y="358" width="80" height="34" rx="10" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="385" y="380" text-anchor="middle" font-size="14" font-weight="700" class="txt">&lt;/s&gt;</text>
+
+  <line x1="250" y1="392" x2="250" y2="409" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="412" width="388" height="44" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="250" y="439" text-anchor="middle" font-size="14" font-weight="700" class="txt">与目标逐位置对齐 → 交叉熵 loss</text>
+
+  <text x="250" y="492" text-anchor="middle" font-size="12" class="muted">一次前向算完所有位置，不需要逐步循环</text>
+
+  <!-- ===== 右：推理 ===== -->
+  <rect x="492" y="68" width="436" height="440" rx="16" class="panel st-rose" stroke-width="1.8"/>
+  <text x="710" y="102" text-anchor="middle" font-size="16" font-weight="700" class="rose">推理阶段：逐 token 自回归，KV Cache 复用</text>
+
+  <text x="516" y="136" font-size="12.5" class="muted">① 编码器：源序列一次前向（结果全程复用）</text>
+  <rect x="516" y="146" width="388" height="40" rx="12" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="710" y="172" text-anchor="middle" font-size="14" font-weight="700" class="txt">编码器 Encoder × N（只算一次）</text>
+
+  <text x="516" y="216" font-size="12.5" class="muted">② 已生成前缀：每步只追加 1 个 token</text>
+  <rect x="535" y="226" width="80" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="575" y="249" text-anchor="middle" font-size="14" font-weight="700" class="txt">&lt;s&gt;</text>
+  <rect x="625" y="226" width="80" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="665" y="249" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₁</text>
+  <rect x="715" y="226" width="80" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="755" y="249" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₂</text>
+  <rect x="805" y="226" width="80" height="36" rx="10" class="rose-soft st-rose" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="845" y="249" text-anchor="middle" font-size="14" font-weight="700" class="txt">y₃</text>
+  <text x="845" y="279" text-anchor="middle" font-size="11" class="rose">新 token</text>
+
+  <line x1="710" y1="262" x2="710" y2="285" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="516" y="288" width="388" height="42" rx="12" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="710" y="315" text-anchor="middle" font-size="14" font-weight="700" class="txt">解码器 Decoder（只用历史，不看未来）</text>
+
+  <line x1="710" y1="330" x2="710" y2="347" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="516" y="350" width="388" height="60" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="710" y="377" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">KV Cache：缓存历史 token 的 K / V</text>
+  <text x="710" y="397" text-anchor="middle" font-size="11.5" class="muted">含编码器输出的 K / V；每步只算新 token，O(n²) → O(n)</text>
+
+  <line x1="710" y1="410" x2="710" y2="421" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="516" y="424" width="388" height="48" rx="12" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="710" y="444" text-anchor="middle" font-size="13" font-weight="700" class="txt">按解码策略选出 1 个 token，追加到前缀</text>
+  <text x="710" y="463" text-anchor="middle" font-size="11.5" class="muted">回到 ② 继续，直到生成 &lt;/s&gt;</text>
+
+  <text x="710" y="492" text-anchor="middle" font-size="12" class="muted">没有 teacher forcing；dropout 关闭</text>
+</svg>
