@@ -2,7 +2,11 @@
 (function () {
   'use strict';
 
-  var DATA_VERSION = Date.now();
+  var versionMeta = document.querySelector('meta[name="data-version"]');
+  var DATA_VERSION = (versionMeta && versionMeta.getAttribute('content')) || 'dev';
+  // 本地调试时强制校验缓存，改完笔记刷新即可看到最新内容；线上按版本号走 HTTP 缓存
+  var IS_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|::1)$/.test(location.hostname);
+  var FETCH_OPTIONS = IS_LOCAL ? { cache: 'no-cache' } : undefined;
 
   /* ---------- 标签定义（来自 tags.json） ---------- */
 
@@ -299,7 +303,7 @@
   }
 
   function loadTags() {
-    return fetch(freshUrl('tags.json'), { cache: 'no-cache' })
+    return fetch(freshUrl('tags.json'), FETCH_OPTIONS)
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
@@ -318,7 +322,7 @@
   function loadNotes() {
     loadTags()
       .then(function () {
-        return fetch(freshUrl('notes/index.json'), { cache: 'no-cache' });
+        return fetch(freshUrl('notes/index.json'), FETCH_OPTIONS);
       })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -328,7 +332,7 @@
         var list = (data && data.notes) || [];
         return Promise.all(list.map(function (item) {
           var file = item.file || item.id + '.md';
-          return fetch(freshUrl('notes/' + encodeURIComponent(file)), { cache: 'no-cache' })
+          return fetch(freshUrl('notes/' + encodeURIComponent(file)), FETCH_OPTIONS)
             .then(function (res) {
               if (!res.ok) throw new Error('HTTP ' + res.status);
               return res.text();
@@ -548,7 +552,7 @@
         ? g.tags.map(function (item) {
             var width = item.count ? Math.max(6, Math.round(item.count / maxCount * 100)) : 0;
             return '<button type="button" class="dist-row" data-action="open-tag" data-group="' + g.key + '" data-tag="' + esc(item.tag) + '">' +
-              '<span class="dist-name"><i class="dot" style="background:' + g.color + '"></i>' + esc(item.tag) + '</span>' +
+              '<span class="dist-name"><i class="dot" style="background:' + g.color + '"></i><span class="dist-text">' + esc(item.tag) + '</span></span>' +
               '<span class="dist-bar"><span class="dist-fill" style="width:' + width + '%;background:' + g.color + '"></span></span>' +
               '<span class="dist-count">' + item.count + '</span>' +
             '</button>';

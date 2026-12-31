@@ -93,6 +93,34 @@ function shortHash(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
 }
 
+// 数据版本号：由 tags.json、笔记与图片内容计算，内容不变则版本不变
+function dataHash() {
+  const hash = crypto.createHash('sha256');
+  const add = (rel) => {
+    hash.update(rel);
+    hash.update(fs.readFileSync(path.join(root, rel)));
+  };
+  add('tags.json');
+  for (const f of fs.readdirSync(notesDir).filter((f) => f.endsWith('.md')).sort()) {
+    add(path.join('notes', f));
+  }
+  const imagesDir = path.join(root, 'images');
+  if (fs.existsSync(imagesDir)) {
+    const walk = (dir) => {
+      const entries = fs.readdirSync(dir, { withFileTypes: true })
+        .sort((a, b) => a.name.localeCompare(b.name));
+      for (const entry of entries) {
+        if (entry.name.startsWith('.')) continue;
+        const abs = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(abs);
+        else add(path.relative(root, abs));
+      }
+    };
+    walk(imagesDir);
+  }
+  return hash.digest('hex').slice(0, 8);
+}
+
 function stampAssetRefs() {
   const indexPath = path.join(root, 'index.html');
   if (!fs.existsSync(indexPath)) return false;
@@ -100,9 +128,16 @@ function stampAssetRefs() {
   const jsHash = shortHash(path.join(root, 'app.js'));
   if (!cssHash || !jsHash) return false;
   const before = fs.readFileSync(indexPath, 'utf8');
-  const html = before
+  const dataVer = dataHash();
+  const metaRe = /<meta\s+name=["']data-version["'][^>]*>/;
+  let html = before
     .replace(/(href=")(?:\.\/)?styles\.css(?:\?v=[^"]*)?"/g, `$1styles.css?v=${cssHash}"`)
     .replace(/(src=")(?:\.\/)?app\.js(?:\?v=[^"]*)?"/g, `$1app.js?v=${jsHash}"`);
+  if (metaRe.test(html)) {
+    html = html.replace(metaRe, `<meta name="data-version" content="${dataVer}">`);
+  } else {
+    html = html.replace(/<\/head>/i, `  <meta name="data-version" content="${dataVer}">\n</head>`);
+  }
   if (html === before) return false;
   fs.writeFileSync(indexPath, html);
   return true;

@@ -22,7 +22,8 @@ python3 -m http.server 8000
 # 访问 http://localhost:8000
 ```
 
-- `build-notes.mjs` 会把 `styles.css`、`app.js` 的内容哈希写进 `index.html` 的引用，页面运行时会自动给 `tags.json`、`notes/index.json`、Markdown 与图片请求加时间戳，发布后浏览器会自动获取新版本，无需手动清缓存
+- `build-notes.mjs` 会把 `styles.css`、`app.js` 的内容哈希写进 `index.html` 的引用，并把 `tags.json`、笔记与图片的内容哈希写入 `<meta name="data-version">`，页面运行时用它作为 `tags.json`、`notes/index.json`、Markdown 与图片请求的版本号；内容不变时浏览器直接命中缓存，重新执行构建后版本号自动更新，无需手动清缓存
+- 本地 `localhost` 调试时请求会跳过缓存校验，修改笔记后直接刷新即可看到最新内容
 
 ## 标签定义
 
@@ -103,7 +104,7 @@ updatedAt: 2026-12-27
 ├── images/             # 笔记引用的图片
 │   └── <笔记 id>/      # 每篇笔记一个子目录，与笔记文件名一致
 └── scripts/
-    └── build-notes.mjs # 校验标签、生成 notes/index.json，并更新 index.html 资源版本号
+    └── build-notes.mjs # 校验标签、生成 notes/index.json，并更新 index.html 资源与数据版本号
 ```
 
 ## 部署（GitHub Pages）
@@ -121,7 +122,7 @@ updatedAt: 2026-12-27
 之后每次发布：
 
 ```bash
-node scripts/build-notes.mjs   # 重新生成 notes/index.json
+node scripts/build-notes.mjs   # 重新生成 notes/index.json，并刷新资源与数据版本号
 git add -A
 git commit -m "提交说明"
 git push origin main

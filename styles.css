@@ -639,9 +639,16 @@ button.cat-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  width: 94px;
+  width: 122px;
   flex: none;
   font-size: 13px;
+}
+
+.dist-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .dist-bar {
@@ -961,12 +968,13 @@ button.cat-chip {
 
 @media (max-width: 940px) {
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {
     position: static;
     height: auto;
+    min-width: 0;
     overflow: visible;
     border-right: 0;
     border-bottom: 1px solid var(--line-soft);
