@@ -324,6 +324,80 @@ textarea {
   flex: none;
 }
 
+.sidebar-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.author-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(176, 69, 44, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.author-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 6px 18px rgba(176, 69, 44, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.author-btn:active {
+  transform: scale(0.99);
+}
+
+.author-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  flex: none;
+}
+
+.author-avatar svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+.author-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.35;
+}
+
+.author-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.author-arrow {
+  display: inline-flex;
+  flex: none;
+  opacity: 0.82;
+}
+
+.author-arrow svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
 /* ---------- 通用按钮 / 标签 ---------- */
 
 .btn {
