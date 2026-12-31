@@ -119,6 +119,8 @@ updatedAt: 2026-12-27
 
 > 免费账号的 GitHub Pages 要求仓库为公开仓库（Public）；私有仓库需要 GitHub Pro/Team。
 
+> 根目录的 `.nojekyll` 文件用于关闭 GitHub Pages 的 Jekyll 构建：`notes/*.md` 带 front matter，若不关闭会被 Jekyll 转成 `.html` 发布，导致页面请求 `.md` 失败、正文与摘要为空，请勿删除该文件。
+
 之后每次发布：
 
 ```bash
