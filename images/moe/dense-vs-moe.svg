@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="稠密 FFN 与 MoE 对比：稠密 FFN 所有 token 共用 1 份 FFN；MoE 8 个专家、top-2 路由，总参数是 8 份专家之和，每 token 只激活 2 份">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">稠密 FFN vs MoE：总参数与激活参数</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">同样每 token 只算 2 份 FFN，MoE 总参数是 8 份专家之和</text>
+
+  <!-- ===== 左：稠密 FFN ===== -->
+  <rect x="32" y="68" width="430" height="440" rx="16" class="panel st-blue" stroke-width="1.8"/>
+  <text x="247" y="104" text-anchor="middle" font-size="16" font-weight="700" class="blue">稠密 FFN</text>
+  <text x="247" y="126" text-anchor="middle" font-size="12" class="muted">所有 token 共用同一个 FFN</text>
+
+  <rect x="131" y="150" width="52" height="30" rx="8" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="157" y="170" text-anchor="middle" font-size="13" font-weight="700" class="txt">t₁</text>
+  <rect x="191" y="150" width="52" height="30" rx="8" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="217" y="170" text-anchor="middle" font-size="13" font-weight="700" class="txt">t₂</text>
+  <rect x="251" y="150" width="52" height="30" rx="8" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="277" y="170" text-anchor="middle" font-size="13" font-weight="700" class="txt">t₃</text>
+  <rect x="311" y="150" width="52" height="30" rx="8" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="337" y="170" text-anchor="middle" font-size="13" font-weight="700" class="txt">t₄</text>
+
+  <line x1="157" y1="180" x2="157" y2="204" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="217" y1="180" x2="217" y2="204" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="277" y1="180" x2="277" y2="204" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="337" y1="180" x2="337" y2="204" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="210" width="382" height="70" rx="12" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="247" y="240" text-anchor="middle" font-size="15" font-weight="700" class="txt">FFN</text>
+  <text x="247" y="262" text-anchor="middle" font-size="12" class="muted">两层全连接，所有 token 共用这一份</text>
+
+  <line x1="157" y1="280" x2="157" y2="302" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="217" y1="280" x2="217" y2="302" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="277" y1="280" x2="277" y2="302" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="337" y1="280" x2="337" y2="302" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="306" width="382" height="44" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="247" y="333" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">每个 token 的输出</text>
+
+  <rect x="56" y="376" width="180" height="72" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="146" y="400" text-anchor="middle" font-size="11.5" class="muted">总参数</text>
+  <text x="146" y="426" text-anchor="middle" font-size="15" font-weight="700" class="txt">1 份 FFN</text>
+  <rect x="258" y="376" width="180" height="72" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="348" y="400" text-anchor="middle" font-size="11.5" class="muted">每 token 激活</text>
+  <text x="348" y="426" text-anchor="middle" font-size="15" font-weight="700" class="txt">1 份（100%）</text>
+
+  <text x="247" y="492" text-anchor="middle" font-size="12" class="muted">每 token 都要算全部参数</text>
+
+  <!-- ===== 右：MoE ===== -->
+  <rect x="498" y="68" width="430" height="440" rx="16" class="panel st-violet" stroke-width="1.8"/>
+  <text x="713" y="104" text-anchor="middle" font-size="16" font-weight="700" class="violet">MoE（8 专家，top-2）</text>
+  <text x="713" y="126" text-anchor="middle" font-size="12" class="muted">每个 token 只选 2 个专家</text>
+
+  <rect x="597" y="150" width="52" height="30" rx="8" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="623" y="170" text-anchor="middle" font-size="13" font-weight="700" class="txt">t₁</text>
+  <rect x="657" y="150" width="52" height="30" rx="8" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="683" y="170" text-anchor="middle" font-size="13" font-weight="700" class="txt">t₂</text>
+  <rect x="717" y="150" width="52" height="30" rx="8" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="743" y="170" text-anchor="middle" font-size="13" font-weight="700" class="txt">t₃</text>
+  <rect x="777" y="150" width="52" height="30" rx="8" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="803" y="170" text-anchor="middle" font-size="13" font-weight="700" class="txt">t₄</text>
+
+  <line x1="623" y1="180" x2="623" y2="192" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="683" y1="180" x2="683" y2="192" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="743" y1="180" x2="743" y2="192" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="803" y1="180" x2="803" y2="192" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="525" y="196" width="376" height="36" rx="10" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="713" y="219" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">Router：每个 token 选 top-2 专家</text>
+
+  <line x1="545" y1="232" x2="545" y2="252" class="st-muted" stroke-width="1.2"/>
+  <line x1="593" y1="232" x2="593" y2="252" class="st-violet" stroke-width="2"/>
+  <line x1="641" y1="232" x2="641" y2="252" class="st-muted" stroke-width="1.2"/>
+  <line x1="689" y1="232" x2="689" y2="252" class="st-muted" stroke-width="1.2"/>
+  <line x1="737" y1="232" x2="737" y2="252" class="st-muted" stroke-width="1.2"/>
+  <line x1="785" y1="232" x2="785" y2="252" class="st-muted" stroke-width="1.2"/>
+  <line x1="833" y1="232" x2="833" y2="252" class="st-violet" stroke-width="2"/>
+  <line x1="881" y1="232" x2="881" y2="252" class="st-muted" stroke-width="1.2"/>
+
+  <rect x="525" y="256" width="40" height="56" rx="8" class="panel st-border" stroke-width="1.2"/>
+  <text x="545" y="290" text-anchor="middle" font-size="12" class="muted">E₁</text>
+  <rect x="573" y="256" width="40" height="56" rx="8" class="violet-soft st-violet" stroke-width="2"/>
+  <text x="593" y="290" text-anchor="middle" font-size="12" font-weight="700" class="violet">E₂</text>
+  <rect x="621" y="256" width="40" height="56" rx="8" class="panel st-border" stroke-width="1.2"/>
+  <text x="641" y="290" text-anchor="middle" font-size="12" class="muted">E₃</text>
+  <rect x="669" y="256" width="40" height="56" rx="8" class="panel st-border" stroke-width="1.2"/>
+  <text x="689" y="290" text-anchor="middle" font-size="12" class="muted">E₄</text>
+  <rect x="717" y="256" width="40" height="56" rx="8" class="panel st-border" stroke-width="1.2"/>
+  <text x="737" y="290" text-anchor="middle" font-size="12" class="muted">E₅</text>
+  <rect x="765" y="256" width="40" height="56" rx="8" class="panel st-border" stroke-width="1.2"/>
+  <text x="785" y="290" text-anchor="middle" font-size="12" class="muted">E₆</text>
+  <rect x="813" y="256" width="40" height="56" rx="8" class="violet-soft st-violet" stroke-width="2"/>
+  <text x="833" y="290" text-anchor="middle" font-size="12" font-weight="700" class="violet">E₇</text>
+  <rect x="861" y="256" width="40" height="56" rx="8" class="panel st-border" stroke-width="1.2"/>
+  <text x="881" y="290" text-anchor="middle" font-size="12" class="muted">E₈</text>
+
+  <line x1="593" y1="312" x2="593" y2="336" class="st-violet" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="833" y1="312" x2="833" y2="336" class="st-violet" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="525" y="340" width="376" height="44" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="713" y="367" text-anchor="middle" font-size="13" font-weight="700" class="txt">加权求和 → 输出（只算选中的 2 个专家）</text>
+
+  <rect x="525" y="404" width="180" height="68" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="615" y="428" text-anchor="middle" font-size="11.5" class="muted">总参数</text>
+  <text x="615" y="454" text-anchor="middle" font-size="15" font-weight="700" class="txt">8 份专家</text>
+  <rect x="721" y="404" width="180" height="68" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="811" y="428" text-anchor="middle" font-size="11.5" class="muted">每 token 激活</text>
+  <text x="811" y="454" text-anchor="middle" font-size="15" font-weight="700" class="txt">2 份（25%）</text>
+
+  <text x="713" y="492" text-anchor="middle" font-size="12" class="muted">省计算不省显存：全部专家都要加载</text>
+</svg>

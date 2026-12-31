@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="MoE 层：token 隐状态经 Router 打分，top-k 选出少数专家 FFN 并行计算，再按 gate 权重加权求和">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">MoE 层：Router 选 top-k 专家，只算被选中的</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">总参数按专家数放大，每 token 只算 k 个</text>
+
+  <!-- 输入 h -->
+  <rect x="40" y="200" width="140" height="76" rx="14" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="110" y="232" text-anchor="middle" font-size="14" font-weight="700" class="txt">h（token 隐状态）</text>
+  <text x="110" y="254" text-anchor="middle" font-size="11.5" class="muted">d_model 维</text>
+  <line x1="180" y1="238" x2="204" y2="238" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Router -->
+  <rect x="210" y="190" width="170" height="96" rx="14" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="295" y="220" text-anchor="middle" font-size="14" font-weight="700" class="txt">Router（Gate）</text>
+  <text x="295" y="242" text-anchor="middle" font-size="11.5" class="muted">W_r → 打分 + softmax</text>
+  <text x="295" y="264" text-anchor="middle" font-size="12" font-weight="700" class="teal">top-k = 2</text>
+  <text x="295" y="306" text-anchor="middle" font-size="11.5" class="muted">每个 token 各自选</text>
+
+  <!-- 专家列表 -->
+  <text x="400" y="82" font-size="12" class="muted">8 个专家（FFN）· 只算选中的 2 个</text>
+
+  <rect x="400" y="96" width="200" height="36" rx="10" class="panel st-border" stroke-width="1.2"/>
+  <text x="500" y="119" text-anchor="middle" font-size="13" class="muted">专家 1（FFN）</text>
+
+  <rect x="400" y="144" width="200" height="36" rx="10" class="violet-soft st-violet" stroke-width="2"/>
+  <text x="500" y="167" text-anchor="middle" font-size="13" font-weight="700" class="txt">专家 2（FFN）</text>
+
+  <rect x="400" y="192" width="200" height="36" rx="10" class="panel st-border" stroke-width="1.2"/>
+  <text x="500" y="215" text-anchor="middle" font-size="13" class="muted">专家 3（FFN）</text>
+
+  <rect x="400" y="240" width="200" height="36" rx="10" class="panel st-border" stroke-width="1.2"/>
+  <text x="500" y="263" text-anchor="middle" font-size="13" class="muted">专家 4（FFN）</text>
+
+  <rect x="400" y="288" width="200" height="36" rx="10" class="panel st-border" stroke-width="1.2"/>
+  <text x="500" y="311" text-anchor="middle" font-size="13" class="muted">专家 5（FFN）</text>
+
+  <rect x="400" y="336" width="200" height="36" rx="10" class="panel st-border" stroke-width="1.2"/>
+  <text x="500" y="359" text-anchor="middle" font-size="13" class="muted">专家 6（FFN）</text>
+
+  <rect x="400" y="384" width="200" height="36" rx="10" class="violet-soft st-violet" stroke-width="2"/>
+  <text x="500" y="407" text-anchor="middle" font-size="13" font-weight="700" class="txt">专家 7（FFN）</text>
+
+  <rect x="400" y="432" width="200" height="36" rx="10" class="panel st-border" stroke-width="1.2"/>
+  <text x="500" y="455" text-anchor="middle" font-size="13" class="muted">专家 8（FFN）</text>
+
+  <!-- Router → 选中的专家 -->
+  <line x1="380" y1="230" x2="396" y2="168" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="380" y1="246" x2="396" y2="398" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 权重 -->
+  <text x="608" y="167" font-size="12" font-weight="700" class="violet">× g₂</text>
+  <text x="608" y="407" font-size="12" font-weight="700" class="violet">× g₇</text>
+
+  <!-- 加权求和 -->
+  <line x1="646" y1="162" x2="664" y2="232" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="646" y1="402" x2="664" y2="280" class="st-muted" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="668" y="208" width="252" height="96" rx="14" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="794" y="240" text-anchor="middle" font-size="14" font-weight="700" class="txt">加权求和 → 输出</text>
+  <text x="794" y="262" text-anchor="middle" font-size="12" class="muted">y = Σ g_i · E_i(h)</text>
+  <text x="794" y="284" text-anchor="middle" font-size="11.5" class="muted">送回残差 / 下一层</text>
+
+  <text x="40" y="506" font-size="12.5" class="muted">未选中的专家不参与计算（不产生激活、不回传梯度），但参数仍占显存；Router 只给每个 token 选 k 个专家</text>
+</svg>

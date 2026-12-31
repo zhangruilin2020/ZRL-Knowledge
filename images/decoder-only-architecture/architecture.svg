@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Decoder-only 架构：词嵌入经 N 层解码器块（掩码自注意力 + FFN）与 Linear + softmax 预测下一个 token，右侧为因果掩码矩阵">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">Decoder-only 架构：只有解码器的 Transformer</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">去掉编码器与交叉注意力，只留掩码自注意力 + FFN</text>
+
+  <!-- ===== 左：模型结构 ===== -->
+  <rect x="32" y="68" width="470" height="440" rx="16" class="panel st-blue" stroke-width="1.8"/>
+  <text x="56" y="104" font-size="12.5" class="muted">① 输入：一条 token 序列</text>
+
+  <rect x="56" y="114" width="90" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="101" y="138" text-anchor="middle" font-size="14" font-weight="700" class="txt">我</text>
+  <rect x="158" y="114" width="90" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="203" y="138" text-anchor="middle" font-size="14" font-weight="700" class="txt">爱</text>
+  <rect x="260" y="114" width="90" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="305" y="138" text-anchor="middle" font-size="14" font-weight="700" class="txt">AI</text>
+  <rect x="362" y="114" width="90" height="36" rx="10" class="amber-soft st-amber" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="407" y="138" text-anchor="middle" font-size="14" font-weight="700" class="amber">？</text>
+
+  <line x1="267" y1="154" x2="267" y2="176" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="180" width="422" height="40" rx="12" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="267" y="206" text-anchor="middle" font-size="14" font-weight="700" class="txt">词嵌入 + 位置信息</text>
+
+  <line x1="267" y1="220" x2="267" y2="242" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="246" width="422" height="176" rx="14" class="panel st-rose" stroke-width="1.8"/>
+  <text x="267" y="274" text-anchor="middle" font-size="15" font-weight="700" class="rose">解码器块 Decoder Block × N</text>
+
+  <rect x="76" y="288" width="382" height="42" rx="12" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="267" y="315" text-anchor="middle" font-size="14" font-weight="700" class="txt">掩码多头自注意力（只看左侧）</text>
+
+  <rect x="76" y="340" width="382" height="42" rx="12" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="267" y="367" text-anchor="middle" font-size="14" font-weight="700" class="txt">前馈网络 FFN（逐位置）</text>
+
+  <text x="267" y="404" text-anchor="middle" font-size="12" class="muted">每个子层：残差 + LayerNorm · 无交叉注意力</text>
+
+  <line x1="267" y1="422" x2="267" y2="444" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="448" width="422" height="44" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="267" y="475" text-anchor="middle" font-size="14" font-weight="700" class="txt">Linear + softmax → 下一个 token 概率分布</text>
+
+  <!-- ===== 右：因果掩码 ===== -->
+  <rect x="522" y="68" width="406" height="440" rx="16" class="panel st-rose" stroke-width="1.8"/>
+  <text x="546" y="104" font-size="16" font-weight="700" class="txt">因果掩码：位置 i 只能看 j ≤ i</text>
+  <text x="546" y="128" font-size="12" class="muted">4 × 4 注意力打分矩阵，上三角（未来）置为 −inf</text>
+
+  <!-- 列标签 -->
+  <text x="632" y="164" text-anchor="middle" font-size="13" class="muted">t₁</text>
+  <text x="694" y="164" text-anchor="middle" font-size="13" class="muted">t₂</text>
+  <text x="756" y="164" text-anchor="middle" font-size="13" class="muted">t₃</text>
+  <text x="818" y="164" text-anchor="middle" font-size="13" class="muted">t₄</text>
+
+  <!-- 行标签 -->
+  <text x="589" y="200" text-anchor="end" font-size="13" class="muted">t₁</text>
+  <text x="589" y="248" text-anchor="end" font-size="13" class="muted">t₂</text>
+  <text x="589" y="296" text-anchor="end" font-size="13" class="muted">t₃</text>
+  <text x="589" y="344" text-anchor="end" font-size="13" class="muted">t₄</text>
+
+  <!-- 第 1 行：t₁ 只能看 t₁ -->
+  <rect x="601" y="176" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="630" y="202" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="663" y="176" width="58" height="42" rx="8" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="692" y="202" text-anchor="middle" font-size="15" font-weight="700" class="rose">✗</text>
+  <rect x="725" y="176" width="58" height="42" rx="8" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="754" y="202" text-anchor="middle" font-size="15" font-weight="700" class="rose">✗</text>
+  <rect x="787" y="176" width="58" height="42" rx="8" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="816" y="202" text-anchor="middle" font-size="15" font-weight="700" class="rose">✗</text>
+
+  <!-- 第 2 行：t₂ 能看 t₁ t₂ -->
+  <rect x="601" y="224" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="630" y="250" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="663" y="224" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="692" y="250" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="725" y="224" width="58" height="42" rx="8" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="754" y="250" text-anchor="middle" font-size="15" font-weight="700" class="rose">✗</text>
+  <rect x="787" y="224" width="58" height="42" rx="8" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="816" y="250" text-anchor="middle" font-size="15" font-weight="700" class="rose">✗</text>
+
+  <!-- 第 3 行：t₃ 能看 t₁ t₂ t₃ -->
+  <rect x="601" y="272" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="630" y="298" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="663" y="272" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="692" y="298" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="725" y="272" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="754" y="298" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="787" y="272" width="58" height="42" rx="8" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="816" y="298" text-anchor="middle" font-size="15" font-weight="700" class="rose">✗</text>
+
+  <!-- 第 4 行：t₄ 能看全部 -->
+  <rect x="601" y="320" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="630" y="346" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="663" y="320" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="692" y="346" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="725" y="320" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="754" y="346" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+  <rect x="787" y="320" width="58" height="42" rx="8" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="816" y="346" text-anchor="middle" font-size="15" font-weight="700" class="teal">✓</text>
+
+  <!-- 图例 -->
+  <rect x="546" y="390" width="14" height="14" rx="3" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="568" y="402" font-size="12" class="muted">可见：j ≤ i（自己与左侧）</text>
+  <rect x="742" y="390" width="14" height="14" rx="3" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="764" y="402" font-size="12" class="muted">屏蔽：j &gt; i（未来）</text>
+
+  <text x="546" y="442" font-size="12.5" class="muted">训练：整句输入，所有位置并行算出预测</text>
+  <text x="546" y="466" font-size="12.5" class="muted">推理：逐 token 追加，历史 K / V 进缓存</text>
+  <text x="546" y="492" font-size="12" class="muted">没有编码器输出，也就没有交叉注意力</text>
+</svg>

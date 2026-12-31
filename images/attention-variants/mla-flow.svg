@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="MLA：h_t 经 W_DKV 下投影成 latent c_KV，用时经 W_UK / W_UV 投影回 K / V；位置走单独的 W_KR 到 k_R 解耦 RoPE 路径；缓存只存 c_KV 与 k_R">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">MLA：K/V 压成 latent，位置走解耦 RoPE</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">缓存压缩向量，不是完整 K / V；打分仍是缩放点积</text>
+
+  <!-- h_t -->
+  <rect x="40" y="150" width="120" height="70" rx="14" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="100" y="181" text-anchor="middle" font-size="14" font-weight="700" class="txt">h_t</text>
+  <text x="100" y="201" text-anchor="middle" font-size="11.5" class="muted">当前 token 隐状态</text>
+
+  <!-- 上分支：内容路径 -->
+  <path d="M160 170 L188 170 L188 115 L216 115" fill="none" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="220" y="87" width="120" height="56" rx="12" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="280" y="113" text-anchor="middle" font-size="14" font-weight="700" class="txt">W_DKV</text>
+  <text x="280" y="133" text-anchor="middle" font-size="11.5" class="muted">下投影</text>
+  <line x1="340" y1="115" x2="366" y2="115" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="370" y="87" width="140" height="56" rx="12" class="violet-soft st-violet" stroke-width="1.8"/>
+  <text x="440" y="113" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">c_KV（latent）</text>
+  <text x="440" y="133" text-anchor="middle" font-size="11.5" class="muted">维度 d_c</text>
+  <line x1="510" y1="115" x2="536" y2="115" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="540" y="87" width="140" height="56" rx="12" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="610" y="113" text-anchor="middle" font-size="14" font-weight="700" class="txt">W_UK / W_UV</text>
+  <text x="610" y="133" text-anchor="middle" font-size="11.5" class="muted">上投影回 K / V</text>
+  <line x1="680" y1="115" x2="706" y2="115" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="710" y="87" width="210" height="56" rx="12" class="panel st-border" stroke-width="1.5"/>
+  <text x="815" y="113" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">K、V（每头完整维度）</text>
+  <text x="815" y="133" text-anchor="middle" font-size="11.5" class="muted">不缓存，用时投影</text>
+
+  <!-- KV Cache -->
+  <rect x="370" y="184" width="340" height="64" rx="14" class="violet-soft st-violet" stroke-width="2"/>
+  <text x="540" y="211" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">KV Cache 只存：c_KV（d_c） + k_R（d_h^R）</text>
+  <text x="540" y="231" text-anchor="middle" font-size="11.5" class="muted">不存完整 K / V，每层每 token 只存 d_c + d_h^R 个数</text>
+  <line x1="440" y1="143" x2="440" y2="180" class="st-muted" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- 下分支：解耦 RoPE -->
+  <path d="M160 200 L188 200 L188 330 L216 330" fill="none" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="220" y="302" width="120" height="56" rx="12" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="280" y="328" text-anchor="middle" font-size="14" font-weight="700" class="txt">W_KR</text>
+  <text x="280" y="348" text-anchor="middle" font-size="11.5" class="muted">位置 key 投影</text>
+  <line x1="340" y1="330" x2="366" y2="330" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="370" y="302" width="170" height="56" rx="12" class="violet-soft st-violet" stroke-width="1.8"/>
+  <text x="455" y="328" text-anchor="middle" font-size="14" font-weight="700" class="txt">k_R + RoPE</text>
+  <text x="455" y="348" text-anchor="middle" font-size="11.5" class="muted">解耦位置 key，跨头共享</text>
+  <line x1="455" y1="302" x2="455" y2="252" class="st-muted" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <line x1="540" y1="330" x2="566" y2="330" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="570" y="302" width="350" height="56" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="745" y="328" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">q_R · k_R：单独的位置打分项</text>
+  <text x="745" y="348" text-anchor="middle" font-size="11.5" class="muted">不经过低秩压缩，保证 RoPE 可用</text>
+
+  <text x="40" y="402" font-size="12.5" class="muted">注意力：q 拆成内容部分 q_C 与位置部分 q_R，分别与 K_C、k_R 打分，加权求和只取 V_C</text>
+  <text x="40" y="430" font-size="12.5" class="muted">推理技巧：把 W_UK / W_UV 吸收进 Q / O 投影矩阵（矩阵吸收），不必显式还原完整 K / V</text>
+  <text x="480" y="486" text-anchor="middle" font-size="12.5" class="muted">以 DeepSeek-V2 为例：d_c = 512、d_h^R = 64，每层每 token 缓存 576 个数（同配置 MHA 为 32768，约 1/57）</text>
+</svg>

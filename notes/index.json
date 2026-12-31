@@ -1,6 +1,16 @@
 {
   "notes": [
     {
+      "id": "attention-variants",
+      "title": "注意力变体：MHA → MQA → GQA → MLA",
+      "tags": [
+        "LLM"
+      ],
+      "createdAt": "2026-05-10",
+      "updatedAt": "2026-05-10",
+      "file": "attention-variants.md"
+    },
+    {
       "id": "biologic-drug-rd",
       "title": "生物药新药研发：从临床需求到药品上市",
       "tags": [
@@ -12,6 +22,16 @@
       "file": "biologic-drug-rd.md"
     },
     {
+      "id": "decoder-only-architecture",
+      "title": "Decoder-only 架构：只有解码器的 Transformer",
+      "tags": [
+        "LLM"
+      ],
+      "createdAt": "2026-03-03",
+      "updatedAt": "2026-03-03",
+      "file": "decoder-only-architecture.md"
+    },
+    {
       "id": "gene-expression",
       "title": "基因表达：从核苷酸到蛋白质",
       "tags": [
@@ -20,6 +40,16 @@
       "createdAt": "2026-03-02",
       "updatedAt": "2026-03-02",
       "file": "gene-expression.md"
+    },
+    {
+      "id": "moe",
+      "title": "MoE 混合专家：稀疏激活与负载均衡",
+      "tags": [
+        "LLM"
+      ],
+      "createdAt": "2026-06-26",
+      "updatedAt": "2026-06-26",
+      "file": "moe.md"
     },
     {
       "id": "small-molecule-drug-rd",

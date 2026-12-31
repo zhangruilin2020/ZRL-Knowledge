@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="注意力变体对比：MHA 每头独立 K/V，MQA 所有头共享 1 套，GQA 6 头分 2 组共享，MLA 缓存 latent 加 RoPE key，以及每层每 token 的缓存公式">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">注意力变体：K/V 头怎么共享、怎么压缩</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">KV Cache 对比：每层每 token 的缓存大小</text>
+
+  <!-- ===== MHA ===== -->
+  <rect x="32" y="68" width="215" height="440" rx="16" class="panel st-blue" stroke-width="1.8"/>
+  <text x="139.5" y="102" text-anchor="middle" font-size="16" font-weight="700" class="blue">MHA</text>
+  <text x="139.5" y="124" text-anchor="middle" font-size="12" class="muted">多头注意力</text>
+  <text x="139.5" y="150" text-anchor="middle" font-size="11.5" class="muted">Query 头 × 6</text>
+  <rect x="65" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="91" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="117" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="143" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="169" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="195" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <line x1="75" y1="178" x2="75" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="101" y1="178" x2="101" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="127" y1="178" x2="127" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="153" y1="178" x2="153" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="179" y1="178" x2="179" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="205" y1="178" x2="205" y2="230" class="st-muted" stroke-width="1.5"/>
+  <rect x="65" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <rect x="91" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <rect x="117" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <rect x="143" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <rect x="169" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <rect x="195" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="139.5" y="278" text-anchor="middle" font-size="11.5" class="muted">K/V 头 × 6</text>
+  <text x="139.5" y="300" text-anchor="middle" font-size="11.5" class="muted">每个 Q 头配一套 K / V</text>
+  <line x1="48" y1="316" x2="231" y2="316" class="st-border" stroke-width="1"/>
+  <text x="139.5" y="338" text-anchor="middle" font-size="11.5" class="muted">每层每 token 缓存</text>
+  <text x="139.5" y="366" text-anchor="middle" font-size="15" font-weight="700" class="txt">2 · n_h · d_h</text>
+  <text x="139.5" y="392" text-anchor="middle" font-size="11.5" class="muted">基准（100%）</text>
+  <text x="139.5" y="446" text-anchor="middle" font-size="11.5" class="muted">代表：原论文、GPT-3</text>
+
+  <!-- ===== MQA ===== -->
+  <rect x="259" y="68" width="215" height="440" rx="16" class="panel st-teal" stroke-width="1.8"/>
+  <text x="366.5" y="102" text-anchor="middle" font-size="16" font-weight="700" class="teal">MQA</text>
+  <text x="366.5" y="124" text-anchor="middle" font-size="12" class="muted">多查询注意力</text>
+  <text x="366.5" y="150" text-anchor="middle" font-size="11.5" class="muted">Query 头 × 6</text>
+  <rect x="292" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="318" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="344" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="370" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="396" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="422" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <line x1="302" y1="178" x2="367" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="328" y1="178" x2="367" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="354" y1="178" x2="367" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="380" y1="178" x2="367" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="406" y1="178" x2="367" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="432" y1="178" x2="367" y2="230" class="st-muted" stroke-width="1.5"/>
+  <rect x="357" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="366.5" y="278" text-anchor="middle" font-size="11.5" class="muted">K/V 头 × 1</text>
+  <text x="366.5" y="300" text-anchor="middle" font-size="11.5" class="muted">所有 Q 头共享 1 套 K / V</text>
+  <line x1="275" y1="316" x2="458" y2="316" class="st-border" stroke-width="1"/>
+  <text x="366.5" y="338" text-anchor="middle" font-size="11.5" class="muted">每层每 token 缓存</text>
+  <text x="366.5" y="366" text-anchor="middle" font-size="15" font-weight="700" class="txt">2 · d_h</text>
+  <text x="366.5" y="392" text-anchor="middle" font-size="11.5" class="muted">KV 头 6 → 1，约 1/6</text>
+  <text x="366.5" y="446" text-anchor="middle" font-size="11.5" class="muted">代表：PaLM、Falcon</text>
+
+  <!-- ===== GQA ===== -->
+  <rect x="486" y="68" width="215" height="440" rx="16" class="panel st-amber" stroke-width="1.8"/>
+  <text x="593.5" y="102" text-anchor="middle" font-size="16" font-weight="700" class="amber">GQA</text>
+  <text x="593.5" y="124" text-anchor="middle" font-size="12" class="muted">分组查询注意力</text>
+  <text x="593.5" y="150" text-anchor="middle" font-size="11.5" class="muted">Query 头 × 6</text>
+  <rect x="519" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="545" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="571" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="597" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="623" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="649" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <line x1="529" y1="178" x2="555" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="555" y1="178" x2="555" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="581" y1="178" x2="555" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="607" y1="178" x2="633" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="633" y1="178" x2="633" y2="230" class="st-muted" stroke-width="1.5"/>
+  <line x1="659" y1="178" x2="633" y2="230" class="st-muted" stroke-width="1.5"/>
+  <rect x="545" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <rect x="623" y="234" width="20" height="20" rx="5" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="593.5" y="278" text-anchor="middle" font-size="11.5" class="muted">K/V 头 × 2</text>
+  <text x="593.5" y="300" text-anchor="middle" font-size="11.5" class="muted">6 头分 2 组，每组共享 1 套</text>
+  <line x1="502" y1="316" x2="685" y2="316" class="st-border" stroke-width="1"/>
+  <text x="593.5" y="338" text-anchor="middle" font-size="11.5" class="muted">每层每 token 缓存</text>
+  <text x="593.5" y="366" text-anchor="middle" font-size="15" font-weight="700" class="txt">2 · g · d_h</text>
+  <text x="593.5" y="392" text-anchor="middle" font-size="11.5" class="muted">KV 头 6 → 2，约 1/3</text>
+  <text x="593.5" y="446" text-anchor="middle" font-size="11.5" class="muted">代表：LLaMA 2/3、Mistral</text>
+
+  <!-- ===== MLA ===== -->
+  <rect x="713" y="68" width="215" height="440" rx="16" class="panel st-violet" stroke-width="1.8"/>
+  <text x="820.5" y="102" text-anchor="middle" font-size="16" font-weight="700" class="violet">MLA</text>
+  <text x="820.5" y="124" text-anchor="middle" font-size="12" class="muted">多头潜在注意力</text>
+  <text x="820.5" y="150" text-anchor="middle" font-size="11.5" class="muted">Query 头 × 6</text>
+  <rect x="746" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="772" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="798" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="824" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="850" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <rect x="876" y="158" width="20" height="20" rx="5" class="blue-soft st-blue" stroke-width="1.5"/>
+  <line x1="756" y1="178" x2="793" y2="232" class="st-muted" stroke-width="1.5"/>
+  <line x1="782" y1="178" x2="793" y2="232" class="st-muted" stroke-width="1.5"/>
+  <line x1="808" y1="178" x2="793" y2="232" class="st-muted" stroke-width="1.5"/>
+  <line x1="834" y1="178" x2="793" y2="232" class="st-muted" stroke-width="1.5"/>
+  <line x1="860" y1="178" x2="793" y2="232" class="st-muted" stroke-width="1.5"/>
+  <line x1="886" y1="178" x2="793" y2="232" class="st-muted" stroke-width="1.5"/>
+  <rect x="741" y="234" width="104" height="26" rx="8" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="793" y="252" text-anchor="middle" font-size="11.5" font-weight="700" class="violet">latent c</text>
+  <rect x="853" y="234" width="48" height="26" rx="8" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="877" y="252" text-anchor="middle" font-size="11.5" font-weight="700" class="violet">k^R</text>
+  <text x="820.5" y="278" text-anchor="middle" font-size="11.5" class="muted">缓存内容</text>
+  <text x="820.5" y="300" text-anchor="middle" font-size="11.5" class="muted">latent 投影回 K/V，k^R 单独存</text>
+  <line x1="729" y1="316" x2="912" y2="316" class="st-border" stroke-width="1"/>
+  <text x="820.5" y="338" text-anchor="middle" font-size="11.5" class="muted">每层每 token 缓存</text>
+  <text x="820.5" y="366" text-anchor="middle" font-size="15" font-weight="700" class="txt">d_c + d_h^R</text>
+  <text x="820.5" y="392" text-anchor="middle" font-size="11.5" class="muted">512 + 64 = 576</text>
+  <text x="820.5" y="446" text-anchor="middle" font-size="11.5" class="muted">代表：DeepSeek-V2 / V3</text>
+
+  <text x="480" y="528" text-anchor="middle" font-size="12" class="muted">n_h：Query 头数 · g：KV 组数 · d_h：每头维度 · d_c：latent 维度 · d_h^R：解耦 RoPE 维度</text>
+</svg>

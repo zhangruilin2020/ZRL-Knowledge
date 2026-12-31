@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="KV Cache：Prefill 阶段整段提示词一次前向并把每层 K/V 写入缓存；Decode 阶段每步只喂新 token，用 q 查全部缓存并追加新 K/V">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">KV Cache：Prefill 写入，Decode 追加</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">只有一份缓存：每层存序列自身历史 token 的 K / V</text>
+
+  <!-- ===== 上：Prefill ===== -->
+  <rect x="32" y="68" width="896" height="190" rx="16" class="panel st-blue" stroke-width="1.8"/>
+  <text x="56" y="100" font-size="15" font-weight="700" class="txt">① Prefill：整段提示词一次前向，所有位置并行</text>
+  <text x="904" y="100" text-anchor="end" font-size="12" class="muted">一次算完所有位置</text>
+
+  <rect x="56" y="116" width="64" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="88" y="140" text-anchor="middle" font-size="14" font-weight="700" class="txt">t₁</text>
+  <rect x="132" y="116" width="64" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="164" y="140" text-anchor="middle" font-size="14" font-weight="700" class="txt">t₂</text>
+  <rect x="208" y="116" width="64" height="36" rx="10" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="240" y="140" text-anchor="middle" font-size="14" font-weight="700" class="txt">t₃</text>
+
+  <line x1="276" y1="134" x2="308" y2="134" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="312" y="114" width="190" height="40" rx="12" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="407" y="139" text-anchor="middle" font-size="14" font-weight="700" class="txt">解码器 × N</text>
+
+  <line x1="506" y1="134" x2="540" y2="134" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="544" y="114" width="360" height="40" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="724" y="139" text-anchor="middle" font-size="14" font-weight="700" class="txt">下一个 token 分布 → 采样 t₄</text>
+
+  <text x="56" y="207" font-size="12.5" class="muted">KV Cache</text>
+  <rect x="312" y="184" width="100" height="36" rx="10" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="362" y="207" text-anchor="middle" font-size="12.5" font-weight="700" class="violet">t₁ 的 K/V</text>
+  <rect x="422" y="184" width="100" height="36" rx="10" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="472" y="207" text-anchor="middle" font-size="12.5" font-weight="700" class="violet">t₂ 的 K/V</text>
+  <rect x="532" y="184" width="100" height="36" rx="10" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="582" y="207" text-anchor="middle" font-size="12.5" font-weight="700" class="violet">t₃ 的 K/V</text>
+  <line x1="407" y1="154" x2="407" y2="180" class="st-muted" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="652" y="207" font-size="12.5" class="muted">每层各存一份，长度 = 已见 token 数</text>
+
+  <!-- ===== 下：Decode ===== -->
+  <rect x="32" y="274" width="896" height="234" rx="16" class="panel st-rose" stroke-width="1.8"/>
+  <text x="56" y="306" font-size="15" font-weight="700" class="txt">② Decode：每步只喂新 token，q 查全部缓存</text>
+  <text x="904" y="306" text-anchor="end" font-size="12" class="muted">缓存随生成不断追加</text>
+
+  <rect x="56" y="322" width="64" height="36" rx="10" class="violet-soft st-violet" stroke-width="2"/>
+  <text x="88" y="346" text-anchor="middle" font-size="14" font-weight="700" class="violet">t₄</text>
+
+  <line x1="120" y1="340" x2="152" y2="340" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="156" y="320" width="190" height="40" rx="12" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="251" y="345" text-anchor="middle" font-size="14" font-weight="700" class="txt">解码器 × N</text>
+
+  <line x1="346" y1="340" x2="380" y2="340" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="384" y="320" width="520" height="40" rx="12" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="644" y="345" text-anchor="middle" font-size="14" font-weight="700" class="txt">下一个 token 分布 → 采样 t₅，回到输入循环</text>
+
+  <rect x="156" y="392" width="100" height="36" rx="10" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="206" y="415" text-anchor="middle" font-size="12.5" font-weight="700" class="violet">t₁ 的 K/V</text>
+  <rect x="266" y="392" width="100" height="36" rx="10" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="316" y="415" text-anchor="middle" font-size="12.5" font-weight="700" class="violet">t₂ 的 K/V</text>
+  <rect x="376" y="392" width="100" height="36" rx="10" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="426" y="415" text-anchor="middle" font-size="12.5" font-weight="700" class="violet">t₃ 的 K/V</text>
+  <rect x="486" y="392" width="100" height="36" rx="10" class="violet-soft st-violet" stroke-width="2"/>
+  <text x="536" y="415" text-anchor="middle" font-size="12.5" font-weight="700" class="violet">t₄ 的 K/V</text>
+
+  <path d="M88 358 L88 372 L536 372 L536 388" fill="none" class="st-muted" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="604" y="415" font-size="12.5" class="muted">t₄ 新算的 K/V 追加进来</text>
+
+  <text x="56" y="462" font-size="12.5" class="muted">每步：新 token 的 q 对缓存里全部 K / V 做注意力，再把它的 k / v 追加进缓存</text>
+  <text x="56" y="486" font-size="12" class="muted">decode 时缓存里只有过去与当前 token，天然看不到未来，无需显式掩码</text>
+</svg>
