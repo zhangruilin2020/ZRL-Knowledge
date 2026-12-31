@@ -1,6 +1,6 @@
 ---
 title: 生物药新药研发：从临床需求到药品上市
-tags: [生信基础, 药物发现]
+tags: [Bioinformatics, Drug Discovery]
 createdAt: 2026-04-24
 updatedAt: 2026-04-24
 ---

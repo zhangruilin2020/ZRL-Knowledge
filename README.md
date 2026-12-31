@@ -32,7 +32,7 @@ python3 -m http.server 8000
 {
   "groups": [
     { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["RAG", "LLM", "Agent", "Data", "Project", "Architecture"] },
-    { "key": "biz", "label": "业务", "color": "#b0526a", "tags": ["基础", "类器官", "抗体", "虚拟细胞"] }
+    { "key": "biz", "label": "业务", "color": "#b0526a", "tags": ["Bioinformatics", "Drug Discovery", "Organoid", "Virtual Cell"] }
   ]
 }
 ```
