@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="最大池化：4×4 特征图按 2×2 窗口、步长 2 分成四块，每块取最大值得到 2×2 输出">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="21" font-weight="700" class="txt">最大池化：2×2 窗口、步长 2，把 4×4 特征图下采样为 2×2</text>
+  <text x="920" y="42" font-size="12.5" text-anchor="end" class="muted">MaxPool：取窗口最大值，无可学习参数</text>
+
+  <!-- 输入标签 -->
+  <text x="196" y="142" text-anchor="middle" font-size="14" font-weight="700" class="txt">输入特征图（4×4）</text>
+
+  <!-- ===== 输入 4×4 网格：x0=72, y0=160, cell=62 ===== -->
+  <!-- r0 -->
+  <rect x="72" y="160" width="62" height="62" rx="6" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="103" y="199" text-anchor="middle" font-size="21" font-weight="700" class="txt">1</text>
+  <rect x="134" y="160" width="62" height="62" rx="6" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="165" y="199" text-anchor="middle" font-size="21" font-weight="700" class="txt">3</text>
+  <rect x="196" y="160" width="62" height="62" rx="6" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="227" y="199" text-anchor="middle" font-size="21" font-weight="700" class="txt">2</text>
+  <rect x="258" y="160" width="62" height="62" rx="6" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="289" y="199" text-anchor="middle" font-size="21" font-weight="700" class="txt">4</text>
+  <!-- r1 -->
+  <rect x="72" y="222" width="62" height="62" rx="6" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="103" y="261" text-anchor="middle" font-size="21" font-weight="700" class="txt">5</text>
+  <rect x="134" y="222" width="62" height="62" rx="6" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="165" y="261" text-anchor="middle" font-size="21" font-weight="700" class="txt">6</text>
+  <rect x="196" y="222" width="62" height="62" rx="6" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="227" y="261" text-anchor="middle" font-size="21" font-weight="700" class="txt">7</text>
+  <rect x="258" y="222" width="62" height="62" rx="6" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="289" y="261" text-anchor="middle" font-size="21" font-weight="700" class="txt">8</text>
+  <!-- r2 -->
+  <rect x="72" y="284" width="62" height="62" rx="6" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="103" y="323" text-anchor="middle" font-size="21" font-weight="700" class="txt">9</text>
+  <rect x="134" y="284" width="62" height="62" rx="6" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="165" y="323" text-anchor="middle" font-size="21" font-weight="700" class="txt">2</text>
+  <rect x="196" y="284" width="62" height="62" rx="6" class="violet-soft st-violet" stroke-width="1.6"/>
+  <text x="227" y="323" text-anchor="middle" font-size="21" font-weight="700" class="txt">1</text>
+  <rect x="258" y="284" width="62" height="62" rx="6" class="violet-soft st-violet" stroke-width="1.6"/>
+  <text x="289" y="323" text-anchor="middle" font-size="21" font-weight="700" class="txt">0</text>
+  <!-- r3 -->
+  <rect x="72" y="346" width="62" height="62" rx="6" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="103" y="385" text-anchor="middle" font-size="21" font-weight="700" class="txt">4</text>
+  <rect x="134" y="346" width="62" height="62" rx="6" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="165" y="385" text-anchor="middle" font-size="21" font-weight="700" class="txt">8</text>
+  <rect x="196" y="346" width="62" height="62" rx="6" class="violet-soft st-violet" stroke-width="1.6"/>
+  <text x="227" y="385" text-anchor="middle" font-size="21" font-weight="700" class="txt">3</text>
+  <rect x="258" y="346" width="62" height="62" rx="6" class="violet-soft st-violet" stroke-width="1.6"/>
+  <text x="289" y="385" text-anchor="middle" font-size="21" font-weight="700" class="txt">3</text>
+
+  <!-- 四个 2×2 窗口外框 -->
+  <rect x="70" y="158" width="128" height="128" rx="10" fill="none" class="st-blue" stroke-width="2.6"/>
+  <rect x="194" y="158" width="128" height="128" rx="10" fill="none" class="st-teal" stroke-width="2.6"/>
+  <rect x="70" y="282" width="128" height="128" rx="10" fill="none" class="st-amber" stroke-width="2.6"/>
+  <rect x="194" y="282" width="128" height="128" rx="10" fill="none" class="st-violet" stroke-width="2.6"/>
+
+  <!-- 池化箭头 -->
+  <line x1="340" y1="284" x2="442" y2="284" class="st-muted" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="390" y="262" text-anchor="middle" font-size="12.5" font-weight="700" class="teal">MaxPool</text>
+  <text x="390" y="308" text-anchor="middle" font-size="11.5" class="muted">2×2, s = 2</text>
+
+  <!-- 输出标签 -->
+  <text x="518" y="204" text-anchor="middle" font-size="14" font-weight="700" class="txt">输出（2×2）</text>
+
+  <!-- ===== 输出 2×2：x0=456, y0=222, cell=62 ===== -->
+  <rect x="456" y="222" width="62" height="62" rx="6" class="blue-soft st-blue" stroke-width="1.8"/>
+  <text x="487" y="261" text-anchor="middle" font-size="21" font-weight="700" class="txt">6</text>
+  <rect x="518" y="222" width="62" height="62" rx="6" class="teal-soft st-teal" stroke-width="1.8"/>
+  <text x="549" y="261" text-anchor="middle" font-size="21" font-weight="700" class="txt">8</text>
+  <rect x="456" y="284" width="62" height="62" rx="6" class="amber-soft st-amber" stroke-width="1.8"/>
+  <text x="487" y="323" text-anchor="middle" font-size="21" font-weight="700" class="txt">9</text>
+  <rect x="518" y="284" width="62" height="62" rx="6" class="violet-soft st-violet" stroke-width="1.8"/>
+  <text x="549" y="323" text-anchor="middle" font-size="21" font-weight="700" class="txt">3</text>
+
+  <text x="518" y="378" text-anchor="middle" font-size="11.5" class="muted">每格取窗口最大值</text>
+
+  <!-- 说明文案 -->
+  <text x="320" y="432" text-anchor="middle" font-size="12.5" class="muted">4×4 → 2×2：长宽各减半，通道数不变，计算量降为 1/4</text>
+
+  <!-- 右侧说明面板 -->
+  <rect x="608" y="78" width="312" height="342" rx="16" class="panel st-amber" stroke-width="1.5"/>
+  <text x="632" y="112" font-size="15" font-weight="700" class="amber">池化的作用与特点</text>
+  <text x="632" y="150" font-size="12.5" class="txt">• 尺寸减半：4×4 → 2×2，计算量降为 1/4</text>
+  <text x="632" y="180" font-size="12.5" class="txt">• 无可学习参数：只取最大 / 平均</text>
+  <text x="632" y="210" font-size="12.5" class="txt">• 平移不变：小幅平移不改最大值</text>
+  <text x="632" y="240" font-size="12.5" class="txt">• 扩大感受野：后续层看得更广</text>
+  <text x="632" y="270" font-size="12.5" class="txt">• 逐通道池化：通道数不变</text>
+  <line x1="632" y1="292" x2="896" y2="292" class="st-border" stroke-width="1"/>
+  <text x="632" y="318" font-size="12" class="txt">输出尺寸：H_out = ⌊(H − w) / s⌋ + 1</text>
+  <text x="632" y="342" font-size="11.5" class="muted">例：4×4、w=2、s=2 → (4−2)/2+1 = 2</text>
+  <text x="632" y="374" font-size="12.5" font-weight="700" class="txt">最大池化 vs 平均池化</text>
+  <text x="632" y="398" font-size="11.8" class="muted">最大保留最显著响应；平均更平滑</text>
+
+  <!-- 底部三张对比卡 -->
+  <rect x="30" y="446" width="286" height="78" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="48" y="468" font-size="12.8" font-weight="700" class="teal">最大池化</text>
+  <text x="48" y="490" font-size="11.5" class="txt">窗口内取最大值，保留最显著响应</text>
+  <text x="48" y="508" font-size="11.5" class="muted">AlexNet 以来的主流做法</text>
+
+  <rect x="337" y="446" width="286" height="78" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="355" y="468" font-size="12.8" font-weight="700" class="blue">平均池化</text>
+  <text x="355" y="490" font-size="11.5" class="txt">窗口内取平均值，输出更平滑</text>
+  <text x="355" y="508" font-size="11.5" class="muted">LeNet-5 的下采样即平均池化</text>
+
+  <rect x="644" y="446" width="286" height="78" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="662" y="468" font-size="12.8" font-weight="700" class="violet">全局平均池化（GAP）</text>
+  <text x="662" y="490" font-size="11.5" class="txt">逐通道整图取均值 → 每通道 1 个数</text>
+  <text x="662" y="508" font-size="11.5" class="muted">替代大尺寸全连接（GoogLeNet 起）</text>
+</svg>

@@ -32,14 +32,40 @@ python3 -m http.server 8000
 ```json
 {
   "groups": [
-    { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["RAG", "Algorithm", "Agent", "Data", "Project & Product"] },
-    { "key": "biz", "label": "业务", "color": "#b0526a", "tags": ["Bioinformatics", "Drug Discovery", "Organoid", "Virtual Cell"] }
+    {
+      "key": "tech",
+      "label": "技术",
+      "tags": [
+        { "name": "RAG", "color": "#3a72ad" },
+        { "name": "Algorithm", "color": "#5b67b0" }
+      ]
+    }
   ]
 }
 ```
 
 - 侧边栏按此顺序展示「技术」「业务」两组及各自标签，即使暂时没有笔记也会显示
 - 新增或调整标签只需修改 `tags.json`，再执行 `node scripts/build-notes.mjs`
+
+### 标签颜色标准
+
+- 每个标签都有自己的颜色，全站不重复；`build-notes.mjs` 会校验颜色格式（`#rrggbb`）与唯一性，重复或缺失会直接报错
+- 推荐色板（均为中等明度、中等饱和度，保证浅色与深色主题下都清晰）。新增标签优先从色板中取尚未占用的颜色：
+
+| 颜色 | 色值 | 当前标签 |
+| --- | --- | --- |
+| 湖蓝 | `#3a72ad` | RAG |
+| 靛蓝 | `#5b67b0` | Algorithm |
+| 紫罗兰 | `#7b57ac` | AI Agent |
+| 青蓝 | `#2c8592` | Data |
+| 琥珀 | `#9c7620` | Project & Product |
+| 松绿 | `#2f8a63` | Bioinformatics |
+| 砖橙 | `#b05a2e` | Drug Discovery |
+| 橄榄 | `#6b8a2f` | Organoid |
+| 紫红 | `#a24a8f` | Virtual Cell |
+| 玫瑰 | `#b0526a` | 预留 |
+
+- 色板用完后如需扩展，选与现有颜色色相明显错开、明度接近 `45%–50%` 的中间色，并避开站点强调色 `#b0452c`
 
 ## 笔记样式与要求
 

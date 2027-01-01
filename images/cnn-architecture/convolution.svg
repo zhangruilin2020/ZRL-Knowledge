@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="卷积运算：3×3 卷积核在 5×5 输入上按步长 1 滑动，对应位置相乘再求和得到 3×3 特征图">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="21" font-weight="700" class="txt">卷积运算：3×3 卷积核在 5×5 输入上滑动，乘加得到 3×3 特征图</text>
+  <text x="920" y="42" font-size="12.5" text-anchor="end" class="muted">p = 0, s = 1：输出 (5 − 3) / 1 + 1 = 3</text>
+
+  <text x="44" y="88" font-size="13" class="muted">卷积 = 局部窗口逐元素相乘再求和；同一组权重扫遍全图（权值共享）</text>
+
+  <!-- 三列标签 -->
+  <text x="156" y="144" text-anchor="middle" font-size="14" font-weight="700" class="txt">输入 X（5×5）</text>
+  <text x="374" y="144" text-anchor="middle" font-size="14" font-weight="700" class="txt">卷积核 W（3×3）</text>
+  <text x="580" y="144" text-anchor="middle" font-size="14" font-weight="700" class="txt">输出特征图（3×3）</text>
+
+  <!-- ===== 输入 5×5 网格：x0=56, y0=160, cell=40 ===== -->
+  <!-- r0 -->
+  <rect x="56" y="160" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="76" y="186" text-anchor="middle" font-size="15" font-weight="700" class="txt">1</text>
+  <rect x="96" y="160" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="116" y="186" text-anchor="middle" font-size="15" font-weight="700" class="txt">2</text>
+  <rect x="136" y="160" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="156" y="186" text-anchor="middle" font-size="15" font-weight="700" class="txt">0</text>
+  <rect x="176" y="160" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="196" y="186" text-anchor="middle" font-size="15" class="muted">1</text>
+  <rect x="216" y="160" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="236" y="186" text-anchor="middle" font-size="15" class="muted">3</text>
+  <!-- r1 -->
+  <rect x="56" y="200" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="76" y="226" text-anchor="middle" font-size="15" font-weight="700" class="txt">0</text>
+  <rect x="96" y="200" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="116" y="226" text-anchor="middle" font-size="15" font-weight="700" class="txt">1</text>
+  <rect x="136" y="200" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="156" y="226" text-anchor="middle" font-size="15" font-weight="700" class="txt">2</text>
+  <rect x="176" y="200" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="196" y="226" text-anchor="middle" font-size="15" class="muted">2</text>
+  <rect x="216" y="200" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="236" y="226" text-anchor="middle" font-size="15" class="muted">1</text>
+  <!-- r2 -->
+  <rect x="56" y="240" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="76" y="266" text-anchor="middle" font-size="15" font-weight="700" class="txt">1</text>
+  <rect x="96" y="240" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="116" y="266" text-anchor="middle" font-size="15" font-weight="700" class="txt">0</text>
+  <rect x="136" y="240" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="156" y="266" text-anchor="middle" font-size="15" font-weight="700" class="txt">1</text>
+  <rect x="176" y="240" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="196" y="266" text-anchor="middle" font-size="15" class="muted">2</text>
+  <rect x="216" y="240" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="236" y="266" text-anchor="middle" font-size="15" class="muted">0</text>
+  <!-- r3 -->
+  <rect x="56" y="280" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="76" y="306" text-anchor="middle" font-size="15" class="muted">2</text>
+  <rect x="96" y="280" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="116" y="306" text-anchor="middle" font-size="15" class="muted">1</text>
+  <rect x="136" y="280" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="156" y="306" text-anchor="middle" font-size="15" class="muted">0</text>
+  <rect x="176" y="280" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="196" y="306" text-anchor="middle" font-size="15" class="muted">1</text>
+  <rect x="216" y="280" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="236" y="306" text-anchor="middle" font-size="15" class="muted">2</text>
+  <!-- r4 -->
+  <rect x="56" y="320" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="76" y="346" text-anchor="middle" font-size="15" class="muted">1</text>
+  <rect x="96" y="320" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="116" y="346" text-anchor="middle" font-size="15" class="muted">2</text>
+  <rect x="136" y="320" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="156" y="346" text-anchor="middle" font-size="15" class="muted">1</text>
+  <rect x="176" y="320" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="196" y="346" text-anchor="middle" font-size="15" class="muted">0</text>
+  <rect x="216" y="320" width="40" height="40" rx="5" class="panel st-border" stroke-width="1.4"/>
+  <text x="236" y="346" text-anchor="middle" font-size="15" class="muted">1</text>
+
+  <!-- 当前 3×3 窗口外框 -->
+  <rect x="53" y="157" width="126" height="126" rx="9" fill="none" class="st-blue" stroke-width="2.6"/>
+
+  <!-- ===== 卷积核 3×3：x0=320, y0=206, cell=36 ===== -->
+  <rect x="320" y="206" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="338" y="231" text-anchor="middle" font-size="14" font-weight="700" class="txt">1</text>
+  <rect x="356" y="206" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="374" y="231" text-anchor="middle" font-size="14" font-weight="700" class="txt">0</text>
+  <rect x="392" y="206" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="410" y="231" text-anchor="middle" font-size="14" font-weight="700" class="txt">1</text>
+  <rect x="320" y="242" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="338" y="267" text-anchor="middle" font-size="14" font-weight="700" class="txt">0</text>
+  <rect x="356" y="242" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="374" y="267" text-anchor="middle" font-size="14" font-weight="700" class="txt">1</text>
+  <rect x="392" y="242" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="410" y="267" text-anchor="middle" font-size="14" font-weight="700" class="txt">0</text>
+  <rect x="320" y="278" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="338" y="303" text-anchor="middle" font-size="14" font-weight="700" class="txt">1</text>
+  <rect x="356" y="278" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="374" y="303" text-anchor="middle" font-size="14" font-weight="700" class="txt">0</text>
+  <rect x="392" y="278" width="36" height="36" rx="5" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="410" y="303" text-anchor="middle" font-size="14" font-weight="700" class="txt">1</text>
+
+  <!-- 核 → 输出 的箭头 -->
+  <line x1="436" y1="260" x2="508" y2="260" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="472" y="244" text-anchor="middle" font-size="11.5" font-weight="700" class="teal">滑动乘加</text>
+
+  <!-- ===== 输出 3×3：x0=520, y0=200, cell=40 ===== -->
+  <rect x="520" y="200" width="40" height="40" rx="5" class="blue-soft st-blue" stroke-width="1.8"/>
+  <text x="540" y="227" text-anchor="middle" font-size="15" font-weight="700" class="txt">4</text>
+  <rect x="560" y="200" width="40" height="40" rx="5" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="580" y="227" text-anchor="middle" font-size="15" font-weight="700" class="txt">7</text>
+  <rect x="600" y="200" width="40" height="40" rx="5" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="620" y="227" text-anchor="middle" font-size="15" font-weight="700" class="txt">6</text>
+  <rect x="520" y="240" width="40" height="40" rx="5" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="540" y="267" text-anchor="middle" font-size="15" font-weight="700" class="txt">4</text>
+  <rect x="560" y="240" width="40" height="40" rx="5" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="580" y="267" text-anchor="middle" font-size="15" font-weight="700" class="txt">6</text>
+  <rect x="600" y="240" width="40" height="40" rx="5" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="620" y="267" text-anchor="middle" font-size="15" font-weight="700" class="txt">7</text>
+  <rect x="520" y="280" width="40" height="40" rx="5" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="540" y="307" text-anchor="middle" font-size="15" font-weight="700" class="txt">5</text>
+  <rect x="560" y="280" width="40" height="40" rx="5" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="580" y="307" text-anchor="middle" font-size="15" font-weight="700" class="txt">4</text>
+  <rect x="600" y="280" width="40" height="40" rx="5" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="620" y="307" text-anchor="middle" font-size="15" font-weight="700" class="txt">4</text>
+
+  <!-- 计算示例卡 -->
+  <rect x="664" y="164" width="256" height="182" rx="14" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="686" y="194" font-size="13.5" font-weight="700" class="amber">左上角窗口计算示例</text>
+  <text x="686" y="226" font-size="12.2" class="txt">窗口 3×3 与卷积核逐元素相乘：</text>
+  <text x="686" y="252" font-size="12.2" class="txt">1×1 + 2×0 + 0×1</text>
+  <text x="686" y="276" font-size="12.2" class="txt">+ 0×0 + 1×1 + 2×0</text>
+  <text x="686" y="300" font-size="12.2" class="txt">+ 1×1 + 0×0 + 1×1</text>
+  <text x="686" y="328" font-size="13" font-weight="700" class="txt">= 4  →  输出 y[0, 0]</text>
+
+  <!-- 列下方说明 -->
+  <text x="156" y="384" text-anchor="middle" font-size="11.5" class="muted">蓝色窗口 = 当前滑动位置（stride = 1）</text>
+  <text x="374" y="384" text-anchor="middle" font-size="11.5" class="muted">同一组权重扫遍全图</text>
+  <text x="580" y="384" text-anchor="middle" font-size="11.5" class="muted">每个位置乘加得 1 个数</text>
+
+  <!-- 底部四张要点卡 -->
+  <rect x="40" y="404" width="211" height="100" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="56" y="428" font-size="12.8" font-weight="700" class="blue">局部连接</text>
+  <text x="56" y="450" font-size="11.2" class="txt">每个输出只看 3×3 窗口</text>
+  <text x="56" y="470" font-size="11.2" class="txt">不连整张图，参数大减</text>
+  <text x="56" y="490" font-size="11.2" class="muted">3×3 窗口只有 9 个输入</text>
+
+  <rect x="263" y="404" width="211" height="100" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="279" y="428" font-size="12.8" font-weight="700" class="teal">权值共享</text>
+  <text x="279" y="450" font-size="11.2" class="txt">同一卷积核扫遍全图</text>
+  <text x="279" y="470" font-size="11.2" class="txt">参数与图像尺寸无关</text>
+  <text x="279" y="490" font-size="11.2" class="muted">带来平移等变性</text>
+
+  <rect x="486" y="404" width="211" height="100" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="502" y="428" font-size="12.8" font-weight="700" class="violet">多通道</text>
+  <text x="502" y="450" font-size="11.2" class="txt">每个输入通道一组核</text>
+  <text x="502" y="470" font-size="11.2" class="txt">各通道结果相加 + 偏置</text>
+  <text x="502" y="490" font-size="11.2" class="muted">输出 C_out 个通道</text>
+
+  <rect x="709" y="404" width="211" height="100" rx="12" class="panel st-border" stroke-width="1.2"/>
+  <text x="725" y="428" font-size="12.8" font-weight="700" class="amber">参数与尺寸</text>
+  <text x="725" y="450" font-size="11.2" class="txt">(C_in·k² + 1)·C_out</text>
+  <text x="725" y="470" font-size="11.2" class="txt">例：3 通道 64 个 3×3</text>
+  <text x="725" y="490" font-size="11.2" class="muted">→ (27 + 1) × 64 = 1792</text>
+</svg>

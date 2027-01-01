@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="残差块：输入 x 分两路，主路经两次卷积得到 F(x)，恒等捷径把 x 直接加到输出，y = ReLU(F(x) + x)">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="21" font-weight="700" class="txt">残差块：学习残差 F(x)，再用恒等捷径把输入 x 加回来</text>
+  <text x="920" y="42" font-size="12.5" text-anchor="end" class="muted">y = F(x) + x；F → 0 就是恒等映射</text>
+
+  <!-- ===== 左侧：残差块结构 ===== -->
+  <rect x="24" y="76" width="608" height="396" rx="16" class="panel st-rose" stroke-width="1.8"/>
+  <text x="48" y="108" font-size="15" font-weight="700" class="rose">残差块（Residual Block）</text>
+
+  <!-- 输入 x -->
+  <rect x="44" y="258" width="56" height="44" rx="10" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="72" y="286" text-anchor="middle" font-size="16" font-weight="700" class="txt">x</text>
+  <line x1="100" y1="280" x2="122" y2="280" class="st-muted" stroke-width="2"/>
+  <circle cx="124" cy="280" r="4" class="teal"/>
+
+  <!-- 主路：分支向上 → Conv1 → Conv2 -->
+  <path d="M124 280 V148 H172" fill="none" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="180" y="126" width="224" height="44" rx="10" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="292" y="153" text-anchor="middle" font-size="13" font-weight="700" class="txt">3×3 Conv + BN + ReLU</text>
+  <line x1="292" y1="170" x2="292" y2="192" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="180" y="198" width="224" height="44" rx="10" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="292" y="225" text-anchor="middle" font-size="13" font-weight="700" class="txt">3×3 Conv + BN</text>
+  <line x1="404" y1="220" x2="447" y2="220" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 恒等捷径：分支向下绕行到 ⊕ -->
+  <path d="M124 280 V330 H474 V247" fill="none" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="300" y="318" text-anchor="middle" font-size="11.5" class="muted">恒等捷径（Identity）：x 原样送到相加节点</text>
+
+  <!-- 相加节点 ⊕ -->
+  <circle cx="474" cy="220" r="21" class="amber-soft st-amber" stroke-width="2.2"/>
+  <line x1="464" y1="220" x2="484" y2="220" class="st-amber" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="474" y1="210" x2="474" y2="230" class="st-amber" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- ReLU 与输出 y -->
+  <line x1="495" y1="220" x2="508" y2="220" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="514" y="198" width="62" height="44" rx="10" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="545" y="225" text-anchor="middle" font-size="13" font-weight="700" class="txt">ReLU</text>
+  <line x1="576" y1="220" x2="600" y2="220" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="612" y="228" font-size="17" font-weight="700" class="txt">y</text>
+
+  <!-- 结构公式 -->
+  <text x="328" y="382" text-anchor="middle" font-size="12.5" class="muted">主路 F(x) = Conv2(ReLU(Conv1(x)))</text>
+  <text x="328" y="408" text-anchor="middle" font-size="12.5" class="muted">捷径把 x 原样加到 F(x) 上：y = ReLU(F(x) + x)</text>
+
+  <!-- ===== 右上：为什么有效 ===== -->
+  <rect x="648" y="76" width="288" height="238" rx="16" class="panel st-amber" stroke-width="1.8"/>
+  <text x="670" y="108" font-size="14.5" font-weight="700" class="amber">为什么有效</text>
+  <text x="670" y="140" font-size="12.3" class="txt">退化 ≠ 过拟合：加深普通网络时，</text>
+  <text x="670" y="160" font-size="12.3" class="muted">训练误差反而更高</text>
+  <text x="670" y="190" font-size="12.3" class="txt">H(x) = F(x) + x：让 F 只学残差，</text>
+  <text x="670" y="210" font-size="12.3" class="muted">F → 0 就是恒等映射，加深不更差</text>
+  <text x="670" y="240" font-size="12.3" class="txt">∂L/∂x = ∂L/∂y · (1 + ∂F/∂x)</text>
+  <text x="670" y="260" font-size="12.3" class="muted">括号里的 1：梯度可沿捷径无衰减回传</text>
+  <text x="670" y="290" font-size="11.8" class="muted">BN 在卷积后、相加前；相加后再过 ReLU</text>
+
+  <!-- ===== 右下：两种块与捷径 ===== -->
+  <rect x="648" y="326" width="288" height="146" rx="16" class="panel st-violet" stroke-width="1.8"/>
+  <text x="670" y="356" font-size="14" font-weight="700" class="violet">残差块的两种实现 + 投影捷径</text>
+  <text x="670" y="384" font-size="12.2" class="txt">Basic：3×3 → 3×3（ResNet-18/34）</text>
+  <text x="670" y="408" font-size="12.2" class="txt">Bottleneck：1×1 降维 → 3×3 →</text>
+  <text x="670" y="430" font-size="12.2" class="txt">1×1 升维（ResNet-50/101/152）</text>
+  <text x="670" y="454" font-size="11.8" class="muted">形状不一致时：1×1 卷积 + stride 2</text>
+</svg>

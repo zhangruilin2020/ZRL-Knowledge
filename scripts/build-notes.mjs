@@ -44,13 +44,29 @@ if (!fs.existsSync(notesDir)) {
 const tagConfig = JSON.parse(fs.readFileSync(tagsFile, 'utf8'));
 const groups = Array.isArray(tagConfig.groups) ? tagConfig.groups : [];
 const tagToGroup = new Map();
+const tagColorOwner = new Map();
 for (const g of groups) {
-  for (const t of g.tags || []) {
+  for (const item of g.tags || []) {
+    const t = typeof item === 'string' ? item : item && item.name;
+    const color = item && typeof item === 'object' ? String(item.color || '').toLowerCase() : '';
+    if (!t) {
+      console.error('tags.json 中存在缺少 name 的标签');
+      process.exit(1);
+    }
+    if (!/^#[0-9a-f]{6}$/.test(color)) {
+      console.error(`tags.json 中标签「${t}」缺少合法 color（格式 #rrggbb）`);
+      process.exit(1);
+    }
     if (tagToGroup.has(t)) {
       console.error(`tags.json 中标签重复：${t}`);
       process.exit(1);
     }
+    if (tagColorOwner.has(color)) {
+      console.error(`tags.json 中标签颜色重复：「${t}」与「${tagColorOwner.get(color)}」都是 ${color}`);
+      process.exit(1);
+    }
     tagToGroup.set(t, g);
+    tagColorOwner.set(color, t);
   }
 }
 

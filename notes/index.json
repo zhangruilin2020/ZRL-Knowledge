@@ -22,6 +22,16 @@
       "file": "biologic-drug-rd.md"
     },
     {
+      "id": "cnn-architecture",
+      "title": "CNN 卷积神经网络：卷积、池化与经典架构",
+      "tags": [
+        "Algorithm"
+      ],
+      "createdAt": "2024-05-15",
+      "updatedAt": "2024-05-15",
+      "file": "cnn-architecture.md"
+    },
+    {
       "id": "decoder-only-architecture",
       "title": "Decoder-only 架构：只有解码器的 Transformer",
       "tags": [

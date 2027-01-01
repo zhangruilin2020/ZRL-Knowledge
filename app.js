@@ -32,7 +32,6 @@
 
   var ICONS = {
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>',
     folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'
@@ -264,6 +263,16 @@
     return plain.length > len ? plain.slice(0, len) + '…' : plain;
   }
 
+  function wordCount(md) {
+    return String(md || '')
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+[.)])\s+/gm, '')
+      .replace(/[*_~`|]/g, '')
+      .replace(/\s+/g, '').length;
+  }
+
   /* ---------- 状态 ---------- */
 
   var notes = [];
@@ -315,12 +324,16 @@
         return res.json();
       })
       .then(function (data) {
-        TAG_GROUPS = (data && data.groups) || [];
         TAG_MAP = {};
-        TAG_GROUPS.forEach(function (g) {
-          (g.tags || []).forEach(function (t) {
-            TAG_MAP[t] = { tag: t, groupKey: g.key, label: g.label, color: g.color };
+        TAG_GROUPS = ((data && data.groups) || []).map(function (g) {
+          var names = [];
+          (g.tags || []).forEach(function (item) {
+            var name = typeof item === 'string' ? item : String((item && item.name) || '');
+            if (!name) return;
+            TAG_MAP[name] = { tag: name, groupKey: g.key, label: g.label, color: (item && item.color) || '#8a8175' };
+            names.push(name);
           });
+          return { key: g.key, label: g.label, tags: names };
         });
       });
   }
@@ -365,6 +378,7 @@
   var navEl = document.getElementById('nav');
   var searchInput = document.getElementById('searchInput');
   var searchClear = document.getElementById('searchClear');
+  var brandEl = document.querySelector('.brand');
 
   /* ---------- 数据筛选 ---------- */
 
@@ -450,13 +464,12 @@
   function renderNav() {
     var html = '';
     html += navItemHTML('overview', '概览', { icon: 'home' });
-    html += navItemHTML('all', '全部笔记', { icon: 'book', count: notes.length });
     TAG_GROUPS.forEach(function (g) {
       var total = groupNoteCount(g.key);
       html += '<div class="nav-group">';
       html += navItemHTML('group:' + g.key, g.label, { icon: 'folder', count: total, group: true });
       sortTags(g.tags).forEach(function (tag) {
-        html += navItemHTML('tag:' + g.key + ':' + encodeURIComponent(tag), tag, { child: true, dot: g.color, count: tagCount(tag) });
+        html += navItemHTML('tag:' + g.key + ':' + encodeURIComponent(tag), tag, { child: true, dot: (TAG_MAP[tag] || {}).color, count: tagCount(tag) });
       });
       html += '</div>';
     });
@@ -537,25 +550,21 @@
       if (g.key === 'biz') bizTags = (g.tags || []).length;
     });
 
+    var totalWords = notes.reduce(function (sum, n) { return sum + wordCount(n.content); }, 0);
+    var wordHint = totalWords >= 10000
+      ? '共约 ' + (totalWords / 10000).toFixed(1) + ' 万字'
+      : totalWords >= 1000
+        ? '共约 ' + (totalWords / 1000).toFixed(1) + ' 千字'
+        : '共约 ' + totalWords + ' 字';
+
     var stats = '<div class="stat-row">' +
-      '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">支持一篇文章挂多个标签</span></div>' +
+      '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">' + esc(wordHint) + '</span></div>' +
       '<div class="stat-card"><span class="stat-label">标签总数</span><strong class="stat-num">' + (techTags + bizTags) + '</strong><span class="stat-hint">技术 ' + techTags + ' 个 · 业务 ' + bizTags + ' 个</span></div>' +
     '</div>';
 
-    var recent = notes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; }).slice(0, 6);
+    var recent = notes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; });
     var recentHtml = recent.length
-      ? '<div class="recent-list">' + recent.map(function (n) {
-          var color = (TAG_MAP[n.tags[0]] || { color: '#8a8175' }).color;
-          var labels = noteGroups(n).map(function (k) { return groupInfo(k).label; }).join(' / ');
-          return '<button type="button" class="recent-item" data-action="open-note" data-id="' + esc(n.id) + '">' +
-            '<i class="dot" style="background:' + color + '"></i>' +
-            '<span class="recent-text">' +
-              '<span class="recent-title">' + esc(n.title) + '</span>' +
-              '<span class="recent-sub">' + esc(labels) + ' · ' + timeAgo(n.updatedAt) + '</span>' +
-            '</span>' +
-            icon('arrow') +
-          '</button>';
-        }).join('') + '</div>'
+      ? '<div class="note-grid">' + recent.map(noteCard).join('') + '</div>'
       : '<p class="panel-empty">还没有笔记。</p>';
 
     return '<div class="view-head">' +
@@ -565,7 +574,7 @@
         '</div>' +
       '</div>' +
       stats +
-      '<section class="panel"><h2 class="panel-title">最近更新</h2>' + recentHtml + '</section>';
+      '<section><h2 class="panel-title">最近更新</h2>' + recentHtml + '</section>';
   }
 
   /* ---------- 详情视图 ---------- */
@@ -628,6 +637,13 @@
 
   /* ---------- 动作 ---------- */
 
+  function backFromDetail() {
+    state.detailId = null;
+    state.view = (state.query || state.activeGroup || state.activeTag) ? 'all' : 'overview';
+    window.scrollTo(0, 0);
+    render();
+  }
+
   function openNote(id) {
     if (!findNote(id)) return;
     if (state.view === 'overview') {
@@ -660,19 +676,12 @@
     render();
   });
 
-  navEl.addEventListener('click', function (e) {
-    var el = e.target.closest('[data-nav]');
-    if (!el) return;
-    var val = el.getAttribute('data-nav');
+  function navigate(val) {
     searchInput.value = '';
     state.query = '';
     state.detailId = null;
     if (val === 'overview') {
       state.view = 'overview';
-      state.activeGroup = '';
-      state.activeTag = '';
-    } else if (val === 'all') {
-      state.view = 'all';
       state.activeGroup = '';
       state.activeTag = '';
     } else if (val.indexOf('group:') === 0) {
@@ -688,6 +697,16 @@
     }
     window.scrollTo(0, 0);
     render();
+  }
+
+  navEl.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-nav]');
+    if (!el) return;
+    navigate(el.getAttribute('data-nav'));
+  });
+
+  brandEl.addEventListener('click', function () {
+    navigate('overview');
   });
 
   mainEl.addEventListener('click', function (e) {
@@ -706,16 +725,13 @@
       window.scrollTo(0, 0);
       render();
     } else if (action === 'back-list') {
-      state.view = 'all';
-      state.detailId = null;
-      window.scrollTo(0, 0);
-      render();
+      backFromDetail();
     } else if (action === 'reset-filters') {
       searchInput.value = '';
       state.query = '';
       state.activeGroup = '';
       state.activeTag = '';
-      state.view = 'all';
+      state.view = 'overview';
       render();
     }
   });
@@ -727,9 +743,7 @@
 
     if (e.key === 'Escape') {
       if (state.view === 'detail') {
-        state.view = 'all';
-        state.detailId = null;
-        render();
+        backFromDetail();
       }
       return;
     }

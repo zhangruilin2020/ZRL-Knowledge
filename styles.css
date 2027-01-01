@@ -139,7 +139,20 @@ textarea {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 2px 8px 4px;
+  width: 100%;
+  padding: 4px 8px;
+  margin: -2px 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.brand:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
 }
 
 .brand-seal {
@@ -158,8 +171,7 @@ textarea {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 2px 6px rgba(176, 69, 44, 0.28);
 }
 
-.brand-text h1 {
-  margin: 0;
+.brand-title {
   font-family: var(--serif);
   font-size: 20px;
   font-weight: 700;
@@ -651,73 +663,11 @@ button.cat-chip {
   color: var(--ink-3);
 }
 
-.panel {
-  background: var(--bg-elevated);
-  border: 1px solid var(--line-soft);
-  border-radius: 16px;
-  padding: 22px 22px 18px;
-}
-
 .panel-title {
   margin: 0 0 14px;
   font-family: var(--serif);
   font-size: 16.5px;
   font-weight: 700;
-}
-
-.recent-list {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.recent-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: calc(100% + 16px);
-  padding: 10px 8px;
-  margin: 0 -8px;
-  border: 0;
-  background: transparent;
-  border-radius: 9px;
-  cursor: pointer;
-  text-align: left;
-  color: var(--ink);
-  transition: background 0.15s;
-}
-
-.recent-item:hover {
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
-}
-
-.recent-item .ic {
-  color: var(--ink-3);
-  font-size: 14px;
-}
-
-.recent-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.recent-title {
-  font-size: 13.5px;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.recent-sub {
-  font-size: 11.5px;
-  color: var(--ink-3);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .panel-empty {
@@ -978,7 +928,7 @@ button.cat-chip {
     border-radius: 8px;
   }
 
-  .brand-text h1 {
+  .brand-title {
     font-size: 17px;
   }
 

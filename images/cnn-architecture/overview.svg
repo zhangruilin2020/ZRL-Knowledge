@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="CNN 整体架构：输入图像经卷积与激活、池化交替堆叠，展平后接全连接输出类别概率">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">CNN 整体架构：卷积 + 激活 + 池化堆叠，再展平分类</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">特征图尺寸越来越小、通道越来越多</text>
+
+  <!-- 特征提取区域底框 -->
+  <rect x="160" y="136" width="512" height="154" rx="16" class="panel st-teal" stroke-width="1.5"/>
+  <text x="416" y="162" text-anchor="middle" font-size="12.5" font-weight="700" class="teal">特征提取：卷积 + 激活 + 池化，重复 N 次</text>
+
+  <!-- 连接箭头 -->
+  <line x1="149" y1="228" x2="168" y2="228" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="277" y1="228" x2="296" y2="228" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="405" y1="228" x2="424" y2="228" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="533" y1="228" x2="552" y2="228" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="661" y1="228" x2="680" y2="228" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="789" y1="228" x2="808" y2="228" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- 1 输入图像 -->
+  <rect x="44" y="178" width="104" height="100" rx="14" class="blue-soft st-blue" stroke-width="1.8"/>
+  <text x="96" y="222" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">输入图像</text>
+  <text x="96" y="246" text-anchor="middle" font-size="11.5" class="muted">3 × 32 × 32</text>
+
+  <!-- 2 卷积 + ReLU -->
+  <rect x="172" y="178" width="104" height="100" rx="14" class="teal-soft st-teal" stroke-width="1.8"/>
+  <text x="224" y="222" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">Conv + ReLU</text>
+  <text x="224" y="246" text-anchor="middle" font-size="11.5" class="muted">16 × 32 × 32</text>
+
+  <!-- 3 最大池化 -->
+  <rect x="300" y="178" width="104" height="100" rx="14" class="amber-soft st-amber" stroke-width="1.8"/>
+  <text x="352" y="222" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">MaxPool 2×2</text>
+  <text x="352" y="246" text-anchor="middle" font-size="11.5" class="muted">16 × 16 × 16</text>
+
+  <!-- 4 卷积 + ReLU -->
+  <rect x="428" y="178" width="104" height="100" rx="14" class="teal-soft st-teal" stroke-width="1.8"/>
+  <text x="480" y="222" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">Conv + ReLU</text>
+  <text x="480" y="246" text-anchor="middle" font-size="11.5" class="muted">32 × 16 × 16</text>
+
+  <!-- 5 最大池化 -->
+  <rect x="556" y="178" width="104" height="100" rx="14" class="amber-soft st-amber" stroke-width="1.8"/>
+  <text x="608" y="222" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">MaxPool 2×2</text>
+  <text x="608" y="246" text-anchor="middle" font-size="11.5" class="muted">32 × 8 × 8</text>
+
+  <!-- 6 展平 -->
+  <rect x="684" y="178" width="104" height="100" rx="14" class="violet-soft st-violet" stroke-width="1.8"/>
+  <text x="736" y="222" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">Flatten 展平</text>
+  <text x="736" y="246" text-anchor="middle" font-size="11.5" class="muted">2048 维向量</text>
+
+  <!-- 7 全连接 + softmax -->
+  <rect x="812" y="178" width="104" height="100" rx="14" class="rose-soft st-rose" stroke-width="1.8"/>
+  <text x="864" y="222" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">FC + Softmax</text>
+  <text x="864" y="246" text-anchor="middle" font-size="11.5" class="muted">10 类概率</text>
+
+  <!-- 尺寸变化 -->
+  <text x="480" y="322" text-anchor="middle" font-size="12.5" class="muted">张量尺寸：3×32×32 → 16×32×32 → 16×16×16 → 32×16×16 → 32×8×8 → 2048 → 10</text>
+
+  <!-- 底部三张说明卡 -->
+  <rect x="32" y="352" width="282" height="152" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="52" y="382" font-size="13.5" font-weight="700" class="blue">特征提取：层次化表示</text>
+  <text x="52" y="410" font-size="12.2" class="txt">浅层：边缘、颜色、角点</text>
+  <text x="52" y="432" font-size="12.2" class="txt">中层：纹理、局部部件</text>
+  <text x="52" y="454" font-size="12.2" class="txt">深层：完整物体语义</text>
+  <text x="52" y="476" font-size="12.2" class="muted">池化让感受野逐层扩大</text>
+
+  <rect x="339" y="352" width="282" height="152" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="359" y="382" font-size="13.5" font-weight="700" class="teal">卷积 vs 池化</text>
+  <text x="359" y="410" font-size="12.2" class="txt">卷积：学特征，有可学习参数</text>
+  <text x="359" y="432" font-size="12.2" class="txt">权值共享：同一个核扫全图</text>
+  <text x="359" y="454" font-size="12.2" class="txt">池化：只做下采样，无参数</text>
+  <text x="359" y="476" font-size="12.2" class="muted">步长 2：长宽各减半</text>
+
+  <rect x="646" y="352" width="282" height="152" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="666" y="382" font-size="13.5" font-weight="700" class="amber">维度变化的规律</text>
+  <text x="666" y="410" font-size="12.2" class="txt">空间尺寸：32 → 16 → 8 递减</text>
+  <text x="666" y="432" font-size="12.2" class="txt">通道数：3 → 16 → 32 递增</text>
+  <text x="666" y="454" font-size="12.2" class="txt">信息从像素变成语义特征</text>
+  <text x="666" y="476" font-size="12.2" class="muted">展平后交给全连接分类</text>
+</svg>

@@ -3,14 +3,23 @@
     {
       "key": "tech",
       "label": "技术",
-      "color": "#5b67b0",
-      "tags": ["RAG", "Algorithm", "Agent", "Data", "Project & Product"]
+      "tags": [
+        { "name": "RAG", "color": "#3a72ad" },
+        { "name": "Algorithm", "color": "#5b67b0" },
+        { "name": "AI Agent", "color": "#7b57ac" },
+        { "name": "Data", "color": "#2c8592" },
+        { "name": "Project & Product", "color": "#9c7620" }
+      ]
     },
     {
       "key": "biz",
       "label": "业务",
-      "color": "#b0526a",
-      "tags": ["Bioinformatics", "Drug Discovery", "Organoid", "Virtual Cell"]
+      "tags": [
+        { "name": "Bioinformatics", "color": "#2f8a63" },
+        { "name": "Drug Discovery", "color": "#b05a2e" },
+        { "name": "Organoid", "color": "#6b8a2f" },
+        { "name": "Virtual Cell", "color": "#a24a8f" }
+      ]
     }
   ]
 }

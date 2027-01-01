@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="经典 CNN 架构演进：LeNet-5、AlexNet、VGG、GoogLeNet、ResNet 的时间线与关键创新对比">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="21" font-weight="700" class="txt">经典 CNN 架构演进：LeNet-5 → ResNet</text>
+  <text x="920" y="42" font-size="12.5" text-anchor="end" class="muted">深度 7 → 152 层，top-5 从 15.3% 降到 3.57%</text>
+
+  <!-- 卡片间箭头 -->
+  <line x1="190" y1="232" x2="207" y2="232" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="376" y1="232" x2="393" y2="232" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="562" y1="232" x2="579" y2="232" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="748" y1="232" x2="765" y2="232" class="st-muted" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ===== 1 LeNet-5 ===== -->
+  <rect x="26" y="96" width="164" height="272" rx="14" class="panel st-blue" stroke-width="1.8"/>
+  <rect x="40" y="114" width="74" height="26" rx="13" class="blue-soft st-blue" stroke-width="1.2"/>
+  <text x="77" y="132" text-anchor="middle" font-size="12.5" font-weight="700" class="blue">1998</text>
+  <text x="108" y="172" text-anchor="middle" font-size="17.5" font-weight="700" class="txt">LeNet-5</text>
+  <text x="108" y="196" text-anchor="middle" font-size="11" class="muted">7 层 · 约 6 万参数</text>
+  <line x1="42" y1="210" x2="174" y2="210" class="st-border" stroke-width="1"/>
+  <text x="40" y="238" font-size="11.3" class="txt">卷积 + 下采样</text>
+  <text x="40" y="262" font-size="11.3" class="txt">sigmoid / tanh</text>
+  <text x="40" y="286" font-size="11.3" class="txt">手写数字识别</text>
+  <rect x="40" y="322" width="136" height="30" rx="10" class="blue-soft st-blue" stroke-width="1.2"/>
+  <text x="108" y="342" text-anchor="middle" font-size="11.5" font-weight="700" class="blue">MNIST 手写数字</text>
+
+  <!-- ===== 2 AlexNet ===== -->
+  <rect x="212" y="96" width="164" height="272" rx="14" class="panel st-teal" stroke-width="1.8"/>
+  <rect x="226" y="114" width="74" height="26" rx="13" class="teal-soft st-teal" stroke-width="1.2"/>
+  <text x="263" y="132" text-anchor="middle" font-size="12.5" font-weight="700" class="teal">2012</text>
+  <text x="294" y="172" text-anchor="middle" font-size="17.5" font-weight="700" class="txt">AlexNet</text>
+  <text x="294" y="196" text-anchor="middle" font-size="11" class="muted">8 层 · 约 6100 万参数</text>
+  <line x1="228" y1="210" x2="360" y2="210" class="st-border" stroke-width="1"/>
+  <text x="226" y="238" font-size="11.3" class="txt">ReLU + Dropout</text>
+  <text x="226" y="262" font-size="11.3" class="txt">双 GPU 训练</text>
+  <text x="226" y="286" font-size="11.3" class="txt">数据增强</text>
+  <rect x="226" y="322" width="136" height="30" rx="10" class="teal-soft st-teal" stroke-width="1.2"/>
+  <text x="294" y="342" text-anchor="middle" font-size="11.5" font-weight="700" class="teal">top-5 15.3%</text>
+
+  <!-- ===== 3 VGG ===== -->
+  <rect x="398" y="96" width="164" height="272" rx="14" class="panel st-amber" stroke-width="1.8"/>
+  <rect x="412" y="114" width="74" height="26" rx="13" class="amber-soft st-amber" stroke-width="1.2"/>
+  <text x="449" y="132" text-anchor="middle" font-size="12.5" font-weight="700" class="amber">2014</text>
+  <text x="480" y="172" text-anchor="middle" font-size="17.5" font-weight="700" class="txt">VGG</text>
+  <text x="480" y="196" text-anchor="middle" font-size="11" class="muted">16/19 层 · 约 1.4 亿</text>
+  <line x1="414" y1="210" x2="546" y2="210" class="st-border" stroke-width="1"/>
+  <text x="412" y="238" font-size="11.3" class="txt">全用 3×3 小卷积</text>
+  <text x="412" y="262" font-size="11.3" class="txt">堆到 16 / 19 层</text>
+  <text x="412" y="286" font-size="11.3" class="txt">结构规整、易迁移</text>
+  <rect x="412" y="322" width="136" height="30" rx="10" class="amber-soft st-amber" stroke-width="1.2"/>
+  <text x="480" y="342" text-anchor="middle" font-size="11.5" font-weight="700" class="amber">top-5 7.3%</text>
+
+  <!-- ===== 4 GoogLeNet ===== -->
+  <rect x="584" y="96" width="164" height="272" rx="14" class="panel st-violet" stroke-width="1.8"/>
+  <rect x="598" y="114" width="74" height="26" rx="13" class="violet-soft st-violet" stroke-width="1.2"/>
+  <text x="635" y="132" text-anchor="middle" font-size="12.5" font-weight="700" class="violet">2014</text>
+  <text x="666" y="172" text-anchor="middle" font-size="17.5" font-weight="700" class="txt">GoogLeNet</text>
+  <text x="666" y="196" text-anchor="middle" font-size="11" class="muted">22 层 · 约 660 万参数</text>
+  <line x1="600" y1="210" x2="732" y2="210" class="st-border" stroke-width="1"/>
+  <text x="598" y="238" font-size="11.3" class="txt">Inception 模块</text>
+  <text x="598" y="262" font-size="11.3" class="txt">1×1 卷积降维</text>
+  <text x="598" y="286" font-size="11.3" class="txt">全局平均池化</text>
+  <rect x="598" y="322" width="136" height="30" rx="10" class="violet-soft st-violet" stroke-width="1.2"/>
+  <text x="666" y="342" text-anchor="middle" font-size="11.5" font-weight="700" class="violet">top-5 6.7%</text>
+
+  <!-- ===== 5 ResNet ===== -->
+  <rect x="770" y="96" width="164" height="272" rx="14" class="panel st-rose" stroke-width="1.8"/>
+  <rect x="784" y="114" width="74" height="26" rx="13" class="rose-soft st-rose" stroke-width="1.2"/>
+  <text x="821" y="132" text-anchor="middle" font-size="12.5" font-weight="700" class="rose">2015</text>
+  <text x="852" y="172" text-anchor="middle" font-size="17.5" font-weight="700" class="txt">ResNet</text>
+  <text x="852" y="196" text-anchor="middle" font-size="11" class="muted">152 层 · 约 6000 万</text>
+  <line x1="786" y1="210" x2="918" y2="210" class="st-border" stroke-width="1"/>
+  <text x="784" y="238" font-size="11.3" class="txt">残差连接 + BN</text>
+  <text x="784" y="262" font-size="11.3" class="txt">1×1 → 3×3 → 1×1</text>
+  <text x="784" y="286" font-size="11.3" class="txt">解决深层退化</text>
+  <rect x="784" y="322" width="136" height="30" rx="10" class="rose-soft st-rose" stroke-width="1.2"/>
+  <text x="852" y="342" text-anchor="middle" font-size="11.5" font-weight="700" class="rose">top-5 3.57%（集成）</text>
+
+  <!-- 底部三张总结卡 -->
+  <rect x="26" y="390" width="286" height="114" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="46" y="420" font-size="13" font-weight="700" class="teal">越做越深</text>
+  <text x="46" y="446" font-size="11.8" class="txt">7 层 → 8 层 → 19 层 → 22 层 → 152 层</text>
+  <text x="46" y="468" font-size="11.8" class="txt">小卷积核、BatchNorm 与残差连接</text>
+  <text x="46" y="490" font-size="11.8" class="muted">让上百层网络也能稳定训练</text>
+
+  <rect x="337" y="390" width="286" height="114" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="357" y="420" font-size="13" font-weight="700" class="amber">参数先增后减</text>
+  <text x="357" y="446" font-size="11.8" class="txt">VGG 约 1.38 亿参数达到峰值</text>
+  <text x="357" y="468" font-size="11.8" class="txt">GoogLeNet / ResNet 用 1×1 降维、</text>
+  <text x="357" y="490" font-size="11.8" class="muted">全局平均池化把参数压回千万级</text>
+
+  <rect x="648" y="390" width="286" height="114" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="668" y="420" font-size="13" font-weight="700" class="violet">从整网手调到模块堆叠</text>
+  <text x="668" y="446" font-size="11.8" class="txt">Inception 模块、残差块可复制堆叠</text>
+  <text x="668" y="468" font-size="11.8" class="txt">ImageNet 预训练权重成为迁移学习</text>
+  <text x="668" y="490" font-size="11.8" class="muted">的常用骨干（特征提取器）</text>
+</svg>
