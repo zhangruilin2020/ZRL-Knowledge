@@ -32,7 +32,7 @@ python3 -m http.server 8000
 ```json
 {
   "groups": [
-    { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["RAG", "LLM", "Agent", "Data", "Project", "Architecture"] },
+    { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["RAG", "Algorithm", "Agent", "Data", "Project", "Architecture"] },
     { "key": "biz", "label": "业务", "color": "#b0526a", "tags": ["Bioinformatics", "Drug Discovery", "Organoid", "Virtual Cell"] }
   ]
 }
@@ -50,7 +50,7 @@ python3 -m http.server 8000
 ```markdown
 ---
 title: 笔记标题
-tags: [LLM]
+tags: [Algorithm]
 createdAt: 2026-12-24
 updatedAt: 2026-12-27
 ---

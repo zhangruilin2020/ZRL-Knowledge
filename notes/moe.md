@@ -1,6 +1,6 @@
 ---
 title: MoE 混合专家：稀疏激活与负载均衡
-tags: [LLM]
+tags: [Algorithm]
 createdAt: 2026-06-26
 updatedAt: 2026-06-26
 ---

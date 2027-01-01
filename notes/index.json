@@ -4,7 +4,7 @@
       "id": "attention-variants",
       "title": "注意力变体：MHA → MQA → GQA → MLA",
       "tags": [
-        "LLM"
+        "Algorithm"
       ],
       "createdAt": "2026-05-10",
       "updatedAt": "2026-05-10",
@@ -25,7 +25,7 @@
       "id": "decoder-only-architecture",
       "title": "Decoder-only 架构：只有解码器的 Transformer",
       "tags": [
-        "LLM"
+        "Algorithm"
       ],
       "createdAt": "2026-03-03",
       "updatedAt": "2026-03-03",
@@ -45,7 +45,7 @@
       "id": "moe",
       "title": "MoE 混合专家：稀疏激活与负载均衡",
       "tags": [
-        "LLM"
+        "Algorithm"
       ],
       "createdAt": "2026-06-26",
       "updatedAt": "2026-06-26",
@@ -66,7 +66,7 @@
       "id": "transformer-architecture",
       "title": "Transformer 架构：从训练到推理",
       "tags": [
-        "LLM"
+        "Algorithm"
       ],
       "createdAt": "2026-02-25",
       "updatedAt": "2026-02-25",

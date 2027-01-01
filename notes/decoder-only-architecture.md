@@ -1,6 +1,6 @@
 ---
 title: Decoder-only 架构：只有解码器的 Transformer
-tags: [LLM]
+tags: [Algorithm]
 createdAt: 2026-03-03
 updatedAt: 2026-03-03
 ---

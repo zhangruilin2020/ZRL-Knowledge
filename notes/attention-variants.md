@@ -1,6 +1,6 @@
 ---
 title: 注意力变体：MHA → MQA → GQA → MLA
-tags: [LLM]
+tags: [Algorithm]
 createdAt: 2026-05-10
 updatedAt: 2026-05-10
 ---

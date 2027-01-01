@@ -1,6 +1,6 @@
 ---
 title: Transformer 架构：从训练到推理
-tags: [LLM]
+tags: [Algorithm]
 createdAt: 2026-02-25
 updatedAt: 2026-02-25
 ---
