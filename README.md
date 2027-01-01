@@ -7,7 +7,7 @@ ZRL-Knowledge 是一个纯静态的个人知识库查看页面，用于展示技
 ## 功能
 
 - 只读展示：纯查看页面，不提供新增、编辑、删除等交互
-- 概览：笔记总数、标签总数、标签分布、最近更新
+- 概览：笔记总数、标签总数、最近更新
 - 标签导航：侧边栏按 `tags.json` 定义的「技术」「业务」两组展示标签，点击标签筛选笔记
 - 搜索：按标题、正文或标签检索
 - 主题：跟随系统浅色 / 深色
@@ -32,7 +32,7 @@ python3 -m http.server 8000
 ```json
 {
   "groups": [
-    { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["RAG", "Algorithm", "Agent", "Data", "Project", "Architecture"] },
+    { "key": "tech", "label": "技术", "color": "#5b67b0", "tags": ["RAG", "Algorithm", "Agent", "Data", "Project & Product"] },
     { "key": "biz", "label": "业务", "color": "#b0526a", "tags": ["Bioinformatics", "Drug Discovery", "Organoid", "Virtual Cell"] }
   ]
 }

@@ -617,7 +617,7 @@ button.cat-chip {
 
 .stat-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 18px;
 }
@@ -651,13 +651,6 @@ button.cat-chip {
   color: var(--ink-3);
 }
 
-.overview-grid {
-  display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 16px;
-  align-items: start;
-}
-
 .panel {
   background: var(--bg-elevated);
   border: 1px solid var(--line-soft);
@@ -670,84 +663,6 @@ button.cat-chip {
   font-family: var(--serif);
   font-size: 16.5px;
   font-weight: 700;
-}
-
-.dist-group + .dist-group {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed var(--line-soft);
-}
-
-.dist-group-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  color: var(--ink-3);
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.dist-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: calc(100% + 12px);
-  padding: 6px;
-  margin: 0 -6px;
-  border: 0;
-  background: transparent;
-  border-radius: 8px;
-  cursor: pointer;
-  color: var(--ink-2);
-  text-align: left;
-  transition: background 0.15s, color 0.15s;
-}
-
-.dist-row:hover {
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
-  color: var(--ink);
-}
-
-.dist-name {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  width: 122px;
-  flex: none;
-  font-size: 13px;
-}
-
-.dist-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.dist-bar {
-  flex: 1;
-  height: 7px;
-  border-radius: 99px;
-  background: var(--bg-sidebar);
-  overflow: hidden;
-  display: block;
-}
-
-.dist-fill {
-  display: block;
-  height: 100%;
-  border-radius: 99px;
-  transition: width 0.3s ease;
-}
-
-.dist-count {
-  width: 22px;
-  text-align: right;
-  font-size: 12px;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-  flex: none;
 }
 
 .recent-list {
@@ -1147,10 +1062,6 @@ button.cat-chip {
 
   .stat-hint {
     display: none;
-  }
-
-  .overview-grid {
-    grid-template-columns: 1fr;
   }
 
   .note-grid {

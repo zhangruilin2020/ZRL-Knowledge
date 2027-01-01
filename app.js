@@ -24,6 +24,12 @@
     return note.groups || [];
   }
 
+  function sortTags(tags) {
+    return (tags || []).slice().sort(function (a, b) {
+      return a.length - b.length || a.localeCompare(b);
+    });
+  }
+
   var ICONS = {
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -449,7 +455,7 @@
       var total = groupNoteCount(g.key);
       html += '<div class="nav-group">';
       html += navItemHTML('group:' + g.key, g.label, { icon: 'folder', count: total, group: true });
-      (g.tags || []).forEach(function (tag) {
+      sortTags(g.tags).forEach(function (tag) {
         html += navItemHTML('tag:' + g.key + ':' + encodeURIComponent(tag), tag, { child: true, dot: g.color, count: tagCount(tag) });
       });
       html += '</div>';
@@ -524,45 +530,17 @@
 
   function renderOverview() {
     var total = notes.length;
-    var distGroups = TAG_GROUPS.map(function (g) {
-      return {
-        key: g.key,
-        label: g.label,
-        color: g.color,
-        total: groupNoteCount(g.key),
-        tags: (g.tags || []).map(function (t) { return { tag: t, count: tagCount(t) }; })
-      };
-    });
-    var maxCount = 1;
     var techTags = 0;
     var bizTags = 0;
-    distGroups.forEach(function (g) {
-      if (g.key === 'tech') techTags = g.tags.length;
-      if (g.key === 'biz') bizTags = g.tags.length;
-      g.tags.forEach(function (item) { if (item.count > maxCount) maxCount = item.count; });
+    TAG_GROUPS.forEach(function (g) {
+      if (g.key === 'tech') techTags = (g.tags || []).length;
+      if (g.key === 'biz') bizTags = (g.tags || []).length;
     });
 
     var stats = '<div class="stat-row">' +
       '<div class="stat-card"><span class="stat-label">笔记总数</span><strong class="stat-num">' + total + '</strong><span class="stat-hint">支持一篇文章挂多个标签</span></div>' +
       '<div class="stat-card"><span class="stat-label">标签总数</span><strong class="stat-num">' + (techTags + bizTags) + '</strong><span class="stat-hint">技术 ' + techTags + ' 个 · 业务 ' + bizTags + ' 个</span></div>' +
     '</div>';
-
-    var dist = distGroups.map(function (g) {
-      var rows = g.tags.length
-        ? g.tags.map(function (item) {
-            var width = item.count ? Math.max(6, Math.round(item.count / maxCount * 100)) : 0;
-            return '<button type="button" class="dist-row" data-action="open-tag" data-group="' + g.key + '" data-tag="' + esc(item.tag) + '">' +
-              '<span class="dist-name"><i class="dot" style="background:' + g.color + '"></i><span class="dist-text">' + esc(item.tag) + '</span></span>' +
-              '<span class="dist-bar"><span class="dist-fill" style="width:' + width + '%;background:' + g.color + '"></span></span>' +
-              '<span class="dist-count">' + item.count + '</span>' +
-            '</button>';
-          }).join('')
-        : '<p class="panel-empty">暂无标签</p>';
-      return '<div class="dist-group">' +
-        '<div class="dist-group-head"><span>' + esc(g.label) + '</span><span>' + g.total + ' 条</span></div>' +
-        rows +
-      '</div>';
-    }).join('');
 
     var recent = notes.slice().sort(function (a, b) { return b.updatedAt - a.updatedAt; }).slice(0, 6);
     var recentHtml = recent.length
@@ -587,10 +565,7 @@
         '</div>' +
       '</div>' +
       stats +
-      '<div class="overview-grid">' +
-        '<section class="panel"><h2 class="panel-title">标签分布</h2>' + dist + '</section>' +
-        '<section class="panel"><h2 class="panel-title">最近更新</h2>' + recentHtml + '</section>' +
-      '</div>';
+      '<section class="panel"><h2 class="panel-title">最近更新</h2>' + recentHtml + '</section>';
   }
 
   /* ---------- 详情视图 ---------- */
