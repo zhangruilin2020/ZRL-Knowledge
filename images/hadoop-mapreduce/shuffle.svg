@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Shuffle 与排序：Map 端输出写入环形缓冲区，按 80% 阈值溢写到本地磁盘并归并，Reduce 端经 HTTP 拉取后归并排序并按 key 归约">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">Shuffle 与排序：Map 端溢写归并，Reduce 端拉取归并</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">默认缓冲区 100MB · 80% 溢写</text>
+
+  <!-- Map 端 -->
+  <rect x="32" y="70" width="402" height="306" rx="16" class="panel st-border" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="52" y="94" font-size="11.5" font-weight="700" class="muted">Map 端（节点内存 + 本地磁盘）</text>
+
+  <rect x="54" y="106" width="358" height="64" rx="14" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="233" y="131" text-anchor="middle" font-size="13" font-weight="700" class="txt">① Map 输出 (k2, v2)</text>
+  <text x="233" y="153" text-anchor="middle" font-size="11.5" class="muted">写入环形缓冲区，同时按分区编号与 key 做快排</text>
+
+  <line x1="233" y1="173" x2="233" y2="187" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="54" y="190" width="358" height="64" rx="14" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="233" y="215" text-anchor="middle" font-size="13" font-weight="700" class="txt">② Spill 溢写到本地磁盘</text>
+  <text x="233" y="237" text-anchor="middle" font-size="11.5" class="muted">缓冲区到 80% 由后台线程排序落盘，可选 Combine</text>
+
+  <line x1="233" y1="257" x2="233" y2="271" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="54" y="274" width="358" height="64" rx="14" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="233" y="299" text-anchor="middle" font-size="13" font-weight="700" class="txt">③ Merge 归并为一个大文件</text>
+  <text x="233" y="321" text-anchor="middle" font-size="11.5" class="muted">多个 spill 文件归并，分区内按 key 有序</text>
+
+  <text x="54" y="361" font-size="11.5" class="muted">产物留在本地磁盘（不写 HDFS），按分区切成段</text>
+
+  <!-- Reduce 端 -->
+  <rect x="526" y="70" width="402" height="306" rx="16" class="panel st-border" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="546" y="94" font-size="11.5" font-weight="700" class="muted">Reduce 端（每个 Reduce 任务各做一份）</text>
+
+  <rect x="548" y="106" width="358" height="64" rx="14" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="727" y="131" text-anchor="middle" font-size="13" font-weight="700" class="txt">① Copy / Fetch 拉取</text>
+  <text x="727" y="153" text-anchor="middle" font-size="11.5" class="muted">经 HTTP 从所有 Map 拉取属于自己分区的数据</text>
+
+  <line x1="727" y1="173" x2="727" y2="187" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="548" y="190" width="358" height="64" rx="14" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="727" y="215" text-anchor="middle" font-size="13" font-weight="700" class="txt">② Merge Sort 归并排序</text>
+  <text x="727" y="237" text-anchor="middle" font-size="11.5" class="muted">内存不足就落盘归并，同 key 聚成 (k2, list(v2))</text>
+
+  <line x1="727" y1="257" x2="727" y2="271" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="548" y="274" width="358" height="64" rx="14" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="727" y="299" text-anchor="middle" font-size="13" font-weight="700" class="txt">③ Reduce 归约</text>
+  <text x="727" y="321" text-anchor="middle" font-size="11.5" class="muted">每个 key 调一次 reduce()，结果写回 HDFS</text>
+
+  <text x="548" y="361" font-size="11.5" class="muted">排序与分组由框架保证，用户函数无需自己排序</text>
+
+  <!-- 跨节点拉取 -->
+  <line x1="436" y1="138" x2="520" y2="138" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="479" y="126" text-anchor="middle" font-size="11" class="muted">网络</text>
+
+  <!-- 底部两张说明卡 -->
+  <rect x="32" y="398" width="438" height="104" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="52" y="426" font-size="13.5" font-weight="700" class="blue">为什么 Shuffle 必须排序</text>
+  <text x="52" y="452" font-size="12.2" class="txt">① Reduce 按 key 顺序遍历，相同 key 必须连续出现</text>
+  <text x="52" y="474" font-size="12.2" class="txt">② 排序、分组、分组内 values 顺序都由框架完成</text>
+  <text x="52" y="496" font-size="11.8" class="muted">用户只写 map() / reduce()，不需要自己排序</text>
+
+  <rect x="490" y="398" width="438" height="104" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="510" y="426" font-size="13.5" font-weight="700" class="rose">数据倾斜与调优</text>
+  <text x="510" y="452" font-size="12.2" class="txt">① 热点 key 集中到一个 Reduce，会拖慢整个作业</text>
+  <text x="510" y="474" font-size="12.2" class="txt">② 自定义 Partitioner 打散，或给热点 key 加随机前缀</text>
+  <text x="510" y="496" font-size="11.8" class="muted">加大缓冲区、开启 Combine / 压缩减少溢写</text>
+
+  <text x="40" y="524" font-size="12" class="muted">中间结果落在 Map 本地磁盘并由 Reduce 拉取，不经过 HDFS；频繁落盘与网络传输是 MapReduce 延迟高的主因</text>
+</svg>

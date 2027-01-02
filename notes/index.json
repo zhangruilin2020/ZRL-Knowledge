@@ -52,6 +52,16 @@
       "file": "gene-expression.md"
     },
     {
+      "id": "hadoop-architecture",
+      "title": "Hadoop之整体架构：存储、计算与高可用",
+      "tags": [
+        "Big Data"
+      ],
+      "createdAt": "2024-04-15",
+      "updatedAt": "2024-04-15",
+      "file": "hadoop-architecture.md"
+    },
+    {
       "id": "hadoop-hdfs",
       "title": "Hadoop之HDFS：分布式存储",
       "tags": [
@@ -60,6 +70,16 @@
       "createdAt": "2024-03-21",
       "updatedAt": "2024-03-21",
       "file": "hadoop-hdfs.md"
+    },
+    {
+      "id": "hadoop-mapreduce",
+      "title": "Hadoop之MapReduce：分布式计算",
+      "tags": [
+        "Big Data"
+      ],
+      "createdAt": "2024-04-05",
+      "updatedAt": "2024-04-05",
+      "file": "hadoop-mapreduce.md"
     },
     {
       "id": "moe",

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="MapReduce 作业流程：Client 向 RM 提交作业，RM 启动 MRAppMaster，AM 申请资源并由 NM 启动任务，任务读写 HDFS 后完成并注销">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="40" font-size="21" font-weight="700" class="txt">MapReduce 作业流程：Client 提交，AM 调度，NM 执行</text>
+  <text x="920" y="40" font-size="13" text-anchor="end" class="muted">MRv2 · 跑在 YARN 上</text>
+
+  <!-- 第一行：① ② ③ -->
+  <rect x="38" y="78" width="280" height="132" rx="14" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="58" y="108" font-size="13.5" font-weight="700" class="txt">① Client 提交作业</text>
+  <text x="58" y="136" font-size="12" class="muted">· jar、配置、分片信息写到 HDFS</text>
+  <text x="58" y="160" font-size="12" class="muted">· 向 RM 申请 applicationId</text>
+  <text x="58" y="184" font-size="12" class="muted">· 提交作业描述与分片信息</text>
+
+  <line x1="321" y1="144" x2="336" y2="144" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="340" y="78" width="280" height="132" rx="14" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="360" y="108" font-size="13.5" font-weight="700" class="txt">② RM 启动 MRAppMaster</text>
+  <text x="360" y="136" font-size="12" class="muted">· ApplicationsManager 接收作业</text>
+  <text x="360" y="160" font-size="12" class="muted">· 在某台 NM 的 Container 中起 AM</text>
+  <text x="360" y="184" font-size="12" class="muted">· AM 每个作业一个，只管本作业</text>
+
+  <line x1="623" y1="144" x2="638" y2="144" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="642" y="78" width="280" height="132" rx="14" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="662" y="108" font-size="13.5" font-weight="700" class="txt">③ AM 向 RM 申请资源</text>
+  <text x="662" y="136" font-size="12" class="muted">· 每个 Map / Reduce 申请 Container</text>
+  <text x="662" y="160" font-size="12" class="muted">· 请求带节点 / 机架偏好（本地性）</text>
+  <text x="662" y="184" font-size="12" class="muted">· Scheduler 按队列容量分配</text>
+
+  <!-- 蛇形连接 ③ → ④ -->
+  <polyline points="782,210 782,238 178,238 178,262" fill="none" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 第二行：④ ⑤ ⑥ -->
+  <rect x="38" y="266" width="280" height="132" rx="14" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="58" y="296" font-size="13.5" font-weight="700" class="txt">④ NM 启动任务</text>
+  <text x="58" y="324" font-size="12" class="muted">· AM 通知目标 NM 启动 Container</text>
+  <text x="58" y="348" font-size="12" class="muted">· NM 按 CPU / 内存规格拉起 task</text>
+  <text x="58" y="372" font-size="12" class="muted">· task 持续向 AM 心跳汇报进度</text>
+
+  <line x1="321" y1="332" x2="336" y2="332" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="340" y="266" width="280" height="132" rx="14" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="360" y="296" font-size="13.5" font-weight="700" class="txt">⑤ 任务执行：读写 HDFS</text>
+  <text x="360" y="324" font-size="12" class="muted">· Map 就近读 DataNode 上的 Block</text>
+  <text x="360" y="348" font-size="12" class="muted">· Shuffle 后 Reduce 计算</text>
+  <text x="360" y="372" font-size="12" class="muted">· 结果以 part 文件写回 HDFS</text>
+
+  <line x1="623" y1="332" x2="638" y2="332" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="642" y="266" width="280" height="132" rx="14" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="662" y="296" font-size="13.5" font-weight="700" class="txt">⑥ 作业完成与注销</text>
+  <text x="662" y="324" font-size="12" class="muted">· AM 提交输出并确认成功</text>
+  <text x="662" y="348" font-size="12" class="muted">· 向 RM 注销并释放 Container</text>
+  <text x="662" y="372" font-size="12" class="muted">· Client 收到作业成功结果</text>
+
+  <!-- 底部：三个组件边界 -->
+  <rect x="38" y="422" width="280" height="78" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="58" y="446" font-size="12.5" font-weight="700" class="blue">HDFS：只管存</text>
+  <text x="58" y="466" font-size="11.5" class="muted">存 jar、配置、输入 Block、输出文件</text>
+  <text x="58" y="484" font-size="11.5" class="muted">不理解作业怎么算</text>
+
+  <rect x="340" y="422" width="280" height="78" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="360" y="446" font-size="12.5" font-weight="700" class="amber">YARN：只管资源</text>
+  <text x="360" y="466" font-size="11.5" class="muted">RM 分配 Container，NM 启停容器</text>
+  <text x="360" y="484" font-size="11.5" class="muted">不关心任务在算什么</text>
+
+  <rect x="642" y="422" width="280" height="78" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="662" y="446" font-size="12.5" font-weight="700" class="rose">MapReduce：管怎么算</text>
+  <text x="662" y="466" font-size="11.5" class="muted">MRAppMaster 调度本作业的任务</text>
+  <text x="662" y="484" font-size="11.5" class="muted">Task 执行 map() / reduce() 逻辑</text>
+
+  <text x="40" y="524" font-size="12" class="muted">提交链路：Client → RM → AM → NM → Task；数据流始终在 Client / Task 与 DataNode 之间，YARN 不中转数据</text>
+</svg>

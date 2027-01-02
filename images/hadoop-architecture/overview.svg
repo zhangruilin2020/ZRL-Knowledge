@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Hadoop 2.x 全景架构：计算层 MapReduce、资源层 YARN、存储层 HDFS 三层主从结构，右侧 ZooKeeper 负责协调选主与状态恢复">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="40" font-size="21" font-weight="700" class="txt">Hadoop 2.x 整体架构：存储、资源、计算三层协作</text>
+  <text x="920" y="40" font-size="13" text-anchor="end" class="muted">主从架构 · 主节点均做 HA</text>
+
+  <!-- 计算层 -->
+  <rect x="32" y="66" width="110" height="120" rx="14" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="87" y="100" text-anchor="middle" font-size="15" font-weight="700" class="txt">计算层</text>
+  <text x="87" y="126" text-anchor="middle" font-size="12" class="rose">MapReduce</text>
+  <text x="87" y="146" text-anchor="middle" font-size="11" class="muted">框架可插拔</text>
+
+  <rect x="162" y="82" width="200" height="88" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="262" y="110" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">JobClient（提交作业）</text>
+  <text x="262" y="136" text-anchor="middle" font-size="11" class="muted">打包 jar 与配置到 HDFS</text>
+  <text x="262" y="158" text-anchor="middle" font-size="11" class="muted">向 RM 申请并跟踪作业</text>
+
+  <rect x="378" y="82" width="200" height="88" rx="14" class="rose-soft st-rose" stroke-width="1.5"/>
+  <text x="478" y="110" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">MRAppMaster（AM）</text>
+  <text x="478" y="136" text-anchor="middle" font-size="11" class="muted">每个作业启动一个</text>
+  <text x="478" y="158" text-anchor="middle" font-size="11" class="muted">申请 Container、调度任务</text>
+
+  <rect x="594" y="82" width="196" height="88" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="692" y="110" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">Map / Reduce Task</text>
+  <text x="692" y="136" text-anchor="middle" font-size="11" class="muted">跑在 Container 中</text>
+  <text x="692" y="158" text-anchor="middle" font-size="11" class="muted">执行 map() / reduce()</text>
+
+  <!-- 资源层 -->
+  <rect x="32" y="200" width="110" height="120" rx="14" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="87" y="234" text-anchor="middle" font-size="15" font-weight="700" class="txt">资源层</text>
+  <text x="87" y="260" text-anchor="middle" font-size="12" class="amber">YARN</text>
+  <text x="87" y="280" text-anchor="middle" font-size="11" class="muted">集群资源管理</text>
+
+  <rect x="162" y="216" width="200" height="88" rx="14" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="262" y="244" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">ResourceManager（RM）</text>
+  <text x="262" y="270" text-anchor="middle" font-size="11" class="muted">全局资源调度</text>
+  <text x="262" y="292" text-anchor="middle" font-size="11" class="muted">接收请求、分配 Container</text>
+
+  <rect x="378" y="216" width="200" height="88" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="478" y="244" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">NodeManager（NM）</text>
+  <text x="478" y="270" text-anchor="middle" font-size="11" class="muted">单节点资源管理</text>
+  <text x="478" y="292" text-anchor="middle" font-size="11" class="muted">启停 Container、报心跳</text>
+
+  <rect x="594" y="216" width="196" height="88" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="692" y="244" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">Container（容器）</text>
+  <text x="692" y="270" text-anchor="middle" font-size="11" class="muted">CPU / 内存等资源封装</text>
+  <text x="692" y="292" text-anchor="middle" font-size="11" class="muted">任务真正运行的地方</text>
+
+  <!-- 存储层 -->
+  <rect x="32" y="334" width="110" height="120" rx="14" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="87" y="368" text-anchor="middle" font-size="15" font-weight="700" class="txt">存储层</text>
+  <text x="87" y="394" text-anchor="middle" font-size="12" class="teal">HDFS</text>
+  <text x="87" y="414" text-anchor="middle" font-size="11" class="muted">分布式文件系统</text>
+
+  <rect x="162" y="350" width="200" height="88" rx="14" class="teal-soft st-teal" stroke-width="1.5"/>
+  <text x="262" y="376" text-anchor="middle" font-size="12" font-weight="700" class="txt">NameNode（Active / Standby）</text>
+  <text x="262" y="404" text-anchor="middle" font-size="11" class="muted">命名空间与块映射</text>
+  <text x="262" y="426" text-anchor="middle" font-size="11" class="muted">一主一备，QJM 同步 edits</text>
+
+  <rect x="378" y="350" width="200" height="88" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="478" y="378" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">DataNode</text>
+  <text x="478" y="404" text-anchor="middle" font-size="11" class="muted">存 Block，默认 3 副本</text>
+  <text x="478" y="426" text-anchor="middle" font-size="11" class="muted">同时向主备 NN 汇报</text>
+
+  <rect x="594" y="350" width="196" height="88" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="692" y="378" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">JournalNode × 3/5</text>
+  <text x="692" y="404" text-anchor="middle" font-size="11" class="muted">QJM 共享 edits 日志</text>
+  <text x="692" y="426" text-anchor="middle" font-size="11" class="muted">主备元数据同步通道</text>
+
+  <!-- 层间关系 -->
+  <line x1="262" y1="174" x2="262" y2="211" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="272" y="196" font-size="10.5" class="muted">提交作业</text>
+  <line x1="478" y1="174" x2="478" y2="211" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="488" y="196" font-size="10.5" class="muted">AM 跑在 Container 中</text>
+  <line x1="478" y1="308" x2="478" y2="345" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="488" y="330" font-size="10.5" class="muted">与 DataNode 同机部署</text>
+
+  <!-- ZooKeeper 协调列 -->
+  <rect x="808" y="66" width="120" height="388" rx="14" class="violet-soft st-violet" stroke-width="1.5"/>
+  <text x="868" y="94" text-anchor="middle" font-size="14" font-weight="700" class="txt">ZooKeeper</text>
+  <text x="868" y="114" text-anchor="middle" font-size="11" class="muted">协调层 · 3 / 5 台</text>
+  <text x="868" y="148" text-anchor="middle" font-size="11" class="txt">• 临时节点抢锁</text>
+  <text x="868" y="168" text-anchor="middle" font-size="11" class="muted">→ 选出 Active</text>
+  <text x="868" y="192" text-anchor="middle" font-size="11" class="txt">• 会话超时失效</text>
+  <text x="868" y="212" text-anchor="middle" font-size="11" class="muted">→ 触发故障切换</text>
+  <text x="868" y="236" text-anchor="middle" font-size="11" class="txt">• Watcher 监听</text>
+  <text x="868" y="256" text-anchor="middle" font-size="11" class="muted">→ 通知 Standby</text>
+  <text x="868" y="280" text-anchor="middle" font-size="11" class="txt">• 存 RM 状态</text>
+  <text x="868" y="300" text-anchor="middle" font-size="11" class="muted">→ 切换后恢复</text>
+  <line x1="824" y1="326" x2="912" y2="326" class="st-border" stroke-width="1.2"/>
+  <text x="868" y="352" text-anchor="middle" font-size="11" class="muted">为 HDFS 与 YARN</text>
+  <text x="868" y="372" text-anchor="middle" font-size="11" class="muted">提供选主、故障通知</text>
+  <text x="868" y="392" text-anchor="middle" font-size="11" class="muted">与状态恢复的协调</text>
+  <text x="868" y="412" text-anchor="middle" font-size="11" class="muted">基础</text>
+
+  <text x="40" y="496" font-size="12.5" class="muted">计算层只描述「算什么」，资源层负责「在哪跑、给多少资源」，存储层负责「数据放哪」</text>
+  <text x="40" y="518" font-size="12" class="muted">NameNode 与 ResourceManager 是单点，靠 Active / Standby 热备 + ZooKeeper 选主实现高可用</text>
+</svg>

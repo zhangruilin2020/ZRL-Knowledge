@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="MapReduce 整体流程：Input Split 切分输入，Map 并行处理，Combine 与 Partition 后经 Shuffle 排序聚到 Reduce，结果写回 HDFS">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">MapReduce 整体流程：Map 并行处理，Shuffle 后按 key 归约</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">Split 默认 128MB</text>
+
+  <!-- ① Input Split -->
+  <rect x="45" y="84" width="122" height="104" rx="14" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="106" y="116" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">① Input Split</text>
+  <text x="106" y="144" text-anchor="middle" font-size="11" class="muted">HDFS 按 Block 切片</text>
+  <text x="106" y="166" text-anchor="middle" font-size="11" class="muted">一块 = 一个 Map 任务</text>
+
+  <line x1="170" y1="136" x2="185" y2="136" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ② Map -->
+  <rect x="189" y="84" width="122" height="104" rx="14" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="250" y="116" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">② Map</text>
+  <text x="250" y="144" text-anchor="middle" font-size="11" class="muted">逐条记录调用 map()</text>
+  <text x="250" y="166" text-anchor="middle" font-size="11" class="muted">输出 (k2, v2)</text>
+
+  <line x1="314" y1="136" x2="329" y2="136" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ③ Combine / Partition -->
+  <rect x="333" y="84" width="150" height="104" rx="14" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="408" y="116" text-anchor="middle" font-size="12" font-weight="700" class="txt">③ Combine / Partition</text>
+  <text x="408" y="144" text-anchor="middle" font-size="11" class="muted">可选：本地预聚合</text>
+  <text x="408" y="166" text-anchor="middle" font-size="11" class="muted">按 hash(key) % R 分区</text>
+
+  <line x1="486" y1="136" x2="501" y2="136" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ④ Shuffle & Sort -->
+  <rect x="505" y="84" width="122" height="104" rx="14" class="violet-soft st-violet" stroke-width="1.6"/>
+  <text x="566" y="116" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">④ Shuffle &amp; Sort</text>
+  <text x="566" y="144" text-anchor="middle" font-size="11" class="muted">Map 端溢写并归并</text>
+  <text x="566" y="166" text-anchor="middle" font-size="11" class="muted">Reduce 端拉取排序</text>
+
+  <line x1="630" y1="136" x2="645" y2="136" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ⑤ Reduce -->
+  <rect x="649" y="84" width="122" height="104" rx="14" class="rose-soft st-rose" stroke-width="1.6"/>
+  <text x="710" y="116" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">⑤ Reduce</text>
+  <text x="710" y="144" text-anchor="middle" font-size="11" class="muted">每个 key 调一次</text>
+  <text x="710" y="166" text-anchor="middle" font-size="11" class="muted">按 key 归约 values</text>
+
+  <line x1="774" y1="136" x2="789" y2="136" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ⑥ Output -->
+  <rect x="793" y="84" width="122" height="104" rx="14" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="854" y="116" text-anchor="middle" font-size="12.5" font-weight="700" class="txt">⑥ Output</text>
+  <text x="854" y="144" text-anchor="middle" font-size="11" class="muted">写回 HDFS</text>
+  <text x="854" y="166" text-anchor="middle" font-size="11" class="muted">part-r-00000</text>
+
+  <!-- 中部：并行度面板 -->
+  <rect x="32" y="206" width="436" height="116" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="52" y="234" font-size="13.5" font-weight="700" class="blue">并行度：Split 决定 Map 数，分区决定 Reduce 数</text>
+  <text x="52" y="260" font-size="12" class="txt">① 每个 Split 启动一个 Map 任务，并行读取自己那一片数据</text>
+  <text x="52" y="282" font-size="12" class="txt">② Reduce 任务数 = 分区数 R，key 按 hash(key) % R 归属</text>
+  <text x="52" y="304" font-size="12" class="txt">③ 最后一个 Reduce 完成，整个作业才算成功</text>
+
+  <!-- 中部：作业运行面板 -->
+  <rect x="492" y="206" width="436" height="116" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="512" y="234" font-size="13.5" font-weight="700" class="teal">作业运行：MRAppMaster 调度，任务跑在 YARN 上</text>
+  <text x="512" y="260" font-size="12" class="txt">① 提交后先启动 MRAppMaster（AM），由它调度整个作业</text>
+  <text x="512" y="282" font-size="12" class="txt">② AM 向 ResourceManager 申请 Container，由 NM 起任务</text>
+  <text x="512" y="304" font-size="12" class="txt">③ MRv1：JobTracker 兼管资源与调度，集群大后成单点瓶颈</text>
+
+  <!-- 底部三张说明卡 -->
+  <rect x="32" y="342" width="282" height="150" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="52" y="372" font-size="13.5" font-weight="700" class="blue">数据本地性：移动计算</text>
+  <text x="52" y="402" font-size="12" class="txt">Map 优先调度到副本所在节点</text>
+  <text x="52" y="424" font-size="12" class="txt">其次同机架，最后跨机架</text>
+  <text x="52" y="446" font-size="12" class="txt">读本地 Block，少走网络</text>
+  <text x="52" y="468" font-size="12" class="txt">移动计算比移动数据便宜</text>
+  <text x="52" y="488" font-size="11.5" class="muted">读的是 HDFS 上的 Block 副本</text>
+
+  <rect x="339" y="342" width="282" height="150" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="359" y="372" font-size="13.5" font-weight="700" class="amber">Shuffle 是主要开销</text>
+  <text x="359" y="402" font-size="12" class="txt">Map 输出多次溢写、归并</text>
+  <text x="359" y="424" font-size="12" class="txt">Reduce 再经网络拉取</text>
+  <text x="359" y="446" font-size="12" class="txt">中间结果落本地磁盘，不写 HDFS</text>
+  <text x="359" y="468" font-size="12" class="txt">热点 key 会拖慢单个 Reduce</text>
+  <text x="359" y="488" font-size="11.5" class="muted">Combine / 压缩可减少溢写量</text>
+
+  <rect x="646" y="342" width="282" height="150" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="666" y="372" font-size="13.5" font-weight="700" class="teal">容错：重跑 + 推测执行</text>
+  <text x="666" y="402" font-size="12" class="txt">任务失败或超时 → 换节点重跑</text>
+  <text x="666" y="424" font-size="12" class="txt">Map 输出在本地盘，坏节点需重算</text>
+  <text x="666" y="446" font-size="12" class="txt">慢任务起推测副本，先完成为准</text>
+  <text x="666" y="468" font-size="12" class="txt">失败作业的输出自动清理</text>
+  <text x="666" y="488" font-size="11.5" class="muted">Map / Reduce 默认各重试 4 次</text>
+
+  <text x="40" y="520" font-size="12" class="muted">Split → Map 并行处理 → Shuffle 按 key 聚到 Reduce → 结果写回 HDFS；输入分片默认与 128MB Block 对齐</text>
+</svg>
