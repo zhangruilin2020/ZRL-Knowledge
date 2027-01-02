@@ -57,7 +57,7 @@ python3 -m http.server 8000
 | 湖蓝 | `#3a72ad` | RAG |
 | 靛蓝 | `#5b67b0` | Algorithm |
 | 紫罗兰 | `#7b57ac` | AI Agent |
-| 青蓝 | `#2c8592` | Data |
+| 青蓝 | `#2c8592` | Big Data |
 | 琥珀 | `#9c7620` | Project & Product |
 | 松绿 | `#2f8a63` | Bioinformatics |
 | 砖橙 | `#b05a2e` | Drug Discovery |

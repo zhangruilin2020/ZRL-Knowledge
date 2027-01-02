@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="HDFS 读取流程：Client 向 NameNode 请求块位置，按距离排序后直连最近的 DataNode 读取并校验 checksum">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="rose"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">HDFS 读取流程：NameNode 给块位置，Client 就近直连 DataNode</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">副本按距离排序 · 失败自动切换副本</text>
+
+  <!-- Client -->
+  <rect x="36" y="94" width="172" height="88" rx="14" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="122" y="122" text-anchor="middle" font-size="14" font-weight="700" class="txt">Client</text>
+  <text x="122" y="146" text-anchor="middle" font-size="11.5" class="muted">DFSInputStream</text>
+  <text x="122" y="168" text-anchor="middle" font-size="11.5" class="muted">open 文件、读数据</text>
+
+  <!-- NameNode -->
+  <rect x="348" y="76" width="292" height="116" rx="14" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="494" y="104" text-anchor="middle" font-size="15" font-weight="700" class="txt">NameNode</text>
+  <text x="494" y="130" text-anchor="middle" font-size="12" class="muted">文件 → Block → DataNode 列表</text>
+  <text x="494" y="154" text-anchor="middle" font-size="12" class="muted">按网络距离排序返回</text>
+  <text x="494" y="176" text-anchor="middle" font-size="11.5" class="muted">本节点 → 同机架 → 跨机架</text>
+
+  <!-- Client <-> NameNode -->
+  <line x1="210" y1="126" x2="344" y2="126" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="277" y="116" text-anchor="middle" font-size="11" class="muted">① open 请求块位置</text>
+  <line x1="344" y1="156" x2="214" y2="156" class="st-muted" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="277" y="176" text-anchor="middle" font-size="11" class="muted">② 返回块位置</text>
+
+  <!-- DFSInputStream 说明 -->
+  <rect x="700" y="84" width="220" height="92" rx="14" class="violet-soft st-violet" stroke-width="1.6"/>
+  <text x="810" y="112" text-anchor="middle" font-size="13" font-weight="700" class="txt">DFSInputStream</text>
+  <text x="810" y="136" text-anchor="middle" font-size="11.5" class="muted">按 Block 顺序读，优先最近副本</text>
+  <text x="810" y="158" text-anchor="middle" font-size="11.5" class="muted">失败自动切换下一副本</text>
+
+  <!-- 数据读取步骤标注 -->
+  <text x="190" y="214" font-size="11.5" class="muted">③ 直连读取 + checksum 校验</text>
+  <line x1="122" y1="182" x2="166" y2="228" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- DataNode 1 -->
+  <rect x="140" y="232" width="200" height="92" rx="14" class="teal-soft st-teal" stroke-width="1.8"/>
+  <text x="240" y="262" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 1（最近副本）</text>
+  <text x="240" y="286" text-anchor="middle" font-size="11.5" class="muted">Block A 副本</text>
+  <text x="240" y="308" text-anchor="middle" font-size="11.5" class="muted">读取 + checksum 校验</text>
+
+  <!-- DataNode 2 -->
+  <rect x="380" y="232" width="200" height="92" rx="14" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="480" y="262" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 2（备用）</text>
+  <text x="480" y="286" text-anchor="middle" font-size="11.5" class="muted">Block A 副本</text>
+  <text x="480" y="308" text-anchor="middle" font-size="11.5" class="muted">校验失败时改读</text>
+
+  <!-- DataNode 3 -->
+  <rect x="620" y="232" width="200" height="92" rx="14" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="720" y="262" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 3（备用）</text>
+  <text x="720" y="286" text-anchor="middle" font-size="11.5" class="muted">Block A 副本</text>
+  <text x="720" y="308" text-anchor="middle" font-size="11.5" class="muted">其他副本也失败时尝试</text>
+
+  <!-- 失败切换（虚线） -->
+  <line x1="342" y1="278" x2="376" y2="278" class="st-rose" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-rose)"/>
+  <line x1="582" y1="278" x2="616" y2="278" class="st-rose" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-rose)"/>
+
+  <text x="40" y="348" font-size="12" class="muted">副本选择按网络距离排序：本节点 → 同机架 → 跨机架；虚线 = ④ 当前副本校验失败 / 节点异常时切换下一副本</text>
+
+  <!-- 底部三张说明卡 -->
+  <rect x="32" y="366" width="282" height="132" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="52" y="394" font-size="13.5" font-weight="700" class="blue">副本选择：就近原则</text>
+  <text x="52" y="422" font-size="12.2" class="txt">网络距离：本节点 → 同机架 → 跨机架</text>
+  <text x="52" y="444" font-size="12.2" class="txt">NameNode 按距离给副本排序</text>
+  <text x="52" y="466" font-size="12.2" class="txt">Client 优先读距离最近的副本</text>
+  <text x="52" y="486" font-size="11.8" class="muted">延迟低，也少占跨机架带宽</text>
+
+  <rect x="339" y="366" width="282" height="132" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="359" y="394" font-size="13.5" font-weight="700" class="teal">读取校验：checksum</text>
+  <text x="359" y="422" font-size="12.2" class="txt">每个 chunk 带校验和，读完即校验</text>
+  <text x="359" y="444" font-size="12.2" class="txt">失败：上报 NN（reportBadBlocks）</text>
+  <text x="359" y="466" font-size="12.2" class="txt">改读其他副本，NN 后补损坏副本</text>
+  <text x="359" y="486" font-size="11.8" class="muted">校验通过才把数据交给上层</text>
+
+  <rect x="646" y="366" width="282" height="132" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="666" y="394" font-size="13.5" font-weight="700" class="rose">节点异常与失败重试</text>
+  <text x="666" y="422" font-size="12.2" class="txt">DN 无响应 / checksum 失败 → 换副本</text>
+  <text x="666" y="444" font-size="12.2" class="txt">DFSInputStream 记住失败节点</text>
+  <text x="666" y="466" font-size="12.2" class="txt">全部副本不可用 → 本次读取失败</text>
+  <text x="666" y="486" font-size="11.8" class="muted">读取只读不改：一次写入、多次读取</text>
+
+  <text x="40" y="526" font-size="12" class="muted">NameNode 只返回块位置，不经过数据流；真正的数据由 Client 直连 DataNode 读取并校验</text>
+</svg>

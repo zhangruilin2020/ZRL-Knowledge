@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="HDFS 整体架构：Client 向 NameNode 请求元数据后直连 DataNode 读写数据，SecondaryNameNode 定期合并 fsimage 与 edits">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">HDFS 整体架构：NameNode 管元数据，数据直连 DataNode</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">默认 3 副本 · 机架感知放置</text>
+
+  <!-- Client -->
+  <rect x="36" y="102" width="160" height="92" rx="14" class="blue-soft st-blue" stroke-width="1.6"/>
+  <text x="116" y="132" text-anchor="middle" font-size="14" font-weight="700" class="txt">Client（客户端）</text>
+  <text x="116" y="156" text-anchor="middle" font-size="11.5" class="muted">应用 / MapReduce 作业</text>
+  <text x="116" y="178" text-anchor="middle" font-size="11.5" class="muted">先问 NN，再直连 DN</text>
+
+  <!-- NameNode -->
+  <rect x="336" y="68" width="300" height="124" rx="14" class="amber-soft st-amber" stroke-width="1.6"/>
+  <text x="486" y="98" text-anchor="middle" font-size="15" font-weight="700" class="txt">NameNode（主节点）</text>
+  <text x="486" y="124" text-anchor="middle" font-size="12" class="muted">命名空间 + 元数据（常驻内存）</text>
+  <text x="486" y="148" text-anchor="middle" font-size="12" class="muted">文件 → Block → DataNode 映射</text>
+  <text x="486" y="172" text-anchor="middle" font-size="12" class="muted">持久化：edits 日志 + fsimage 快照</text>
+
+  <!-- SecondaryNameNode -->
+  <rect x="724" y="82" width="196" height="100" rx="14" class="violet-soft st-violet" stroke-width="1.6"/>
+  <text x="822" y="110" text-anchor="middle" font-size="13" font-weight="700" class="txt">SecondaryNameNode</text>
+  <text x="822" y="134" text-anchor="middle" font-size="11.5" class="muted">定期 checkpoint</text>
+  <text x="822" y="154" text-anchor="middle" font-size="11.5" class="muted">合并 fsimage + edits</text>
+  <text x="822" y="174" text-anchor="middle" font-size="11" class="muted">不是热备</text>
+
+  <!-- Client <-> NameNode -->
+  <line x1="198" y1="128" x2="332" y2="128" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="265" y="118" text-anchor="middle" font-size="11" class="muted">create / open</text>
+  <line x1="332" y1="156" x2="202" y2="156" class="st-muted" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="265" y="174" text-anchor="middle" font-size="11" class="muted">块位置 / 元数据</text>
+
+  <!-- NameNode <-> SecondaryNameNode -->
+  <line x1="638" y1="134" x2="720" y2="134" class="st-muted" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="679" y="122" text-anchor="middle" font-size="11" class="muted">checkpoint</text>
+
+  <!-- 数据流：Client 直连 DataNode -->
+  <polyline points="116,194 116,320 245,320 245,366" fill="none" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="130" y="308" font-size="11.5" class="muted">② 数据读写直连 DataNode</text>
+
+  <!-- NameNode <-> DataNode 心跳 -->
+  <line x1="469" y1="192" x2="469" y2="368" class="st-muted" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="481" y="268" font-size="11" class="muted">心跳（默认 3s）</text>
+  <text x="481" y="288" font-size="11" class="muted">块汇报（BlockReport）</text>
+
+  <!-- 机架 1 -->
+  <rect x="126" y="344" width="462" height="138" rx="16" class="panel st-border" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="144" y="363" font-size="11.5" font-weight="700" class="muted">机架 1</text>
+
+  <!-- DataNode 1 -->
+  <rect x="150" y="372" width="190" height="88" rx="14" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="245" y="402" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 1</text>
+  <text x="245" y="426" text-anchor="middle" font-size="11.5" class="muted">本地磁盘：Block 副本</text>
+  <text x="245" y="448" text-anchor="middle" font-size="11.5" class="muted">心跳 + 块汇报</text>
+
+  <!-- DataNode 2 -->
+  <rect x="374" y="372" width="190" height="88" rx="14" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="469" y="402" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 2</text>
+  <text x="469" y="426" text-anchor="middle" font-size="11.5" class="muted">本地磁盘：Block 副本</text>
+  <text x="469" y="448" text-anchor="middle" font-size="11.5" class="muted">心跳 + 块汇报</text>
+
+  <!-- 机架 2 -->
+  <rect x="616" y="344" width="238" height="138" rx="16" class="panel st-border" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="634" y="363" font-size="11.5" font-weight="700" class="muted">机架 2</text>
+
+  <!-- DataNode 3 -->
+  <rect x="640" y="372" width="190" height="88" rx="14" class="teal-soft st-teal" stroke-width="1.6"/>
+  <text x="735" y="402" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 3</text>
+  <text x="735" y="426" text-anchor="middle" font-size="11.5" class="muted">本地磁盘：Block 副本</text>
+  <text x="735" y="448" text-anchor="middle" font-size="11.5" class="muted">心跳 + 块汇报</text>
+
+  <text x="40" y="508" font-size="12.5" class="muted">元数据流走 Client ↔ NameNode；数据流走 Client ↔ DataNode，不经过 NameNode</text>
+  <text x="40" y="528" font-size="12" class="muted">3 副本放置：第 1 份本机 / 就近，第 2 份同机架另一节点，第 3 份跨机架；块位置由 DataNode 块汇报重建</text>
+</svg>

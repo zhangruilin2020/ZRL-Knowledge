@@ -7,7 +7,7 @@
         "Algorithm"
       ],
       "createdAt": "2026-05-10",
-      "updatedAt": "2026-05-10",
+      "updatedAt": "2027-01-02",
       "file": "attention-variants.md"
     },
     {
@@ -50,6 +50,16 @@
       "createdAt": "2026-03-02",
       "updatedAt": "2026-03-02",
       "file": "gene-expression.md"
+    },
+    {
+      "id": "hadoop-hdfs",
+      "title": "Hadoop之HDFS：分布式存储",
+      "tags": [
+        "Big Data"
+      ],
+      "createdAt": "2024-03-21",
+      "updatedAt": "2024-03-21",
+      "file": "hadoop-hdfs.md"
     },
     {
       "id": "moe",

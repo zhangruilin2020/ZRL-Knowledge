@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="HDFS 写入流程：Client 切块后沿 Client 到 DN1、DN2、DN3 的 pipeline 逐跳发送 packet，ack 逆向回传">
+  <style>
+    svg{--bg:#f6f8fc;--panel:#ffffff;--txt:#1f2430;--muted:#5b6478;--border:#d6dcea;--blue:#4f5aa8;--blue-soft:#e9ecf9;--rose:#a8445e;--rose-soft:#f9eaef;--teal:#257f74;--teal-soft:#e4f4f0;--amber:#b9772a;--amber-soft:#fbf1e2;--violet:#5f55a8;--violet-soft:#eceafa;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+    @media (prefers-color-scheme:dark){svg{--bg:#1a1f2e;--panel:#232a3d;--txt:#eef1f8;--muted:#a7b0c5;--border:#38425e;--blue:#8f9ae8;--blue-soft:#2b3355;--rose:#e38aa0;--rose-soft:#43293a;--teal:#55c7b8;--teal-soft:#1f3c3c;--amber:#f0b36d;--amber-soft:#443426;--violet:#aaa1f0;--violet-soft:#33305a}}
+    .bg{fill:var(--bg)}
+    .panel{fill:var(--panel)}
+    .txt{fill:var(--txt)}
+    .muted{fill:var(--muted)}
+    .blue{fill:var(--blue)}
+    .rose{fill:var(--rose)}
+    .teal{fill:var(--teal)}
+    .amber{fill:var(--amber)}
+    .violet{fill:var(--violet)}
+    .blue-soft{fill:var(--blue-soft)}
+    .rose-soft{fill:var(--rose-soft)}
+    .teal-soft{fill:var(--teal-soft)}
+    .amber-soft{fill:var(--amber-soft)}
+    .violet-soft{fill:var(--violet-soft)}
+    .st-blue{stroke:var(--blue)}
+    .st-rose{stroke:var(--rose)}
+    .st-teal{stroke:var(--teal)}
+    .st-amber{stroke:var(--amber)}
+    .st-violet{stroke:var(--violet)}
+    .st-border{stroke:var(--border)}
+    .st-muted{stroke:var(--muted)}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="muted"/>
+    </marker>
+    <marker id="arrow-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" class="rose"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="540" rx="22" class="bg"/>
+  <text x="40" y="42" font-size="22" font-weight="700" class="txt">HDFS 写入流程：Client 切块沿 pipeline 写副本，ack 逆向回传</text>
+  <text x="920" y="42" font-size="13" text-anchor="end" class="muted">默认 3 副本 · packet 64KB</text>
+
+  <!-- 顶部：create 元数据流程 -->
+  <rect x="40" y="78" width="204" height="86" rx="14" class="blue-soft st-blue" stroke-width="1.5"/>
+  <text x="142" y="108" text-anchor="middle" font-size="14" font-weight="700" class="txt">① Client 发起 create</text>
+  <text x="142" y="132" text-anchor="middle" font-size="11.5" class="muted">向 NameNode 申请写文件</text>
+  <text x="142" y="154" text-anchor="middle" font-size="11.5" class="muted">切分 Block，准备数据流</text>
+
+  <line x1="246" y1="121" x2="306" y2="121" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <rect x="310" y="78" width="286" height="86" rx="14" class="amber-soft st-amber" stroke-width="1.5"/>
+  <text x="453" y="106" text-anchor="middle" font-size="14" font-weight="700" class="txt">② NameNode 记录元数据</text>
+  <text x="453" y="130" text-anchor="middle" font-size="11.5" class="muted">检查权限 / 路径，写 edits 日志</text>
+  <text x="453" y="152" text-anchor="middle" font-size="11.5" class="muted">返回 DN 列表（按副本因子与机架）</text>
+
+  <text x="636" y="104" font-size="13" font-weight="700" class="teal">③ 按 DN 列表建立 pipeline</text>
+  <text x="636" y="128" font-size="12" class="muted">Client → DN1 → DN2 → DN3</text>
+  <text x="636" y="150" font-size="11.5" class="muted">Client 只连 DN1，后续由 DN 接力转发</text>
+
+  <!-- pipeline 数据流 -->
+  <rect x="36" y="232" width="160" height="92" rx="14" class="blue-soft st-blue" stroke-width="1.8"/>
+  <text x="116" y="262" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">Client</text>
+  <text x="116" y="284" text-anchor="middle" font-size="11.5" class="muted">DFSOutputStream</text>
+  <text x="116" y="306" text-anchor="middle" font-size="11.5" class="muted">packet + checksum</text>
+
+  <rect x="288" y="232" width="168" height="92" rx="14" class="teal-soft st-teal" stroke-width="1.8"/>
+  <text x="372" y="262" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 1</text>
+  <text x="372" y="284" text-anchor="middle" font-size="11.5" class="muted">写本地磁盘</text>
+  <text x="372" y="306" text-anchor="middle" font-size="11.5" class="muted">转发给下游</text>
+
+  <rect x="524" y="232" width="168" height="92" rx="14" class="teal-soft st-teal" stroke-width="1.8"/>
+  <text x="608" y="262" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 2</text>
+  <text x="608" y="284" text-anchor="middle" font-size="11.5" class="muted">写本地磁盘</text>
+  <text x="608" y="306" text-anchor="middle" font-size="11.5" class="muted">转发给下游</text>
+
+  <rect x="760" y="232" width="168" height="92" rx="14" class="teal-soft st-teal" stroke-width="1.8"/>
+  <text x="844" y="262" text-anchor="middle" font-size="13.5" font-weight="700" class="txt">DataNode 3</text>
+  <text x="844" y="284" text-anchor="middle" font-size="11.5" class="muted">写本地磁盘</text>
+  <text x="844" y="306" text-anchor="middle" font-size="11.5" class="muted">pipeline 尾节点</text>
+
+  <!-- 正向：packet -->
+  <line x1="198" y1="266" x2="284" y2="266" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="242" y="256" text-anchor="middle" font-size="10.5" class="muted">packet</text>
+  <line x1="458" y1="266" x2="520" y2="266" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="490" y="256" text-anchor="middle" font-size="10.5" class="muted">packet</text>
+  <line x1="694" y1="266" x2="756" y2="266" class="st-muted" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="726" y="256" text-anchor="middle" font-size="10.5" class="muted">packet</text>
+
+  <!-- 逆向：ack -->
+  <line x1="284" y1="298" x2="200" y2="298" class="st-rose" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-rose)"/>
+  <text x="242" y="318" text-anchor="middle" font-size="10.5" class="rose">ack</text>
+  <line x1="520" y1="298" x2="460" y2="298" class="st-rose" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-rose)"/>
+  <text x="490" y="318" text-anchor="middle" font-size="10.5" class="rose">ack</text>
+  <line x1="756" y1="298" x2="696" y2="298" class="st-rose" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-rose)"/>
+  <text x="726" y="318" text-anchor="middle" font-size="10.5" class="rose">ack</text>
+
+  <text x="36" y="348" font-size="12" class="muted">数据流：packet 逐跳向右转发；确认流：ack 逐跳向左回传</text>
+
+  <!-- 底部三张说明卡 -->
+  <rect x="32" y="368" width="282" height="134" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="52" y="398" font-size="13.5" font-weight="700" class="blue">pipeline 串行写的意义</text>
+  <text x="52" y="428" font-size="12.2" class="txt">① Client 只连 DN1，不直接连全部副本</text>
+  <text x="52" y="450" font-size="12.2" class="txt">② 复制由 DataNode 接力转发完成</text>
+  <text x="52" y="472" font-size="12.2" class="txt">③ 写带宽随节点数线性扩展</text>
+  <text x="52" y="492" font-size="11.8" class="muted">每个 DN 写盘 + 转发，数据不经过 NameNode</text>
+
+  <rect x="339" y="368" width="282" height="134" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="359" y="398" font-size="13.5" font-weight="700" class="rose">pipeline 中节点故障</text>
+  <text x="359" y="428" font-size="12.2" class="txt">关闭当前 pipeline，标记故障 DN</text>
+  <text x="359" y="450" font-size="12.2" class="txt">未收到 ack 的 packet 重新发送</text>
+  <text x="359" y="472" font-size="12.2" class="txt">换可用 DN 重建 pipeline 继续写</text>
+  <text x="359" y="492" font-size="11.8" class="muted">已确认的 packet 不回滚；缺的副本后补</text>
+
+  <rect x="646" y="368" width="282" height="134" rx="14" class="panel st-border" stroke-width="1.2"/>
+  <text x="666" y="398" font-size="13.5" font-weight="700" class="teal">块与文件的收尾</text>
+  <text x="666" y="428" font-size="12.2" class="txt">一个 Block 的所有 packet ack 完成</text>
+  <text x="666" y="450" font-size="12.2" class="txt">关闭该块 pipeline，再写下一块</text>
+  <text x="666" y="472" font-size="12.2" class="txt">全部写完调 close，提交元数据</text>
+  <text x="666" y="492" font-size="11.8" class="muted">edits 落盘，checkpoint 时并入 fsimage</text>
+
+  <text x="40" y="526" font-size="12" class="muted">写入约束：同一文件同一时刻只有一个写入者；数据写完不再原地修改（一次写入、多次读取）</text>
+</svg>
